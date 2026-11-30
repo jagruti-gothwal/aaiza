@@ -54,14 +54,32 @@ export default function Navbar() {
 
   return (
     <>
-      <motion.div
+      <motion.header
         initial={{ y: -60, opacity: 0 }}
         animate={{ y: visible ? 0 : -60, opacity: visible ? 1 : 0 }}
         transition={{ duration: 0.25, ease: "easeOut" }}
-        className={cn(
-          "w-full fixed top-0 inset-x-0 bg-[#FBF9F4]/95 backdrop-blur-md border-b border-[#093A31]/10 z-[5000] px-4 sm:px-8 lg:px-12 py-3 flex items-center justify-between transition-all"
-        )}
+        className="w-full fixed top-0 inset-x-0 z-[5000]"
       >
+        {/* Top UAE Trade Utility Bar (Inspired by Tamara.ae) */}
+        <div className="hidden md:flex items-center justify-between bg-[#093A31] text-[#FBF9F4] px-6 lg:px-12 py-1.5 text-[10px] font-semibold tracking-[0.15em] uppercase border-b border-[#B8862D]/25">
+          <div className="flex items-center gap-5">
+            <span>🇦🇪 Dubai Digital Park, Dubai Silicon Oasis, UAE</span>
+            <span className="text-[#D4A94E]">•</span>
+            <span>100% Halal Certified Global Export</span>
+          </div>
+          <div className="flex items-center gap-5">
+            <a href="mailto:AAIZAFOODTRADING@GMAIL.COM" className="hover:text-[#D4A94E] transition-colors">
+              AAIZAFOODTRADING@GMAIL.COM
+            </a>
+            <span className="text-[#D4A94E]">•</span>
+            <a href="https://wa.me/971545897386" target="_blank" rel="noopener noreferrer" className="text-[#D4A94E] hover:text-white transition-colors">
+              +971545897386
+            </a>
+          </div>
+        </div>
+
+        {/* Main Editorial Navigation Bar */}
+        <div className="bg-[#FBF9F4]/95 backdrop-blur-md border-b border-[#093A31]/10 px-4 sm:px-8 lg:px-12 py-2.5 flex items-center justify-between transition-all">
         <Link href="/" className="flex items-center gap-3 group flex-shrink-0">
           <Image src="/aaiza-logo.jpg" alt="AAIZA Food Trading FZCO" width={135} height={42} priority className="h-10 w-auto object-contain mix-blend-multiply" />
         </Link>
@@ -130,13 +148,14 @@ export default function Navbar() {
           </Link>
           
           <button 
-            className="lg:hidden p-2.5 text-[#0B4F43] ml-1 rounded-full bg-white/40 border border-white/40 hover:bg-white/60 transition-colors"
+            className="lg:hidden p-2.5 text-[#093A31] ml-1 rounded-lg bg-white border border-[#093A31]/15 hover:border-[#B8862D] transition-colors"
             onClick={() => setIsOpen(!isOpen)}
           >
             {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
-      </motion.div>
+        </div>
+      </motion.header>
 
 
       {/* Mobile Menu Overlay */}

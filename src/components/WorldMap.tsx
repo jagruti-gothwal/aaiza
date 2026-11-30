@@ -73,7 +73,7 @@ export default function WorldMap() {
   const selectedPin = pinnedCountries.find((c) => c.name === activeCountry);
 
   return (
-    <section className="py-14 sm:py-16 bg-[#FAF8F2] relative overflow-hidden">
+    <section className="py-14 sm:py-16 bg-[#FBF9F4] relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-12">
 
@@ -85,14 +85,14 @@ export default function WorldMap() {
               viewport={{ once: true }}
               className="space-y-5"
             >
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 bg-[#EAF4F1] border border-[#0B4F43]/20 text-[#0B4F43] rounded-full text-[10px] font-black uppercase tracking-[0.2em]">
-                <Globe className="w-3.5 h-3.5 text-[#C59238]" />
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 bg-[#E9F2EF] border border-[#093A31]/20 text-[#093A31] rounded-full text-[10px] font-black uppercase tracking-[0.2em]">
+                <Globe className="w-3.5 h-3.5 text-[#B8862D]" />
                 {highlights[0].title}
               </span>
 
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#083830] uppercase tracking-tight leading-[1.05] heading-font">
                 {t("mapTitle")} <br />
-                <span className="text-[#C59238]">{t("mapSubtitle")}</span>
+                <span className="text-[#B8862D]">{t("mapSubtitle")}</span>
               </h2>
 
               <p className="text-sm sm:text-base text-slate-600 font-medium leading-relaxed">
@@ -101,12 +101,12 @@ export default function WorldMap() {
 
               {/* Quick Export Stats */}
               <div className="grid grid-cols-3 gap-3 pt-1">
-                <div className="bg-white rounded-2xl p-3 border border-[#0B4F43]/10 shadow-xs">
-                  <div className="text-lg sm:text-xl font-black text-[#0B4F43]">25+</div>
+                <div className="bg-white rounded-2xl p-3 border border-[#093A31]/10 shadow-xs">
+                  <div className="text-lg sm:text-xl font-black text-[#093A31]">25+</div>
                   <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Countries</div>
                 </div>
-                <div className="bg-white rounded-2xl p-3 border border-[#C59238]/25 shadow-xs">
-                  <div className="text-lg sm:text-xl font-black text-[#C59238]">15+</div>
+                <div className="bg-white rounded-2xl p-3 border border-[#B8862D]/25 shadow-xs">
+                  <div className="text-lg sm:text-xl font-black text-[#B8862D]">15+</div>
                   <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Africa Hubs</div>
                 </div>
                 <div className="bg-white rounded-2xl p-3 border border-[#2E6F2D]/20 shadow-xs">
@@ -132,8 +132,8 @@ export default function WorldMap() {
                         className={cn(
                           "px-3 py-1.5 rounded-full text-[11px] font-black uppercase tracking-wider transition-all cursor-pointer border",
                           isSelected
-                            ? "bg-[#0B4F43] text-[#FFD54F] border-[#C59238] shadow-sm scale-105"
-                            : "bg-white text-[#0B4F43] border-[#0B4F43]/15 hover:border-[#C59238]"
+                            ? "bg-[#093A31] text-[#D4A94E] border-[#B8862D] shadow-sm scale-105"
+                            : "bg-white text-[#093A31] border-[#093A31]/15 hover:border-[#B8862D]"
                         )}
                       >
                         {name}
@@ -146,17 +146,17 @@ export default function WorldMap() {
           </div>
 
           {/* Right: Rich Emerald & Gold Interactive Map */}
-          <div className="w-full lg:w-7/12 h-[380px] sm:h-[430px] relative cursor-grab active:cursor-grabbing bg-gradient-to-br from-[#0D5E4F] via-[#0B4F43] to-[#07382F] rounded-[2.5rem] border-2 border-[#C59238]/35 shadow-[0_24px_60px_rgba(11,79,67,0.22)] p-3 overflow-hidden">
+          <div className="w-full lg:w-7/12 h-[380px] sm:h-[430px] relative cursor-grab active:cursor-grabbing bg-gradient-to-br from-[#093A31] via-[#093A31] to-[#062922] rounded-[2.5rem] border-2 border-[#B8862D]/35 shadow-[0_24px_60px_rgba(11,79,67,0.22)] p-3 overflow-hidden">
 
             {/* Live Active Hub Pill at Top-Left */}
             {selectedPin && (
-              <div className="absolute top-4 left-4 z-20 bg-white/95 backdrop-blur-md px-3.5 py-2 rounded-2xl border border-[#C59238]/40 shadow-md flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#C59238] animate-pulse" />
+              <div className="absolute top-4 left-4 z-20 bg-white/95 backdrop-blur-md px-3.5 py-2 rounded-2xl border border-[#B8862D]/40 shadow-md flex items-center gap-2">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#B8862D] animate-pulse" />
                 <div>
-                  <div className="text-[11px] font-black uppercase tracking-wider text-[#0B4F43] leading-none">
+                  <div className="text-[11px] font-black uppercase tracking-wider text-[#093A31] leading-none">
                     {selectedPin.name}
                   </div>
-                  <div className="text-[9px] font-bold uppercase tracking-widest text-[#A87927] mt-0.5">
+                  <div className="text-[9px] font-bold uppercase tracking-widest text-[#9A6E22] mt-0.5">
                     {selectedPin.region}
                   </div>
                 </div>
@@ -170,7 +170,7 @@ export default function WorldMap() {
               }}
               style={{ width: "100%", height: "100%" }}
             >
-              <Sphere stroke="rgba(230, 194, 96, 0.25)" strokeWidth={0.8} id="globe-sphere" fill="#083B32" />
+              <Sphere stroke="rgba(230, 194, 96, 0.25)" strokeWidth={0.8} id="globe-sphere" fill="#062922" />
               <Graticule stroke="rgba(230, 194, 96, 0.1)" strokeWidth={0.5} />
 
               <Geographies geography={geoUrl}>
@@ -182,17 +182,17 @@ export default function WorldMap() {
                       <Geography
                         key={geo.rsmKey}
                         geography={geo}
-                        fill={isExportMarket ? "#FBF3DC" : "#156E5E"}
-                        stroke="#07382F"
+                        fill={isExportMarket ? "#F3EDE2" : "#125447"}
+                        stroke="#062922"
                         strokeWidth={0.6}
                         style={{
                           default: { outline: "none" },
                           hover: {
-                            fill: "#FFD54F",
+                            fill: "#D4A94E",
                             outline: "none",
                             transition: "all 200ms",
                           },
-                          pressed: { fill: "#E6C260", outline: "none" },
+                          pressed: { fill: "#D4A94E", outline: "none" },
                         }}
                       />
                     );
@@ -206,7 +206,7 @@ export default function WorldMap() {
                   key={idx}
                   from={route.from}
                   to={route.to}
-                  stroke="#FFD54F"
+                  stroke="#D4A94E"
                   strokeWidth={1.3}
                   strokeOpacity={0.65}
                   strokeDasharray="4 3"
@@ -229,7 +229,7 @@ export default function WorldMap() {
                       {(isPrimary || isHighlighted) && (
                         <circle
                           r={isHighlighted ? 9 : 7}
-                          fill="#FFD54F"
+                          fill="#D4A94E"
                           fillOpacity={0.3}
                           className="animate-ping"
                         />
@@ -238,7 +238,7 @@ export default function WorldMap() {
                       {/* Pin Dot */}
                       <circle
                         r={isPrimary || isHighlighted ? 4.2 : 2.8}
-                        fill={isPrimary || isHighlighted ? "#FFD54F" : "#0B4F43"}
+                        fill={isPrimary || isHighlighted ? "#D4A94E" : "#093A31"}
                         stroke="#FFFFFF"
                         strokeWidth={1.2}
                       />
@@ -250,14 +250,14 @@ export default function WorldMap() {
                         x={country.anchor === "start" ? 7 : country.anchor === "end" ? -7 : 0}
                         style={{
                           fontFamily: "var(--font-inter)",
-                          fill: isPrimary || isHighlighted ? "#FFD54F" : "#FFFFFF",
+                          fill: isPrimary || isHighlighted ? "#D4A94E" : "#FFFFFF",
                           fontSize: isPrimary || isHighlighted ? "8px" : "6.5px",
                           fontWeight: "900",
                           textTransform: "uppercase",
                           letterSpacing: "0.08em",
                           pointerEvents: "none",
                           paintOrder: "stroke",
-                          stroke: "#07382F",
+                          stroke: "#062922",
                           strokeWidth: "2.5px",
                           strokeLinejoin: "round",
                         }}
@@ -271,10 +271,10 @@ export default function WorldMap() {
             </ComposableMap>
 
             {/* Legend Card */}
-            <div className="absolute bottom-4 right-4 text-right bg-white/95 backdrop-blur-md px-4 py-3 rounded-2xl border border-[#C59238]/30 shadow-lg">
+            <div className="absolute bottom-4 right-4 text-right bg-white/95 backdrop-blur-md px-4 py-3 rounded-2xl border border-[#B8862D]/30 shadow-lg">
               <div className="flex items-center justify-end gap-1.5">
-                <Ship className="w-4 h-4 text-[#C59238]" />
-                <div className="text-base sm:text-lg font-black text-[#0B4F43] uppercase tracking-tight heading-font">
+                <Ship className="w-4 h-4 text-[#B8862D]" />
+                <div className="text-base sm:text-lg font-black text-[#093A31] uppercase tracking-tight heading-font">
                   {t("mapLegend")}
                 </div>
               </div>

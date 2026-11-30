@@ -26,7 +26,7 @@ export default function DubaiSkyline({ variant = "hero", className = "" }: Dubai
 
   return (
     <div
-      className={`relative w-full overflow-hidden rounded-3xl bg-gradient-to-br from-[#FAF8F2] to-[#FBF3DC] border-2 border-[#C59238]/30 shadow-md p-3 ${className}`}
+      className={`relative w-full overflow-hidden rounded-3xl bg-gradient-to-br from-[#FBF9F4] to-[#F3EDE2] border-2 border-[#B8862D]/30 shadow-md p-3 ${className}`}
     >
       <div className="relative w-full overflow-hidden rounded-2xl">
         <Image
@@ -39,10 +39,10 @@ export default function DubaiSkyline({ variant = "hero", className = "" }: Dubai
         />
       </div>
       <div className="mt-2.5 flex items-center justify-between px-2">
-        <span className="text-[10px] font-black uppercase tracking-widest text-[#0B4F43]">
+        <span className="text-[10px] font-black uppercase tracking-widest text-[#093A31]">
           🇦🇪 Dubai Regional Trade Hub
         </span>
-        <span className="text-[10px] font-bold uppercase tracking-wider text-[#C59238]">
+        <span className="text-[10px] font-bold uppercase tracking-wider text-[#B8862D]">
           Jebel Ali Port Dispatch
         </span>
       </div>
