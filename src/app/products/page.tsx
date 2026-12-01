@@ -1,7 +1,19 @@
 "use client";
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Check, ChevronRight, PackageSearch, X, ShoppingCart, ShoppingBag, Info, Globe, Layers, ArrowRight, ArrowUpRight, Star, Download, Loader2 } from "lucide-react";
+import {
+  Check,
+  PackageSearch,
+  X,
+  ShoppingBag,
+  Layers,
+  ArrowRight,
+  ArrowUpRight,
+  Star,
+  Download,
+  Loader2,
+  ShieldCheck,
+} from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
@@ -29,19 +41,45 @@ interface ProductGroup {
 const groupProducts = (rawProducts: any[]) => {
   const groups: { [key: string]: ProductGroup } = {};
   const suffixes = [
-    "BLUEBERRY", "GUAVA", "MANGO", "ORANGE", "STRAWBERRY ICECREAM", "STRAWBERRY", "WATERMELON",
-    "Chocolate", "Strawberry", "Vanilla", "Orange", "Pineapple", "Mango", "Lemon", "Lychee", "Menthol", "Peanut", "Tamarind", "Pistachio",
-    "Jar", "Pouch", "Combine", "wheat", "Toffee", "Lollipop", "Lollipops", "Bubblegum", "Milky", "Fruity"
+    "BLUEBERRY",
+    "GUAVA",
+    "MANGO",
+    "ORANGE",
+    "STRAWBERRY ICECREAM",
+    "STRAWBERRY",
+    "WATERMELON",
+    "Chocolate",
+    "Strawberry",
+    "Vanilla",
+    "Orange",
+    "Pineapple",
+    "Mango",
+    "Lemon",
+    "Lychee",
+    "Menthol",
+    "Peanut",
+    "Tamarind",
+    "Pistachio",
+    "Jar",
+    "Pouch",
+    "Combine",
+    "wheat",
+    "Toffee",
+    "Lollipop",
+    "Lollipops",
+    "Bubblegum",
+    "Milky",
+    "Fruity",
   ];
 
   const normalizationMap: { [key: string]: string } = {
-    "Maravilha": "Maravila",
+    Maravilha: "Maravila",
     "Creamy topper": "Creamy Topper",
   };
 
-  rawProducts.forEach(p => {
+  rawProducts.forEach((p) => {
     let baseName = p.name;
-    Object.keys(normalizationMap).forEach(key => {
+    Object.keys(normalizationMap).forEach((key) => {
       if (baseName.includes(key)) baseName = baseName.replace(key, normalizationMap[key]);
     });
 
@@ -49,10 +87,10 @@ const groupProducts = (rawProducts: any[]) => {
     const sortedSuffixes = [...suffixes].sort((a, b) => b.length - a.length);
 
     for (const suffix of sortedSuffixes) {
-      const regex = new RegExp(`\\s+${suffix}$`, 'i');
+      const regex = new RegExp(`\\s+${suffix}$`, "i");
       if (regex.test(baseName)) {
         flavor = suffix;
-        baseName = baseName.replace(regex, '').trim();
+        baseName = baseName.replace(regex, "").trim();
         break;
       }
     }
@@ -68,7 +106,7 @@ const groupProducts = (rawProducts: any[]) => {
     groups[baseName].variants.push({
       id: p.id,
       name: flavor || "Original",
-      image: p.image
+      image: p.image,
     });
   });
   return Object.values(groups);
@@ -80,7 +118,7 @@ export default function Products() {
   const [selectedProductIds, setSelectedProductIds] = useState<string[]>([]);
   const [detailProduct, setDetailProduct] = useState<ProductGroup | null>(null);
   const [products, setProducts] = useState<ProductGroup[]>(() => groupProducts(staticProductsFallback));
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading] = useState(false);
   const [activeImage, setActiveImage] = useState<string | null>(null);
 
   useEffect(() => {
@@ -110,238 +148,182 @@ export default function Products() {
     { id: "Lollipops", label: t("categoryLollipops"), image: "/Category/Lollipops and Bubblegum/DJ Whistle Lollipops Markup.png" },
     { id: "Candies & Toffees", label: t("categoryCandies"), image: "/Category/Candies and toffees/DJ Choco Eclairs Jar Markup.png" },
     { id: "Cookies & Biscuits", label: t("categoryBiscuits"), image: "/Category/Bicsuits and Wafers/DJ American Biscuits Markup Combine.png" },
-    { id: "Chocolates", label: t("categoryChocolates"), image: "/Category/Chocolates/DJ Cocovibe Markup.png" }
+    { id: "Chocolates", label: t("categoryChocolates"), image: "/Category/Chocolates/DJ Cocovibe Markup.png" },
   ];
 
-  const filteredProducts = activeCategory === "All"
-    ? products
-    : products.filter(p => {
-      const cat = p.category?.toLowerCase() || "";
-      const active = activeCategory.toLowerCase();
+  const filteredProducts =
+    activeCategory === "All"
+      ? products
+      : products.filter((p) => {
+        const cat = p.category?.toLowerCase() || "";
+        const active = activeCategory.toLowerCase();
 
-      if (active === "lollipops") return cat.includes("lollipop") || cat.includes("gum");
-      if (active === "cookies & biscuits") return cat.includes("biscuit") || cat.includes("cookie") || cat.includes("wafer");
-      if (active === "candies & toffees") return cat.includes("candy") || cat.includes("toffee");
-      if (active === "chocolates") return cat.includes("chocolate");
+        if (active === "lollipops") return cat.includes("lollipop") || cat.includes("gum");
+        if (active === "cookies & biscuits") return cat.includes("biscuit") || cat.includes("cookie") || cat.includes("wafer");
+        if (active === "candies & toffees") return cat.includes("candy") || cat.includes("toffee");
+        if (active === "chocolates") return cat.includes("chocolate");
 
-      return cat === active;
-    });
+        return cat === active;
+      });
 
   const toggleProductSelection = (e: React.MouseEvent, id: string) => {
     e.stopPropagation();
     setSelectedProductIds((prev) =>
-      prev.includes(id) ? prev.filter(pId => pId !== id) : [...prev, id]
+      prev.includes(id) ? prev.filter((pId) => pId !== id) : [...prev, id]
     );
   };
 
   const getTranslatedCategory = (catId: string) => {
-    return categories.find(c => c.id === catId)?.label || catId;
+    return categories.find((c) => c.id === catId)?.label || catId;
   };
 
   return (
-    <div className="min-h-screen relative overflow-hidden bg-white" dir={isRTL ? "rtl" : "ltr"}>
+    <div className="min-h-screen relative overflow-hidden bg-[#FAF8F3]" dir={isRTL ? "rtl" : "ltr"}>
 
       {/* =========================================================================
-          SECTION 1: STYLISH EDITORIAL HERO + OVERLAPPING PRODUCT SHOWCASE
+          SECTION 1: ARCHITECTURAL DARK EMERALD CATALOG HERO
       ========================================================================= */}
-      <section className="relative pt-24 sm:pt-28 pb-16 sm:pb-24 bg-gradient-to-br from-[#FBF9F4] via-[#FBF9F4] to-[#E9F2EF] overflow-hidden">
+      <section className="relative pt-12 md:pt-16 pb-16 sm:pb-20 bg-[#082E26] text-white overflow-hidden border-b border-[#C59B43]/30">
+        <div
+          className="absolute inset-0 pointer-events-none opacity-[0.04]"
+          style={{
+            backgroundImage:
+              "linear-gradient(#D4A94E 1px, transparent 1px), linear-gradient(90deg, #D4A94E 1px, transparent 1px)",
+            backgroundSize: "64px 64px",
+          }}
+        />
+        <div className="absolute top-0 right-1/4 w-[420px] h-[420px] rounded-full bg-[#C59B43]/12 blur-[120px] pointer-events-none" />
 
-        {/* Subtle Decorative Looping Ribbon + Splash Curves */}
-        <svg
-          viewBox="0 0 1200 400"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          className="absolute inset-0 w-full h-full pointer-events-none opacity-65"
-        >
-          <path
-            d="M80 280 C 260 120, 480 340, 620 180 C 760 20, 960 260, 1140 140"
-            stroke="#D4A94E"
-            strokeWidth="8"
-            strokeLinecap="round"
-            strokeOpacity="0.45"
-          />
-          <path
-            d="M140 130 C 320 260, 520 60, 740 220 C 900 320, 1050 180, 1160 230"
-            stroke="#D4E6E0"
-            strokeWidth="6"
-            strokeLinecap="round"
-            strokeOpacity="0.55"
-          />
-        </svg>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div className="lg:col-span-7">
+              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-md bg-white/[0.06] border border-[#C59B43]/35 text-[#D4A94E] text-[10px] font-bold uppercase tracking-[0.22em] mb-5">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#D4A94E]" />
+                <span>AAIZA Dubai Export Catalog · 100% Halal</span>
+              </div>
 
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+              <h1 className="text-5xl sm:text-6xl lg:text-[4.25rem] font-semibold text-white leading-[0.98] heading-font mb-5">
+                {t("productsTitle1") || "Our"}{" "}
+                <span className="italic text-[#D4A94E]">
+                  {t("productsTitle2") || "Confectionery"}
+                </span>{" "}
+                Portfolio
+              </h1>
 
-          {/* Clean Editorial Headline (100% Unobstructed) */}
-          <div className="relative flex flex-col items-center justify-center pt-4 pb-2 text-center">
-            <div className="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-white/90 border border-[#B8862D]/30 shadow-xs mb-3">
-              <span className="w-2 h-2 rounded-full bg-[#B8862D] animate-pulse" />
-              <span className="text-[10px] font-black uppercase tracking-[0.2em] text-[#093A31]">
-                AAIZA Dubai Export Catalog
-              </span>
-            </div>
-
-            <h1 className="text-4xl sm:text-6xl md:text-7xl font-black text-[#093A31] tracking-tight leading-[0.95] heading-font select-none">
-              {t("productsTitle1") || "Our"}{" "}
-              <span className="text-[#B8862D]">{t("productsTitle2") || "Products"}</span>
-            </h1>
-          </div>
-
-          {/* 3-Column Hero Showcase: Left Info | Center Tilted Jar | Right Treats */}
-          <div className="grid grid-cols-1 md:grid-cols-12 items-center gap-6 mt-2">
-
-            {/* Left: Description + Cute Mascot + Action Pills */}
-            <div className="md:col-span-4 flex flex-col items-center md:items-start text-center md:text-left order-2 md:order-1">
-              <p className="text-xs sm:text-sm text-slate-600 font-semibold leading-relaxed max-w-sm mb-4">
-                {t("productsHeaderDesc")}
+              <p className="text-sm sm:text-base text-white/75 font-medium leading-relaxed max-w-xl mb-7">
+                {t("productsHeaderDesc")} Packaged in counter jars, retail pouches, and AAIZA branded export master cartons for wholesale distribution worldwide.
               </p>
-              <div className="flex items-center gap-2.5">
-                <div className="relative w-14 h-14 rounded-full bg-[#E9F2EF] border-2 border-[#B8862D]/40 overflow-hidden shadow-xs">
-                  <Image
-                    src="/transparent/girl-conico.png"
-                    alt="Sweet Moments"
-                    fill
-                    className="object-contain object-bottom scale-x-[-1]"
-                    sizes="60px"
-                  />
-                </div>
+
+              <div className="flex flex-wrap items-center gap-3.5">
                 <a
                   href="#catalog-grid"
-                  className="w-11 h-11 rounded-full bg-white border border-[#093A31]/20 flex items-center justify-center text-[#093A31] hover:bg-[#093A31] hover:text-white transition-all shadow-xs"
-                  aria-label="Scroll to catalog"
+                  className="h-11 px-6 rounded-md bg-[#D4A94E] hover:bg-[#C59B43] text-[#051F1A] font-bold text-xs uppercase tracking-[0.18em] inline-flex items-center gap-2 transition-all"
                 >
+                  <span>Browse SKUs</span>
                   <ArrowUpRight className="w-4 h-4" />
                 </a>
                 <Link
-                  href="/Tree%20India%20Catalogue%20Compressed.pdf"
+                  href="/catalogue.pdf"
                   target="_blank"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#093A31] text-white text-[11px] font-bold uppercase tracking-wider hover:bg-[#062922] transition-all shadow-[0_3px_0_#062922]"
+                  className="h-11 px-6 rounded-md bg-white/[0.08] hover:bg-white/[0.15] border border-white/20 text-white font-bold text-xs uppercase tracking-[0.18em] inline-flex items-center gap-2 transition-all"
                 >
-                  <Download className="w-3.5 h-3.5" />
-                  <span>Download PDF</span>
+                  <Download className="w-4 h-4 text-[#D4A94E]" />
+                  <span>Download Catalog PDF</span>
                 </Link>
               </div>
             </div>
 
-            {/* Center: Tilted Hero Jar Centerpiece */}
-            <div className="md:col-span-4 flex justify-center order-1 md:order-2">
-              <motion.div
-                initial={{ opacity: 0, scale: 0.9, rotate: -10 }}
-                animate={{ opacity: 1, scale: 1, rotate: -6 }}
-                transition={{ duration: 0.6 }}
-                className="relative w-44 h-44 sm:w-52 sm:h-52 md:w-56 md:h-56 filter drop-shadow-[0_24px_34px_rgba(11,79,67,0.22)]"
-              >
-                <div className="absolute inset-4 rounded-full bg-[#D4A94E]/35 blur-2xl -z-10" />
-                <Image
-                  src="/transparent/DJ Choco Eclairs Jar Markup.png"
-                  alt="AAIZA Signature Confectionery"
-                  fill
-                  className="object-contain"
-                  sizes="240px"
-                  priority
-                />
-              </motion.div>
-            </div>
-
-            {/* Right: Tasty Tagline + Stylish Floating Treats & Mascot */}
-            <div className="md:col-span-4 flex flex-col items-center md:items-end text-center md:text-right order-3">
-              <div className="flex items-center gap-2.5 mb-3">
-                <span className="text-xs font-black text-[#093A31] tracking-tight">Tasty in Every Bite</span>
-                <span className="w-8 h-0.5 bg-[#B8862D] rounded-full" />
-                <span className="px-2.5 py-0.5 rounded-full bg-[#E9F2EF] text-[10px] font-black text-[#093A31] uppercase tracking-wider">
-                  100% Halal
-                </span>
-              </div>
-              <div className="flex items-center gap-3">
-                <div className="relative w-16 h-16 rounded-2xl bg-white/90 border border-[#B8862D]/25 p-1.5 shadow-xs -rotate-6">
-                  <Image
-                    src="/transparent/DJ BUTTER COOKIES.png"
-                    alt="Butter Cookies"
-                    fill
-                    className="object-contain p-1"
-                    sizes="70px"
-                  />
+            {/* Right: Real Container Photo + Product Pair */}
+            <div className="lg:col-span-5">
+              <div className="grid grid-cols-2 gap-4">
+                <div className="rounded-2xl overflow-hidden border border-[#C59B43]/35 shadow-xl bg-[#051F1A]">
+                  <div className="relative aspect-[2/3] w-full">
+                    <Image
+                      src="/export/aaiza-conico-container.jpg"
+                      alt="AAIZA Conico Container Export"
+                      fill
+                      className="object-contain"
+                      sizes="260px"
+                      priority
+                    />
+                  </div>
+                  <div className="px-3 py-2 border-t border-[#C59B43]/20 text-[10px] font-bold uppercase tracking-[0.16em] text-[#D4A94E]">
+                    Conico Cartons
+                  </div>
                 </div>
-                <div className="relative w-16 h-16 rounded-2xl bg-white/90 border border-[#093A31]/15 p-1.5 shadow-xs rotate-6">
-                  <Image
-                    src="/transparent/BABA LOVELY POP STRAWBERRY MARKUP.png"
-                    alt="Lovely Pop"
-                    fill
-                    className="object-contain p-1"
-                    sizes="70px"
-                  />
-                </div>
-                <div className="relative w-20 h-20 rounded-[1.5rem] bg-[#E9F2EF] border-2 border-[#B8862D]/35 overflow-hidden shadow-xs">
-                  <Image
-                    src="/transparent/boy-tangy.png"
-                    alt="Tang-y Tamarind"
-                    fill
-                    className="object-contain object-bottom"
-                    sizes="90px"
-                  />
+                <div className="rounded-2xl overflow-hidden border border-[#C59B43]/35 shadow-xl bg-[#051F1A]">
+                  <div className="relative aspect-[2/3] w-full">
+                    <Image
+                      src="/export/aaiza-lovelypop-container.jpg"
+                      alt="AAIZA Lovely Pops Container Export"
+                      fill
+                      className="object-contain"
+                      sizes="260px"
+                      priority
+                    />
+                  </div>
+                  <div className="px-3 py-2 border-t border-[#C59B43]/20 text-[10px] font-bold uppercase tracking-[0.16em] text-[#D4A94E]">
+                    Lovely Pops
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
-
-        {/* Smooth Organic White Wave Transition */}
-        <div className="absolute bottom-0 left-0 right-0 w-full overflow-hidden leading-none pointer-events-none">
-          <svg viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-12 sm:h-16 block" preserveAspectRatio="none">
-            <path d="M0,40 C240,85 480,0 720,40 C960,80 1200,10 1440,45 L1440,80 L0,80 Z" fill="#FFFFFF" />
-          </svg>
         </div>
       </section>
 
       {/* =========================================================================
-          SECTION 2: POPULAR PRODUCTS + CATEGORY PILLS + CLEAN CARDS
+          SECTION 2: CATEGORY FILTERS & EXPORT GRID
       ========================================================================= */}
-      <div id="catalog-grid" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-20 relative z-10">
-
-        {/* Centered "Popular Products" Heading with Playful Burst Lines (Reference Style) */}
-        <div className="text-center mb-8">
-          <div className="inline-flex items-center gap-3">
-            <svg viewBox="0 0 28 24" fill="none" className="w-6 h-5 text-[#B8862D]">
-              <path d="M24 20 L10 14 M22 10 L6 6 M18 22 L14 2" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-            </svg>
-            <h2 className="text-2xl sm:text-4xl font-black text-[#093A31] tracking-tight heading-font">
-              Popular products
-            </h2>
-            <svg viewBox="0 0 28 24" fill="none" className="w-6 h-5 text-[#B8862D] scale-x-[-1]">
-              <path d="M24 20 L10 14 M22 10 L6 6 M18 22 L14 2" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-            </svg>
-          </div>
+      <div id="catalog-grid" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 pt-14 pb-24 relative z-10">
+        <div className="text-center mb-10">
+          <span className="editorial-kicker text-[#B8862D] block mb-2">
+            Wholesale Selection
+          </span>
+          <h2 className="text-3xl sm:text-5xl font-semibold text-[#082E26] heading-font">
+            Export-Ready <span className="italic text-[#B8862D]">Product Lines</span>
+          </h2>
         </div>
 
         {/* Clean Category Filter Strip */}
-        <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-8">
+        <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-9">
           {categories.map((cat) => {
             const isActive = activeCategory === cat.id;
-            const catCount = cat.id === "All" ? products.length : products.filter((p: ProductGroup) => {
-              const pCat = p.category?.toLowerCase() || "";
-              const cTerm = cat.id.toLowerCase();
-              if (cTerm === "lollipops") return pCat.includes("lollipop") || pCat.includes("gum");
-              if (cTerm === "cookies & biscuits") return pCat.includes("biscuit") || pCat.includes("cookie") || pCat.includes("wafer");
-              if (cTerm === "candies & toffees") return pCat.includes("candy") || pCat.includes("toffee");
-              if (cTerm === "chocolates") return pCat.includes("chocolate");
-              return pCat === cTerm;
-            }).length;
+            const catCount =
+              cat.id === "All"
+                ? products.length
+                : products.filter((p: ProductGroup) => {
+                  const pCat = p.category?.toLowerCase() || "";
+                  const cTerm = cat.id.toLowerCase();
+                  if (cTerm === "lollipops") return pCat.includes("lollipop") || pCat.includes("gum");
+                  if (cTerm === "cookies & biscuits") return pCat.includes("biscuit") || pCat.includes("cookie") || pCat.includes("wafer");
+                  if (cTerm === "candies & toffees") return pCat.includes("candy") || pCat.includes("toffee");
+                  if (cTerm === "chocolates") return pCat.includes("chocolate");
+                  return pCat === cTerm;
+                }).length;
 
             return (
               <button
                 key={cat.id}
+                type="button"
                 onClick={() => setActiveCategory(cat.id)}
                 className={cn(
-                  "flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold transition-all border cursor-pointer",
+                  "flex items-center gap-2.5 px-4 py-2.5 rounded-lg text-xs font-bold uppercase tracking-[0.12em] transition-all border cursor-pointer",
                   isActive
-                    ? "bg-[#093A31] text-white border-[#093A31] shadow-sm"
-                    : "bg-[#FBF9F4] text-slate-700 border-[#093A31]/15 hover:border-[#B8862D]"
+                    ? "bg-[#082E26] text-[#FAF8F3] border-[#082E26] shadow-sm"
+                    : "bg-white text-[#082E26] border-[#082E26]/12 hover:border-[#C59B43]"
                 )}
               >
                 <div className="relative w-5 h-5 shrink-0">
                   <Image src={cat.image} alt={cat.label} fill className="object-contain" sizes="24px" />
                 </div>
                 <span>{cat.label}</span>
-                <span className={cn("text-[10px] px-1.5 py-0.5 rounded-full", isActive ? "bg-white/20 text-white" : "bg-white text-slate-500")}>
+                <span
+                  className={cn(
+                    "text-[10px] px-2 py-0.5 rounded font-bold",
+                    isActive ? "bg-[#D4A94E] text-[#051F1A]" : "bg-[#F1EBE0] text-[#4A5D58]"
+                  )}
+                >
                   {catCount}
                 </span>
               </button>
@@ -349,37 +331,39 @@ export default function Products() {
           })}
         </div>
 
-        {/* Bulk Actions Bar */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mb-8 pb-4 border-b border-slate-100">
+        {/* Bulk Selection Bar */}
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mb-8 pb-4 border-b border-[#082E26]/10">
           <div className="flex items-center gap-2.5">
             <Layers className="w-4 h-4 text-[#B8862D]" />
-            <span className="text-xs font-black text-[#093A31] uppercase tracking-wider">
+            <span className="text-xs font-bold text-[#082E26] uppercase tracking-[0.16em]">
               {filteredProducts.length} {t("navProducts") || "Products"} in {getTranslatedCategory(activeCategory)}
             </span>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5">
             <button
+              type="button"
               onClick={() => {
                 const allIds = filteredProducts.map((p: any) => p.id);
-                setSelectedProductIds(prev => {
+                setSelectedProductIds((prev) => {
                   const newIds = [...prev];
-                  allIds.forEach(id => {
+                  allIds.forEach((id) => {
                     if (!newIds.includes(id)) newIds.push(id);
                   });
                   return newIds;
                 });
               }}
-              className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#FBF9F4] border border-[#093A31]/15 text-[#093A31] font-bold text-[11px] uppercase tracking-wider hover:border-[#B8862D] transition-all cursor-pointer"
+              className="flex items-center gap-1.5 px-4 py-2 rounded-md bg-white border border-[#082E26]/15 text-[#082E26] font-bold text-[11px] uppercase tracking-[0.14em] hover:border-[#C59B43] transition-all cursor-pointer"
             >
-              <Check className="w-3.5 h-3.5" />
+              <Check className="w-3.5 h-3.5 text-[#B8862D]" />
               {t("productSelectAll") || "Select All"}
             </button>
 
             {selectedProductIds.length > 0 && (
               <button
+                type="button"
                 onClick={() => setSelectedProductIds([])}
-                className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-red-50 border border-red-200 text-red-600 font-bold text-[11px] uppercase tracking-wider hover:bg-red-100 transition-all cursor-pointer"
+                className="flex items-center gap-1.5 px-4 py-2 rounded-md bg-red-50 border border-red-200 text-red-700 font-bold text-[11px] uppercase tracking-[0.14em] hover:bg-red-100 transition-all cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" />
                 {t("productClearAll") || "Clear All"}
@@ -388,38 +372,41 @@ export default function Products() {
           </div>
         </div>
 
-        {/* Products Grid (Juiceella Clean Editorial Cards) */}
+        {/* Products Grid */}
         <div className="min-h-[400px]">
           {isLoading ? (
             <div className="flex flex-col items-center justify-center py-24 space-y-4">
               <Loader2 className="w-10 h-10 text-[#B8862D] animate-spin" />
-              <p className="text-[#B8862D] font-bold uppercase tracking-widest text-xs">{t("loadingProducts") || "Fetching Product Catalog..."}</p>
+              <p className="text-[#B8862D] font-bold uppercase tracking-[0.2em] text-xs">
+                {t("loadingProducts") || "Fetching Product Catalog..."}
+              </p>
             </div>
           ) : filteredProducts.length > 0 ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
               {filteredProducts.map((product: ProductGroup) => {
-                const isSelected = product.variants.some((v: ProductVariant) => selectedProductIds.includes(v.id));
+                const isSelected = product.variants.some((v: ProductVariant) =>
+                  selectedProductIds.includes(v.id)
+                );
                 return (
                   <motion.div
                     key={product.id}
                     layout
-                    whileHover={{ y: -5 }}
+                    whileHover={{ y: -4 }}
                     className={cn(
-                      "group relative bg-white border rounded-3xl p-4 cursor-pointer transition-all duration-300 flex flex-col justify-between",
+                      "group relative bg-white border rounded-2xl p-4 cursor-pointer transition-all duration-300 flex flex-col justify-between",
                       isSelected
-                        ? "border-[#B8862D] ring-2 ring-[#B8862D]/25 shadow-md"
-                        : "border-slate-200/80 hover:border-[#093A31]/30 shadow-xs hover:shadow-md"
+                        ? "border-[#C59B43] ring-2 ring-[#C59B43]/30 shadow-md"
+                        : "border-[#082E26]/10 hover:border-[#C59B43]/60 shadow-2xs hover:shadow-lg"
                     )}
                     onClick={() => setDetailProduct(product)}
                   >
-                    {/* Top Soft Cream Product Frame */}
-                    <div className="relative aspect-square w-full rounded-2xl bg-[#FBF9F4] flex items-center justify-center p-4 mb-3.5 overflow-hidden">
+                    <div className="relative aspect-square w-full rounded-xl bg-[#FAF8F3] border border-[#082E26]/5 flex items-center justify-center p-4 mb-4 overflow-hidden">
                       {product.variants && product.variants.length > 1 && (
-                        <span className="absolute top-2.5 right-2.5 z-10 text-[9px] font-black px-2 py-0.5 bg-white text-[#093A31] rounded-full border border-[#093A31]/15 uppercase tracking-wider">
+                        <span className="absolute top-2.5 right-2.5 z-10 text-[9px] font-bold px-2.5 py-0.5 bg-white text-[#082E26] rounded border border-[#C59B43]/35 uppercase tracking-[0.14em]">
                           {product.variants.length} {t("navFlavors") || "Flavors"}
                         </span>
                       )}
-                      <div className="relative w-full h-full transition-transform duration-300 -rotate-3 group-hover:rotate-0 group-hover:scale-105">
+                      <div className="relative w-full h-full transition-transform duration-300 group-hover:scale-105">
                         <Image
                           src={product.image || "/aaiza-logo.jpg"}
                           alt={product.name}
@@ -431,21 +418,22 @@ export default function Products() {
                       </div>
                     </div>
 
-                    {/* Card Footer (Title + Stars + Circular Bag/Check Button) */}
                     <div className="flex items-end justify-between gap-2">
                       <div className="min-w-0">
-                        <h3 className={cn(
-                          "text-xs sm:text-sm font-black uppercase tracking-tight truncate heading-font",
-                          isSelected ? "text-[#B8862D]" : "text-[#093A31] group-hover:text-[#093A31]"
-                        )}>
+                        <h3
+                          className={cn(
+                            "text-lg font-semibold leading-tight truncate heading-font",
+                            isSelected ? "text-[#B8862D]" : "text-[#082E26]"
+                          )}
+                        >
                           {product.name}
                         </h3>
-                        <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider truncate mt-0.5">
+                        <p className="text-[10px] font-bold text-[#4A5D58] uppercase tracking-[0.14em] truncate mt-0.5">
                           {getTranslatedCategory(product.category)}
                         </p>
-                        <div className="flex items-center gap-0.5 mt-1.5 text-[#B8862D]">
+                        <div className="flex items-center gap-0.5 mt-1.5 text-[#C59B43]">
                           {[...Array(5)].map((_, sIdx) => (
-                            <Star key={sIdx} className="w-3 h-3 fill-current" />
+                            <Star key={sIdx} className="w-2.5 h-2.5 fill-current" />
                           ))}
                         </div>
                       </div>
@@ -454,14 +442,14 @@ export default function Products() {
                         type="button"
                         onClick={(e) => toggleProductSelection(e, product.id)}
                         className={cn(
-                          "w-9 h-9 rounded-full flex items-center justify-center shrink-0 transition-all border cursor-pointer",
+                          "w-9 h-9 rounded-lg flex items-center justify-center shrink-0 transition-all border cursor-pointer",
                           isSelected
-                            ? "bg-[#093A31] text-white border-[#093A31] shadow-sm"
-                            : "bg-white text-[#093A31] border-slate-200 hover:border-[#093A31] hover:text-[#093A31]"
+                            ? "bg-[#082E26] text-[#D4A94E] border-[#082E26] shadow-xs"
+                            : "bg-[#FAF8F3] text-[#082E26] border-[#082E26]/15 hover:border-[#C59B43]"
                         )}
                         aria-label="Select product for inquiry"
                       >
-                        {isSelected ? <Check className="w-4 h-4" strokeWidth={3} /> : <ShoppingBag className="w-4 h-4" />}
+                        {isSelected ? <Check className="w-4 h-4" strokeWidth={2.5} /> : <ShoppingBag className="w-4 h-4" />}
                       </button>
                     </div>
                   </motion.div>
@@ -470,50 +458,53 @@ export default function Products() {
             </div>
           ) : (
             <div className="text-center py-24">
-              <PackageSearch className="w-14 h-14 text-slate-200 mx-auto mb-4" />
-              <p className="text-slate-500 font-bold uppercase tracking-widest text-xs">No products found in this category.</p>
+              <PackageSearch className="w-14 h-14 text-[#082E26]/20 mx-auto mb-4" />
+              <p className="text-[#4A5D58] font-bold uppercase tracking-[0.18em] text-xs">
+                No products found in this category.
+              </p>
             </div>
           )}
         </div>
 
         {/* =========================================================================
-            SECTION 3: "THE AAIZA PROMISE." (Reference Stepped Cream Promise Card)
+            SECTION 3: "THE AAIZA QUALITY STANDARD" WITH CONTAINER PHOTO
         ========================================================================= */}
-        <div className="mt-16 rounded-[2.5rem] bg-[#FBF9F4] border border-[#B8862D]/25 p-6 sm:p-10 relative overflow-hidden">
+        <div className="mt-16 rounded-2xl bg-[#082E26] text-white border border-[#C59B43]/30 overflow-hidden shadow-xl p-6 sm:p-8">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-            <div className="md:col-span-4 flex justify-center">
-              <div className="relative w-48 h-48 sm:w-56 sm:h-56 filter drop-shadow-lg">
-                <Image
-                  src="/transparent/DJ CREMO COMBINE.png"
-                  alt="AAIZA Quality Promise"
-                  fill
-                  className="object-contain"
-                  sizes="240px"
-                />
-              </div>
+            <div className="md:col-span-4 relative aspect-[2/3] max-w-[260px] mx-auto w-full rounded-xl overflow-hidden border border-[#C59B43]/30 bg-[#051F1A]">
+              <Image
+                src="/export/aaiza-conico-container.jpg"
+                alt="AAIZA Quality Standard Container Export"
+                fill
+                className="object-contain"
+                sizes="260px"
+              />
             </div>
 
             <div className="md:col-span-8">
-              <h2 className="text-2xl sm:text-4xl font-black text-[#093A31] uppercase tracking-tight heading-font mb-4">
-                THE <span className="text-[#093A31]">AAIZA</span> PROMISE.
+              <span className="editorial-kicker text-[#D4A94E] block mb-2">
+                Export Assurance
+              </span>
+              <h2 className="text-3xl sm:text-4xl font-semibold text-white heading-font mb-4">
+                The <span className="italic text-[#D4A94E]">AAIZA</span> Quality Standard
               </h2>
-              <ul className="space-y-2 text-xs sm:text-sm text-slate-700 font-medium mb-6">
+              <ul className="space-y-2.5 text-xs sm:text-sm text-white/80 font-medium mb-7">
                 <li className="flex items-center gap-2.5">
-                  <span className="w-2 h-2 rounded-full bg-[#B8862D] shrink-0" />
+                  <ShieldCheck className="w-4 h-4 text-[#D4A94E] shrink-0" />
                   100% Halal certified confectionery crafted for global retail &amp; wholesale markets.
                 </li>
                 <li className="flex items-center gap-2.5">
-                  <span className="w-2 h-2 rounded-full bg-[#093A31] shrink-0" />
+                  <ShieldCheck className="w-4 h-4 text-[#D4A94E] shrink-0" />
                   Direct FCL &amp; LCL container dispatch from Jebel Ali Port, Dubai to 25+ countries.
                 </li>
                 <li className="flex items-center gap-2.5">
-                  <span className="w-2 h-2 rounded-full bg-[#2E6F2D] shrink-0" />
-                  Climate-resilient packaging keeping biscuits crisp and candies fresh worldwide.
+                  <ShieldCheck className="w-4 h-4 text-[#D4A94E] shrink-0" />
+                  Climate-resilient master cartons keeping biscuits crisp and candies fresh worldwide.
                 </li>
               </ul>
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#093A31] text-white font-bold text-xs uppercase tracking-wider hover:bg-[#062922] transition-all shadow-[0_3px_0_#062922]"
+                className="inline-flex items-center gap-2 px-7 py-3 rounded-md bg-[#D4A94E] text-[#051F1A] font-bold text-xs uppercase tracking-[0.18em] hover:bg-[#C59B43] transition-all"
               >
                 <span>Request Bulk Quote</span>
                 <ArrowRight className="w-4 h-4" />
@@ -532,186 +523,154 @@ export default function Products() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setDetailProduct(null)}
-              className="absolute inset-0 bg-slate-900/70 backdrop-blur-md"
+              className="absolute inset-0 bg-[#051F1A]/75 backdrop-blur-md"
             />
 
             <motion.div
-              initial={{ opacity: 0, y: 10 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 10 }}
-              transition={{ duration: 0.3, ease: "easeOut" }}
-              className="relative bg-white w-full max-w-7xl h-[98vh] md:h-[85vh] max-h-[900px] rounded-[2.5rem] md:rounded-[4rem] shadow-2xl flex flex-col md:flex-row overflow-hidden border-[8px] md:border-[16px] border-white/90 bg-clip-padding"
+              exit={{ opacity: 0, y: 12 }}
+              transition={{ duration: 0.25, ease: "easeOut" }}
+              className="relative bg-white w-full max-w-6xl max-h-[90vh] rounded-2xl shadow-2xl flex flex-col md:flex-row overflow-hidden border border-[#C59B43]/35"
             >
               <button
+                type="button"
                 onClick={() => setDetailProduct(null)}
                 className={cn(
-                  "absolute top-8 z-[70] w-12 h-12 bg-white/90 shadow-xl shadow-slate-200/50 backdrop-blur-md rounded-full flex items-center justify-center text-slate-400 hover:text-[#B8862D] hover:scale-110 active:scale-95 transition-all text-lg",
-                  isRTL ? "left-8" : "right-8"
+                  "absolute top-5 z-[70] w-10 h-10 bg-[#FAF8F3] border border-[#082E26]/15 rounded-lg flex items-center justify-center text-[#082E26] hover:border-[#C59B43] transition-all cursor-pointer",
+                  isRTL ? "left-5" : "right-5"
                 )}
+                aria-label="Close modal"
               >
-                <X className="w-6 h-6" strokeWidth={3} />
+                <X className="w-5 h-5" />
               </button>
 
-              {/* Main Modal Content */}
-              <div className="flex-1 flex flex-col md:flex-row overflow-hidden h-full">
-                
-                {/* 1. Left Section: Hero Product Image (White Background) */}
-                <div className="w-full md:w-[42%] bg-white p-8 sm:p-12 md:p-16 flex flex-col items-center justify-center relative shrink-0">
+              <div className="flex-1 flex flex-col md:flex-row overflow-y-auto md:overflow-hidden">
+                {/* 1. Left Product Frame */}
+                <div className="w-full md:w-[42%] bg-[#FAF8F3] p-8 sm:p-12 flex items-center justify-center relative shrink-0 min-h-[260px]">
                   <AnimatePresence mode="wait">
                     <motion.div
                       key={activeImage}
-                      initial={{ opacity: 0, scale: 0.95 }}
+                      initial={{ opacity: 0, scale: 0.96 }}
                       animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0, scale: 0.95 }}
+                      exit={{ opacity: 0, scale: 0.96 }}
                       transition={{ duration: 0.2 }}
-                      className="w-full h-full relative z-10"
+                      className="w-full h-56 md:h-80 relative"
                     >
                       <Image
                         src={activeImage || "/aaiza-logo.jpg"}
                         alt={detailProduct.name}
                         fill
                         priority
-                        className="object-contain filter drop-shadow-[0_30px_60px_rgba(0,0,0,0.08)]"
-                        sizes="(max-width: 768px) 100vw, 50vw"
+                        className="object-contain"
+                        sizes="(max-width: 768px) 100vw, 45vw"
                       />
                     </motion.div>
                   </AnimatePresence>
                 </div>
 
-                {/* Right Area Wrapper (Details + Sidebar) with background change */}
-                <div className="flex-1 flex flex-col md:flex-row bg-[#fafbff] h-full overflow-hidden">
-                  {/* 2. Middle Section: Content & Actions */}
-                  <div className={cn(
-                    "w-full md:w-[65%] p-8 sm:p-12 md:p-16 flex flex-col justify-center h-full relative z-20 border-r border-slate-100/50",
-                    isRTL ? "text-right" : "text-left"
-                  )}>
-                    <div className="mb-12">
-                      <span className="inline-flex items-center px-5 py-2 rounded-full bg-white text-[#093A31] font-black tracking-[0.2em] text-[10px] uppercase mb-6 shadow-sm border border-slate-100">
-                        {getTranslatedCategory(detailProduct.category)}
-                      </span>
-                      <h2 className="text-4xl sm:text-5xl md:text-6xl font-black text-[#093A31] uppercase tracking-tighter leading-[0.85] heading-font mb-6 drop-shadow-sm">
-                        {detailProduct.name}
-                      </h2>
-                      <div className="h-2 w-20 bg-[#B8862D] rounded-full"></div>
-                    </div>
+                {/* 2. Right Wrapper */}
+                <div className="flex-1 flex flex-col md:flex-row bg-white overflow-hidden">
+                  <div
+                    className={cn(
+                      "w-full md:w-[62%] p-7 sm:p-10 flex flex-col justify-center border-b md:border-b-0 md:border-r border-[#082E26]/10",
+                      isRTL ? "text-right" : "text-left"
+                    )}
+                  >
+                    <span className="inline-flex self-start items-center px-3 py-1 rounded bg-[#F1EBE0] text-[#082E26] font-bold tracking-[0.2em] text-[10px] uppercase mb-4">
+                      {getTranslatedCategory(detailProduct.category)}
+                    </span>
+                    <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#082E26] leading-[1.02] heading-font mb-4">
+                      {detailProduct.name}
+                    </h2>
+                    <div className="h-[2px] w-16 bg-[#C59B43] mb-7" />
 
-                    <div className="flex flex-col gap-5">
+                    <div className="flex flex-col gap-3">
                       <Link
-                        href={`https://wa.me/971545897386?text=${encodeURIComponent(`Hello, I am interested in ${detailProduct.name} ${detailProduct.variants.find(v => v.id === detailProduct.id)?.name || ""}. Can you provide more details?`)}`}
+                        href={`https://wa.me/971545897386?text=${encodeURIComponent(
+                          `Hello AAIZA FOOD TRADING FZCO, I am interested in ${detailProduct.name} (${detailProduct.variants.find((v) => v.id === detailProduct.id)?.name || "Original"}). Please share FOB/CIF pricing.`
+                        )}`}
                         target="_blank"
-                        className="h-16 lg:h-18 rounded-[2rem] font-black uppercase tracking-widest text-[13px] transition-all flex items-center justify-center gap-4 transform active:scale-95 bg-[#25D366] text-white hover:bg-[#128C7E] hover:scale-[1.02] shadow-[0_20px_40px_rgba(37,211,102,0.15)]"
+                        className="h-12 rounded-lg font-bold uppercase tracking-[0.16em] text-xs transition-all flex items-center justify-center gap-3 bg-[#25D366] text-white hover:bg-[#1FB857]"
                       >
-                        <WhatsAppIcon className="w-6 h-6" />
-                        Connect on WhatsApp
+                        <WhatsAppIcon className="w-5 h-5" />
+                        <span>Connect on WhatsApp</span>
                       </Link>
 
                       <button
-                        onClick={(e) => { toggleProductSelection(e as any, detailProduct.id); setDetailProduct(null); }}
+                        type="button"
+                        onClick={(e) => {
+                          toggleProductSelection(e as any, detailProduct.id);
+                          setDetailProduct(null);
+                        }}
                         className={cn(
-                          "h-16 lg:h-18 rounded-[2rem] font-black uppercase tracking-widest text-[13px] transition-all flex items-center justify-center gap-4 transform active:scale-95",
-                          selectedProductIds.includes(detailProduct.id) 
-                            ? "bg-[#093A31] text-white shadow-[0_20px_40px_rgba(1,73,149,0.15)]" 
-                            : "bg-[#B8862D] text-white hover:bg-[#9A6E22] hover:scale-[1.02] shadow-[0_20px_40px_rgba(255,92,138,0.15)]"
+                          "h-12 rounded-lg font-bold uppercase tracking-[0.16em] text-xs transition-all flex items-center justify-center gap-2 cursor-pointer",
+                          selectedProductIds.includes(detailProduct.id)
+                            ? "bg-[#082E26] text-[#D4A94E]"
+                            : "bg-[#C59B43] text-[#051F1A] hover:bg-[#B8862D]"
                         )}
                       >
-                        {selectedProductIds.includes(detailProduct.id) ? t("productDeselect") : t("productAddInquiry")}
-                        <ArrowRight className="w-6 h-6" strokeWidth={3} />
+                        <span>
+                          {selectedProductIds.includes(detailProduct.id)
+                            ? t("productDeselect")
+                            : t("productAddInquiry")}
+                        </span>
+                        <ArrowRight className="w-4 h-4" />
                       </button>
                     </div>
                   </div>
 
-                  {/* 3. Right Section: Compact Variants Sidebar */}
-                  <div className={cn(
-                    "hidden md:flex w-[35%] flex-col overflow-y-auto custom-scrollbar p-8",
-                    isRTL && "order-first"
-                  )}>
-                    <div className="flex flex-col h-full">
-                      <div className="flex items-center justify-between mb-6">
-                        <p className="text-[11px] font-black text-slate-400 uppercase tracking-[0.2em] font-sans">Flavors</p>
-                        <span className="text-[10px] font-bold text-[#B8862D] bg-[#F3EDE2] px-2.5 py-1 rounded-lg">{detailProduct.variants.length}</span>
-                      </div>
-                      
-                      <div className="grid grid-cols-2 gap-3 pb-8">
-                        {detailProduct.variants.map((v: ProductVariant, i: number) => {
-                          const isSelected = activeImage === v.image || detailProduct.id === v.id;
-                          return (
-                            <button
-                              key={i}
-                              onClick={() => {
-                                setActiveImage(v.image);
-                                setDetailProduct({ ...detailProduct, id: v.id, image: v.image });
-                              }}
-                              className={cn(
-                                "group relative aspect-square w-full bg-white p-2 rounded-2xl border-2 transition-all hover:scale-105 active:scale-95 overflow-hidden flex items-center justify-center shadow-sm",
-                                isSelected ? "border-[#B8862D] ring-4 ring-[#B8862D]/20" : "border-slate-100 hover:border-[#B8862D]/40"
-                              )}
-                              title={v.name}
-                            >
-                              <Image src={v.image || "/aaiza-logo.jpg"} fill className="object-contain p-2" alt={v.name} sizes="100px" />
-                              {isSelected && (
-                                <div className="absolute top-1.5 right-1.5 w-4 h-4 bg-[#B8862D] rounded-full flex items-center justify-center border-2 border-white z-20">
-                                  <Check className="w-1.5 h-1.5 text-white" strokeWidth={6} />
-                                </div>
-                              )}
-                            </button>
-                          );
-                        })}
-                      </div>
+                  {/* 3. Variants Sidebar (Desktop) + Horizontal Row (Mobile) */}
+                  <div
+                    className={cn(
+                      "w-full md:w-[38%] flex flex-col p-6 md:overflow-y-auto custom-scrollbar bg-[#FAF8F3]/50",
+                      isRTL && "md:order-first"
+                    )}
+                  >
+                    <div className="flex items-center justify-between mb-4">
+                      <p className="text-[10px] font-bold text-[#4A5D58] uppercase tracking-[0.2em]">
+                        Available Flavors
+                      </p>
+                      <span className="text-[10px] font-bold text-[#082E26] bg-[#F1EBE0] px-2.5 py-0.5 rounded">
+                        {detailProduct.variants.length}
+                      </span>
+                    </div>
 
-                      <div className="mt-auto pt-6 border-t border-slate-100">
-                        <p className="text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-1">Selected Flavor</p>
-                        <p className="text-[11px] font-black text-[#B8862D] uppercase tracking-normal truncate">
-                          {detailProduct.variants.find(v => v.id === detailProduct.id)?.name || "Original"}
-                        </p>
-                      </div>
+                    <div className="grid grid-cols-3 md:grid-cols-2 gap-2.5">
+                      {detailProduct.variants.map((v: ProductVariant, i: number) => {
+                        const isVarSelected = activeImage === v.image || detailProduct.id === v.id;
+                        return (
+                          <button
+                            key={i}
+                            type="button"
+                            onClick={() => {
+                              setActiveImage(v.image);
+                              setDetailProduct({ ...detailProduct, id: v.id, image: v.image });
+                            }}
+                            className={cn(
+                              "relative aspect-square w-full bg-white p-2 rounded-xl border transition-all overflow-hidden flex items-center justify-center cursor-pointer",
+                              isVarSelected
+                                ? "border-[#C59B43] ring-2 ring-[#C59B43]/30"
+                                : "border-[#082E26]/10 hover:border-[#C59B43]/50"
+                            )}
+                            title={v.name}
+                          >
+                            <Image src={v.image || "/aaiza-logo.jpg"} fill className="object-contain p-1.5" alt={v.name} sizes="100px" />
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    <div className="mt-5 pt-4 border-t border-[#082E26]/10">
+                      <p className="text-[9px] font-bold text-[#4A5D58] uppercase tracking-[0.18em] mb-0.5">
+                        Selected Variant
+                      </p>
+                      <p className="text-xs font-bold text-[#082E26] uppercase tracking-wider truncate">
+                        {detailProduct.variants.find((v) => v.id === detailProduct.id)?.name || "Original"}
+                      </p>
                     </div>
                   </div>
                 </div>
-
-                {/* Mobile Variant View */}
-                <div className="md:hidden p-8 pt-0 bg-white">
-                  <div className="h-[1px] w-full bg-slate-100 mb-6"></div>
-                  <div className="flex flex-row overflow-x-auto gap-4 pb-4 no-scrollbar">
-                    {detailProduct.variants.map((v: ProductVariant, i: number) => (
-                      <button
-                        key={i}
-                        onClick={() => {
-                          setActiveImage(v.image);
-                          setDetailProduct({ ...detailProduct, id: v.id, image: v.image });
-                        }}
-                        className={cn(
-                          "flex-shrink-0 w-20 h-20 bg-slate-50 p-2 rounded-xl border-2 transition-all shadow-sm relative",
-                          (activeImage === v.image || detailProduct.id === v.id) ? "border-[#B8862D] bg-white" : "border-slate-100"
-                        )}
-                      >
-                        <Image src={v.image || "/aaiza-logo.jpg"} fill className="object-contain p-2" alt={v.name} sizes="80px" />
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Mobile Variant View */}
-                <div className="md:hidden p-8 pt-0 bg-white">
-                  <div className="h-[1px] w-full bg-slate-100 mb-6"></div>
-                  <div className="flex flex-row overflow-x-auto gap-4 pb-4 no-scrollbar">
-                    {detailProduct.variants.map((v: ProductVariant, i: number) => (
-                      <button
-                        key={i}
-                        onClick={() => {
-                          setActiveImage(v.image);
-                          setDetailProduct({ ...detailProduct, id: v.id, image: v.image });
-                        }}
-                        className={cn(
-                          "flex-shrink-0 w-20 h-20 bg-slate-50 p-2 rounded-xl border-2 transition-all shadow-sm relative",
-                          (activeImage === v.image || detailProduct.id === v.id) ? "border-[#B8862D] bg-white" : "border-slate-100"
-                        )}
-                      >
-                        <Image src={v.image || "/aaiza-logo.jpg"} fill className="object-contain p-2" alt={v.name} sizes="80px" />
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
               </div>
             </motion.div>
           </div>
@@ -722,32 +681,32 @@ export default function Products() {
       <AnimatePresence>
         {selectedProductIds.length > 0 && (
           <motion.div
-            initial={{ opacity: 0, y: 100 }}
+            initial={{ opacity: 0, y: 80 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 100 }}
-            className="fixed bottom-10 left-0 right-0 z-[5000] flex justify-center px-4"
+            exit={{ opacity: 0, y: 80 }}
+            className="fixed bottom-7 left-0 right-0 z-[5000] flex justify-center px-4"
           >
-            <div className="bg-[#B8862D] rounded-full shadow-[0_20px_40px_rgba(255,92,138,0.4)] p-2.5 flex items-center gap-6 md:gap-10 px-8 border-4 border-white/20">
-              <div className="flex items-center gap-4">
-                <span className="flex items-center justify-center w-12 h-12 rounded-full bg-white text-[#B8862D] font-black text-sm shadow-inner">
+            <div className="bg-[#082E26] rounded-xl shadow-2xl p-3 flex items-center gap-5 sm:gap-8 px-5 sm:px-7 border border-[#C59B43]/50">
+              <div className="flex items-center gap-3">
+                <span className="flex items-center justify-center w-9 h-9 rounded-lg bg-[#D4A94E] text-[#051F1A] font-bold text-sm">
                   {selectedProductIds.length}
                 </span>
-                <span className="text-white font-black text-[12px] tracking-[0.2em] uppercase hidden sm:block drop-shadow-sm">
+                <span className="text-white font-bold text-xs tracking-[0.16em] uppercase hidden sm:block">
                   {t("productSelectedCount")}
                 </span>
               </div>
 
               <Link
                 href={`/contact?items=${selectedProductIds.join(",")}`}
-                className="bg-white text-[#093A31] hover:bg-slate-50 hover:scale-105 active:scale-95 px-8 sm:px-12 h-14 flex items-center gap-3 rounded-full font-black uppercase text-[12px] tracking-widest transition-all shadow-[0_10px_20px_rgba(0,0,0,0.1)]"
+                className="bg-[#D4A94E] text-[#051F1A] hover:bg-[#C59B43] px-6 h-10 flex items-center gap-2 rounded-lg font-bold uppercase text-xs tracking-[0.14em] transition-all"
               >
-                {t("productBulkInquiryBtn")} <ArrowRight className={cn("w-5 h-5 ml-2", isRTL && "rotate-180")} strokeWidth={3} />
+                <span>{t("productBulkInquiryBtn")}</span>
+                <ArrowRight className={cn("w-4 h-4", isRTL && "rotate-180")} />
               </Link>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
-
     </div>
   );
 }

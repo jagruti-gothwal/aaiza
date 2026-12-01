@@ -1,15 +1,16 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-jakarta);
-  --font-heading: var(--font-fraunces);
-  
-  --color-brand-blue: #093A31;
-  --color-brand-red: #B8862D;
-  --color-brand-amber: #D4A94E;
-  --color-slate-50: #FBF9F4;
-  --color-slate-100: #F3EDE2;
-  
+  --font-sans: var(--font-sans), "Manrope", system-ui, sans-serif;
+  --font-heading: var(--font-display), "Cormorant Garamond", Georgia, serif;
+
+  --color-brand-emerald: #082E26;
+  --color-brand-forest: #093A31;
+  --color-brand-gold: #C59B43;
+  --color-brand-champagne: #D4A94E;
+  --color-alabaster: #FAF8F3;
+  --color-travertine: #F1EBE0;
+
   @keyframes spotlight {
     0% {
       opacity: 0;
@@ -17,64 +18,79 @@
     }
     100% {
       opacity: 1;
-      transform: translate(-50%,-40%) scale(1);
+      transform: translate(-50%, -40%) scale(1);
     }
   }
 }
 
 .animate-spotlight {
-  animation: spotlight 2s ease .75s 1 forwards;
+  animation: spotlight 2s ease 0.75s 1 forwards;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
   }
-  
+
   body {
-    background-color: #FBF9F4;
-    color: #11221E;
-    font-family: var(--font-jakarta), sans-serif;
+    background-color: #FAF8F3;
+    color: #0F1F1B;
+    font-family: var(--font-sans), "Manrope", system-ui, sans-serif;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 }
 
 .heading-font {
-  font-family: var(--font-fraunces), Georgia, serif;
+  font-family: var(--font-display), "Cormorant Garamond", Georgia, serif;
   letter-spacing: -0.02em;
 }
 
-.wavy-divider {
-  position: absolute;
-  bottom: -1px;
-  left: 0;
-  width: 100%;
-  line-height: 0;
-  z-index: 40;
-  pointer-events: none;
+.editorial-kicker {
+  font-family: var(--font-sans), "Manrope", sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
 }
 
-.wavy-divider svg {
-  display: block;
-  width: 101%;
-  height: 120px;
+.luxury-hairline {
+  border-color: rgba(197, 155, 67, 0.25);
 }
 
 .candy-shimmer {
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.4) 50%, rgba(255, 255, 255, 0) 100%);
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(212, 169, 78, 0.28) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
   background-size: 200% 100%;
   animation: shimmer 3s infinite linear;
 }
 
 @keyframes shimmer {
-  0% { background-position: -150% 0%; }
-  100% { background-position: 150% 0%; }
+  0% {
+    background-position: -150% 0%;
+  }
+  100% {
+    background-position: 150% 0%;
+  }
 }
 
 .text-gradient {
-  background: linear-gradient(135deg, #0B4F43 0%, #C59238 100%);
+  background: linear-gradient(135deg, #082E26 0%, #C59B43 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
 }
 
 /* Hide scrollbar for Chrome, Safari and Opera */
@@ -84,13 +100,13 @@
 
 /* Hide scrollbar for IE, Edge and Firefox */
 .no-scrollbar {
-  -ms-overflow-style: none;  /* IE and Edge */
-  scrollbar-width: none;  /* Firefox */
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 /* Custom Scrollbar */
 .custom-scrollbar::-webkit-scrollbar {
-  width: 6px;
+  width: 5px;
 }
 
 .custom-scrollbar::-webkit-scrollbar-track {
@@ -98,7 +114,7 @@
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background: #C59238;
+  background: #C59B43;
   border-radius: 10px;
 }
 
@@ -108,5 +124,5 @@
 
 .custom-scrollbar {
   scrollbar-width: thin;
-  scrollbar-color: #C59238 transparent;
+  scrollbar-color: #C59B43 transparent;
 }

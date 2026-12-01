@@ -1,8 +1,18 @@
 "use client";
 import {
-  FileText, Truck, Network, ShieldCheck, Factory,
-  Clock, PackageCheck, Handshake, Download,
-  ArrowRight, CheckCircle2, Award, Zap, Ship
+  FileText,
+  Truck,
+  Network,
+  ShieldCheck,
+  Factory,
+  Clock,
+  PackageCheck,
+  Handshake,
+  Download,
+  ArrowRight,
+  CheckCircle2,
+  Award,
+  Ship,
 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { cn } from "@/lib/utils";
@@ -15,9 +25,24 @@ export default function Export() {
   const { t, isRTL } = useLanguage();
 
   const offerings = [
-    { name: t("exportOffering1Title"), desc: t("exportOffering1Desc"), icon: PackageCheck, bg: "bg-[#E9F2EF] border-[#093A31]/10", iconColor: "text-[#093A31]", doodle: "wave" },
-    { name: t("exportOffering2Title"), desc: t("exportOffering2Desc"), icon: FileText, bg: "bg-[#F3EDE2] border-[#B8862D]/25", iconColor: "text-[#9A6E22]", doodle: "arc" },
-    { name: t("exportOffering3Title"), desc: t("exportOffering3Desc"), icon: Truck, bg: "bg-[#E9F2EF] border-[#093A31]/15", iconColor: "text-[#062922]", doodle: "vertical" },
+    {
+      name: t("exportOffering1Title"),
+      desc: t("exportOffering1Desc"),
+      icon: PackageCheck,
+      bg: "bg-white border-[#082E26]/10",
+    },
+    {
+      name: t("exportOffering2Title"),
+      desc: t("exportOffering2Desc"),
+      icon: FileText,
+      bg: "bg-[#F1EBE0]/65 border-[#C59B43]/30",
+    },
+    {
+      name: t("exportOffering3Title"),
+      desc: t("exportOffering3Desc"),
+      icon: Truck,
+      bg: "bg-white border-[#082E26]/10",
+    },
   ];
 
   const whyWorkWithUs = [
@@ -42,130 +67,84 @@ export default function Export() {
 
   return (
     <div
-      className="bg-white min-h-screen font-sans text-[#093A31] overflow-x-hidden selection:bg-[#D4A94E] selection:text-[#093A31]"
+      className="bg-[#FAF8F3] min-h-screen font-sans text-[#0F1F1B] overflow-x-hidden"
       dir={isRTL ? "rtl" : "ltr"}
     >
-
       {/* =========================================================================
-          SECTION 1: STYLISH EDITORIAL HERO WITH WAVE, RIBBONS & FLOATING TREATS
+          SECTION 1: ARCHITECTURAL DUBAI EXPORT HERO
       ========================================================================= */}
-      <section className="relative pt-24 sm:pt-28 pb-24 sm:pb-28 overflow-hidden bg-gradient-to-br from-[#FBF9F4] via-[#FBF9F4] to-[#E9F2EF]">
-
-        {/* Subtle Burj Khalifa Sketch Watermark */}
-        <div className="absolute inset-0 pointer-events-none opacity-[0.07]">
+      <section className="relative pt-12 md:pt-16 pb-20 sm:pb-24 bg-[#082E26] text-white overflow-hidden border-b border-[#C59B43]/30">
+        <div
+          className="absolute inset-0 pointer-events-none opacity-[0.04]"
+          style={{
+            backgroundImage:
+              "linear-gradient(#D4A94E 1px, transparent 1px), linear-gradient(90deg, #D4A94E 1px, transparent 1px)",
+            backgroundSize: "64px 64px",
+          }}
+        />
+        <div className="absolute inset-0 pointer-events-none opacity-[0.06]">
           <Image
             src="/dubai/dubai-burj-sketch.jpg"
             alt=""
             fill
-            className="object-cover object-bottom mix-blend-multiply"
+            className="object-cover object-bottom mix-blend-luminosity"
             sizes="100vw"
             priority
           />
         </div>
 
-        {/* Playful Looping Ribbons */}
-        <svg
-          viewBox="0 0 1200 380"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          className="absolute inset-0 w-full h-full pointer-events-none opacity-65"
-        >
-          <path
-            d="M50 260 C 240 100, 480 320, 650 160 C 820 0, 990 240, 1160 110"
-            stroke="#D4A94E"
-            strokeWidth="9"
-            strokeLinecap="round"
-            strokeOpacity="0.45"
-          />
-          <path
-            d="M120 120 C 310 250, 540 40, 760 200 C 920 300, 1060 150, 1180 200"
-            stroke="#D4E6E0"
-            strokeWidth="7"
-            strokeLinecap="round"
-            strokeOpacity="0.55"
-          />
-        </svg>
-
-        {/* Floating Confectionery Accents */}
-        <motion.div
-          animate={{ y: [0, -10, 0], rotate: [-8, 4, -8] }}
-          transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-          className="hidden lg:block absolute bottom-20 left-8 xl:left-16 w-28 h-28 pointer-events-none z-20 filter drop-shadow-[0_14px_20px_rgba(11,79,67,0.16)]"
-        >
-          <Image src="/transparent/DJ American Biscuits Markup Combine.png" alt="Export Biscuits" fill className="object-contain" sizes="120px" />
-        </motion.div>
-
-        <motion.div
-          animate={{ y: [0, 10, 0], rotate: [6, -4, 6] }}
-          transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
-          className="hidden lg:block absolute bottom-20 right-8 xl:right-16 w-28 h-28 pointer-events-none z-20 filter drop-shadow-[0_14px_20px_rgba(197,146,56,0.2)]"
-        >
-          <Image src="/transparent/DJ Conico Chocolate.png" alt="Export Chocolates" fill className="object-contain" sizes="120px" />
-        </motion.div>
-
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 pt-4">
-          <div className="flex flex-wrap items-center justify-center gap-2 mb-5">
-            <span className="px-4 py-1.5 rounded-full bg-white border border-[#093A31]/15 text-[#093A31] text-[10px] font-black uppercase tracking-widest shadow-xs">
-              🇦🇪 {t("exportCapabilities")}
-            </span>
-            <span className="px-3.5 py-1 rounded-full bg-[#D4A94E] text-[#062922] text-xs font-black -rotate-3 shadow-xs">
-              #jebelali
-            </span>
-            <span className="px-3.5 py-1 rounded-full bg-[#E9F2EF] text-[#062922] text-xs font-black rotate-3 shadow-xs">
-              #fclcontainers
-            </span>
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-12 text-center relative z-10">
+          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-md bg-white/[0.06] border border-[#C59B43]/35 text-[#D4A94E] text-[10px] font-bold uppercase tracking-[0.22em] mb-6">
+            <Ship className="w-3.5 h-3.5" />
+            <span>{t("exportCapabilities")} · DP World Jebel Ali</span>
           </div>
 
           <motion.h1
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="text-4xl sm:text-6xl md:text-7xl font-black text-[#093A31] heading-font tracking-tight uppercase leading-[0.95] mb-5"
+            className="text-5xl sm:text-6xl md:text-7xl font-semibold text-white heading-font leading-[0.98] mb-5"
           >
-            {t("exportDeskTitle").split(" ").map((word, i) => (
-              <span key={i} className="inline-block mr-3 last:text-[#B8862D]">
+            {t("exportDeskTitle").split(" ").map((word, i, arr) => (
+              <span
+                key={i}
+                className={cn("inline-block mr-3", i === arr.length - 1 && "italic text-[#D4A94E]")}
+              >
                 {word}
               </span>
             ))}
           </motion.h1>
 
-          <p className="text-sm sm:text-base text-slate-600 max-w-xl mx-auto leading-relaxed font-semibold mb-7">
+          <p className="text-sm sm:text-base text-white/75 max-w-xl mx-auto leading-relaxed font-medium mb-8">
             {t("exportDeskDesc")}
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-3.5">
             <Link
-              href="/Tree%20India%20Catalogue%20Compressed.pdf"
+              href="/catalogue.pdf"
               target="_blank"
-              className="inline-flex items-center gap-2 bg-[#093A31] text-white px-7 py-3.5 rounded-full font-bold text-xs uppercase tracking-wider hover:bg-[#062922] transition-all shadow-[0_4px_0_#062922] hover:-translate-y-0.5"
+              className="inline-flex items-center gap-2 bg-[#D4A94E] hover:bg-[#C59B43] text-[#051F1A] px-7 py-3.5 rounded-md font-bold text-xs uppercase tracking-[0.18em] transition-all"
             >
               <Download className="w-4 h-4" />
-              {t("navDownload")}
+              <span>{t("navDownload")}</span>
             </Link>
 
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 bg-[#F3EDE2] text-[#093A31] border-2 border-[#B8862D]/40 px-7 py-3.5 rounded-full font-bold text-xs uppercase tracking-wider hover:bg-[#F3EDE2] transition-all hover:-translate-y-0.5"
+              className="inline-flex items-center gap-2 bg-white/[0.08] hover:bg-white/[0.15] text-white border border-white/20 px-7 py-3.5 rounded-md font-bold text-xs uppercase tracking-[0.18em] transition-all"
             >
-              {t("exportContactAgent")}
-              <ArrowRight className="w-4 h-4" />
+              <span>{t("exportContactAgent")}</span>
+              <ArrowRight className="w-4 h-4 text-[#D4A94E]" />
             </Link>
           </div>
-        </div>
-
-        {/* Smooth Organic White Wave Transition */}
-        <div className="absolute bottom-0 left-0 right-0 w-full overflow-hidden leading-none pointer-events-none">
-          <svg viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-12 sm:h-16 block" preserveAspectRatio="none">
-            <path d="M0,40 C240,85 480,0 720,40 C960,80 1200,10 1440,45 L1440,80 L0,80 Z" fill="#FFFFFF" />
-          </svg>
         </div>
       </section>
 
       {/* =========================================================================
-          SECTION 2: FLOATING EXPORT STATS PILL BAR
+          SECTION 2: FLOATING STATS BAR
       ========================================================================= */}
       <section className="relative z-20 -mt-10 px-4 mb-16">
-        <div className="max-w-5xl mx-auto bg-white rounded-3xl shadow-md border border-[#093A31]/10 p-6 sm:p-8 grid grid-cols-2 lg:grid-cols-4 gap-6 divide-x divide-slate-100">
+        <div className="max-w-5xl mx-auto bg-white rounded-2xl shadow-lg border border-[#082E26]/10 p-6 sm:p-8 grid grid-cols-2 lg:grid-cols-4 gap-6 divide-x divide-[#082E26]/10">
           {[
             { label: t("exportStatsGlobal"), val: "25+", sub: t("exportStatsCountries") },
             { label: t("exportStatsProducts"), val: "100+", sub: t("exportStatsSKUs") },
@@ -173,37 +152,113 @@ export default function Export() {
             { label: t("exportStatsSuccess"), val: "99%", sub: t("exportStatsDelivery") },
           ].map((stat, i) => (
             <div key={i} className="text-center px-3">
-              <div className="text-3xl sm:text-4xl font-black text-[#093A31] mb-1 heading-font">{stat.val}</div>
-              <div className="text-[11px] font-black uppercase tracking-widest text-[#B8862D]">{stat.label}</div>
-              <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mt-0.5">{stat.sub}</div>
+              <div className="text-3xl sm:text-4xl font-semibold text-[#082E26] mb-1 heading-font">
+                {stat.val}
+              </div>
+              <div className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#B8862D]">
+                {stat.label}
+              </div>
+              <div className="text-[10px] font-medium text-[#4A5D58] uppercase tracking-wider mt-0.5">
+                {stat.sub}
+              </div>
             </div>
           ))}
         </div>
       </section>
 
       {/* =========================================================================
-          SECTION 3: 3 PASTEL ROUNDED-SQUARE CORE COMPETENCY CARDS (WITH DOODLES)
+          SECTION 3: REAL CONTAINER LOADING & MASTER CARTON PACKAGING SHOWCASE
       ========================================================================= */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mb-16">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
-          <div className="relative">
-            <svg viewBox="0 0 100 100" fill="#E9F2EF" className="w-20 h-20 absolute -top-5 -left-5 -z-10">
-              <path d="M50 5 L58 18 L73 13 L73 28 L88 30 L81 44 L93 54 L80 63 L86 78 L71 78 L69 93 L55 86 L45 96 L36 83 L21 88 L22 73 L7 70 L14 56 L3 46 L16 37 L11 22 L26 22 L29 7 L43 15 Z" />
-            </svg>
-            <span className="inline-flex items-center gap-2 bg-[#E9F2EF] text-[#093A31] px-4 py-1 rounded-full font-black tracking-widest text-[10px] uppercase border border-[#093A31]/15 mb-3">
-              <Zap className="w-3.5 h-3.5 text-[#B8862D]" />
-              {t("exportCoreCompetencies")}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 mb-20">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <span className="editorial-kicker text-[#B8862D] block mb-2">
+              FCL Container Operations
             </span>
-            <h2 className="text-2xl sm:text-4xl font-black text-[#093A31] uppercase tracking-tight heading-font">
-              {t("exportOfferingsTitle")}
+            <h2 className="text-3xl sm:text-5xl font-semibold text-[#082E26] heading-font">
+              AAIZA Master Cartons &amp;{" "}
+              <span className="italic text-[#B8862D]">Container Dispatch</span>
             </h2>
           </div>
+          <p className="text-xs sm:text-sm text-[#4A5D58] max-w-md font-medium">
+            Custom corrugated export master cartons engineered for 20ft &amp; 40ft High Cube maritime freight.
+          </p>
+        </div>
 
-          <div className="flex flex-wrap gap-2">
-            <span className="px-3.5 py-1 rounded-full bg-[#FBF9F4] border border-[#093A31]/15 text-[#093A31] text-xs font-bold -rotate-3">#fcl</span>
-            <span className="px-3.5 py-1 rounded-full bg-[#D4A94E] text-[#062922] text-xs font-black rotate-2">#customs</span>
-            <span className="px-3.5 py-1 rounded-full bg-[#E9F2EF] text-[#062922] text-xs font-black -rotate-2">#worldwide</span>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div className="bg-white rounded-2xl p-5 border border-[#082E26]/10 shadow-xs grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
+            <div className="sm:col-span-6 relative aspect-[2/3] w-full rounded-xl overflow-hidden bg-[#FAF8F3]">
+              <Image
+                src="/export/aaiza-conico-container.jpg"
+                alt="AAIZA Food Trading FZCO Conico Crispy Cone Container Load"
+                fill
+                className="object-contain"
+                sizes="(max-width: 640px) 100vw, 280px"
+              />
+            </div>
+            <div className="sm:col-span-6">
+              <span className="editorial-kicker text-[#B8862D] block mb-1.5">
+                Chocolate Cones &amp; Cookies
+              </span>
+              <h3 className="heading-font text-2xl sm:text-3xl font-semibold text-[#082E26] mb-2.5 leading-tight">
+                Conico Crispy Cone · Container Loading
+              </h3>
+              <p className="text-xs sm:text-sm text-[#4A5D58] font-medium leading-relaxed mb-4">
+                High-density stacking in AAIZA FOOD TRADING FZCO branded master cartons (~2,600 cartons per 40ft HC).
+              </p>
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-[#082E26] hover:text-[#B8862D]"
+              >
+                <span>Get Pricing</span>
+                <ArrowRight className="w-3.5 h-3.5 text-[#B8862D]" />
+              </Link>
+            </div>
           </div>
+
+          <div className="bg-white rounded-2xl p-5 border border-[#082E26]/10 shadow-xs grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
+            <div className="sm:col-span-6 relative aspect-[2/3] w-full rounded-xl overflow-hidden bg-[#FAF8F3]">
+              <Image
+                src="/export/aaiza-lovelypop-container.jpg"
+                alt="AAIZA Food Trading FZCO BABA Lovely Pops Container Load"
+                fill
+                className="object-contain"
+                sizes="(max-width: 640px) 100vw, 280px"
+              />
+            </div>
+            <div className="sm:col-span-6">
+              <span className="editorial-kicker text-[#B8862D] block mb-1.5">
+                Lollipops &amp; Bubblegum
+              </span>
+              <h3 className="heading-font text-2xl sm:text-3xl font-semibold text-[#082E26] mb-2.5 leading-tight">
+                BABA Lovely Pops · Bulk Export Freight
+              </h3>
+              <p className="text-xs sm:text-sm text-[#4A5D58] font-medium leading-relaxed mb-4">
+                Moisture-barrier pouches and display jars secured for long-haul oceanic transit to GCC &amp; Africa.
+              </p>
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-[#082E26] hover:text-[#B8862D]"
+              >
+                <span>Get Pricing</span>
+                <ArrowRight className="w-3.5 h-3.5 text-[#B8862D]" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* =========================================================================
+          SECTION 4: 3 CORE COMPETENCY CARDS
+      ========================================================================= */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 mb-20">
+        <div className="mb-10">
+          <span className="editorial-kicker text-[#B8862D] block mb-2">
+            {t("exportCoreCompetencies")}
+          </span>
+          <h2 className="text-3xl sm:text-5xl font-semibold text-[#082E26] heading-font">
+            {t("exportOfferingsTitle")}
+          </h2>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -212,42 +267,28 @@ export default function Export() {
             return (
               <motion.div
                 key={i}
-                whileHover={{ y: -6 }}
+                whileHover={{ y: -4 }}
                 className={cn(
-                  "rounded-[2.2rem] p-7 border relative overflow-hidden flex flex-col justify-between min-h-[250px] shadow-xs",
+                  "rounded-2xl p-7 border flex flex-col justify-between min-h-[250px] shadow-2xs transition-all hover:border-[#C59B43]",
                   offer.bg
                 )}
               >
-                {offer.doodle === "wave" && (
-                  <svg viewBox="0 0 120 120" fill="none" className="absolute right-0 bottom-2 w-28 h-28 pointer-events-none opacity-60">
-                    <path d="M10 80 Q 45 20, 70 65 T 115 35" stroke="#B8862D" strokeWidth="4" strokeLinecap="round" />
-                  </svg>
-                )}
-                {offer.doodle === "arc" && (
-                  <svg viewBox="0 0 100 100" fill="none" className="absolute right-0 top-0 w-28 h-28 pointer-events-none opacity-45">
-                    <path d="M35 0 Q 35 65, 100 65" stroke="#FFFFFF" strokeWidth="6" />
-                    <path d="M58 0 Q 58 42, 100 42" stroke="#FFFFFF" strokeWidth="6" />
-                  </svg>
-                )}
-                {offer.doodle === "vertical" && (
-                  <svg viewBox="0 0 80 140" fill="none" className="absolute right-3 top-4 w-16 h-32 pointer-events-none opacity-65">
-                    <path d="M15 5 Q 30 25, 15 45 T 15 85 T 15 125" stroke="#FFFFFF" strokeWidth="5" strokeLinecap="round" />
-                    <path d="M40 5 Q 55 25, 40 45 T 40 85 T 40 125" stroke="#FFFFFF" strokeWidth="5" strokeLinecap="round" />
-                  </svg>
-                )}
-
-                <div className="w-14 h-14 rounded-2xl bg-white flex items-center justify-center mb-5 shadow-xs relative z-10">
-                  <Icon className={cn("w-6 h-6", offer.iconColor)} strokeWidth={2.2} />
+                <div className="w-12 h-12 rounded-xl bg-[#FAF8F3] border border-[#C59B43]/30 flex items-center justify-center mb-6">
+                  <Icon className="w-5 h-5 text-[#082E26]" strokeWidth={2} />
                 </div>
-                <div className="relative z-10">
-                  <h3 className="text-lg font-black text-[#093A31] uppercase tracking-tight mb-2 heading-font">
+                <div>
+                  <h3 className="text-2xl font-semibold text-[#082E26] mb-2 heading-font">
                     {offer.name}
                   </h3>
-                  <p className="text-xs sm:text-sm text-slate-700 font-medium leading-relaxed mb-4">
+                  <p className="text-xs sm:text-sm text-[#4A5D58] font-medium leading-relaxed mb-5">
                     {offer.desc}
                   </p>
-                  <Link href="/contact" className="inline-flex items-center gap-1.5 text-[#093A31] font-black text-[11px] uppercase tracking-wider hover:text-[#B8862D] transition-colors">
-                    {t("exportLearnMore")} <ArrowRight className="w-3.5 h-3.5" />
+                  <Link
+                    href="/contact"
+                    className="inline-flex items-center gap-1.5 text-[#082E26] font-bold text-[11px] uppercase tracking-[0.16em] hover:text-[#B8862D] transition-colors"
+                  >
+                    <span>{t("exportLearnMore")}</span>
+                    <ArrowRight className="w-3.5 h-3.5 text-[#B8862D]" />
                   </Link>
                 </div>
               </motion.div>
@@ -257,39 +298,46 @@ export default function Export() {
       </section>
 
       {/* =========================================================================
-          SECTION 4: COMPACT EMERALD STRENGTH BANNER
+          SECTION 5: EMERALD EXPORT STRENGTH BANNER
       ========================================================================= */}
-      <section className="mb-16 px-4">
-        <div className="max-w-6xl mx-auto rounded-[2.5rem] bg-[#093A31] relative overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-center border-4 border-[#E9F2EF] shadow-lg">
-          <div className="lg:col-span-8 p-8 sm:p-10 relative z-10">
-            <span className="text-[#D4A94E] font-black uppercase tracking-[0.25em] text-[11px] block mb-2">
+      <section className="mb-20 px-4 sm:px-6 lg:px-12">
+        <div className="max-w-7xl mx-auto rounded-2xl bg-[#082E26] relative overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-center border border-[#C59B43]/35 shadow-xl">
+          <div className="lg:col-span-8 p-8 sm:p-12">
+            <span className="editorial-kicker text-[#D4A94E] block mb-2">
               {t("exportStrengthTitle")}
             </span>
-            <h2 className="text-2xl sm:text-4xl font-black text-white uppercase tracking-tight mb-4 heading-font">
+            <h2 className="text-3xl sm:text-4xl font-semibold text-white mb-4 heading-font">
               {t("exportBuiltFor")}
             </h2>
-            <p className="text-emerald-100/90 text-sm sm:text-base font-medium leading-relaxed mb-6 max-w-xl">
+            <p className="text-white/75 text-sm sm:text-base font-medium leading-relaxed mb-7 max-w-xl">
               {t("exportStrengthDesc")}
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              {[t("exportQualityAssurance"), t("exportCompliance"), t("exportSecureLogistics"), t("exportSupport247")].map((item, j) => (
+              {[
+                t("exportQualityAssurance"),
+                t("exportCompliance"),
+                t("exportSecureLogistics"),
+                t("exportSupport247"),
+              ].map((item, j) => (
                 <div key={j} className="flex items-center gap-3">
-                  <div className="w-7 h-7 rounded-full bg-white/15 flex items-center justify-center shrink-0">
+                  <div className="w-7 h-7 rounded-md bg-white/10 flex items-center justify-center shrink-0">
                     <CheckCircle2 className="w-4 h-4 text-[#D4A94E]" />
                   </div>
-                  <span className="text-white font-bold uppercase tracking-wider text-xs">{item}</span>
+                  <span className="text-white font-semibold uppercase tracking-[0.12em] text-xs">
+                    {item}
+                  </span>
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="lg:col-span-4 p-8 flex flex-col items-center justify-center bg-[#062922]/60 h-full">
-            <div className="bg-white p-6 rounded-3xl shadow-md text-center">
-              <Award className="w-10 h-10 text-[#B8862D] mx-auto mb-2" />
-              <span className="text-[#093A31] font-black text-[10px] uppercase tracking-[0.2em] block mb-1">
+          <div className="lg:col-span-4 p-8 flex flex-col items-center justify-center bg-[#051F1A]/65 h-full border-t lg:border-t-0 lg:border-l border-white/10">
+            <div className="bg-[#FAF8F3] p-7 rounded-2xl shadow-md text-center border border-[#C59B43]/30 w-full max-w-xs">
+              <Award className="w-10 h-10 text-[#B8862D] mx-auto mb-3" />
+              <span className="editorial-kicker text-[#082E26] block mb-1">
                 {t("exportCertified")}
               </span>
-              <span className="text-[#093A31] font-black text-base uppercase tracking-tight heading-font">
+              <span className="text-[#082E26] font-semibold text-2xl heading-font block">
                 {t("exportGlobalExporter")}
               </span>
             </div>
@@ -298,30 +346,35 @@ export default function Export() {
       </section>
 
       {/* =========================================================================
-          SECTION 5: WHY WORK WITH US + DUBAI SKETCH & MASCOT
+          SECTION 6: WHY WORK WITH US + DUBAI HQ
       ========================================================================= */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mb-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 mb-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-6">
-            <span className="text-[#B8862D] font-black tracking-[0.25em] text-[11px] uppercase mb-2 block">
+            <span className="editorial-kicker text-[#B8862D] mb-2 block">
               {t("exportAdvantageSub")}
             </span>
-            <h2 className="text-2xl sm:text-4xl font-black text-[#093A31] uppercase tracking-tight mb-6 heading-font">
+            <h2 className="text-3xl sm:text-5xl font-semibold text-[#082E26] mb-7 heading-font">
               {t("exportWhyWorkTitle")}
             </h2>
             <div className="space-y-4">
               {whyWorkWithUs.map((item, i) => {
                 const Icon = item.icon;
                 return (
-                  <div key={i} className="flex gap-4 p-4 rounded-2xl bg-[#FBF9F4] border border-[#093A31]/10">
-                    <div className="shrink-0 w-12 h-12 bg-white rounded-xl flex items-center justify-center text-[#093A31] shadow-xs">
-                      <Icon className="w-6 h-6" strokeWidth={2} />
+                  <div
+                    key={i}
+                    className="flex gap-4 p-5 rounded-xl bg-white border border-[#082E26]/10 shadow-2xs"
+                  >
+                    <div className="shrink-0 w-11 h-11 bg-[#F1EBE0] rounded-lg flex items-center justify-center text-[#082E26]">
+                      <Icon className="w-5 h-5" strokeWidth={2} />
                     </div>
                     <div>
-                      <h4 className="text-base font-black text-[#093A31] uppercase tracking-tight mb-1 heading-font">
+                      <h4 className="text-lg font-semibold text-[#082E26] mb-1 heading-font">
                         {item.title}
                       </h4>
-                      <p className="text-xs text-slate-600 font-medium leading-relaxed">{item.desc}</p>
+                      <p className="text-xs sm:text-sm text-[#4A5D58] font-medium leading-relaxed">
+                        {item.desc}
+                      </p>
                     </div>
                   </div>
                 );
@@ -331,34 +384,36 @@ export default function Export() {
 
           <div className="lg:col-span-6">
             <DubaiSkyline variant="card" className="mb-4" />
-            <div className="flex items-center justify-between p-4 rounded-2xl bg-[#E9F2EF] border border-[#093A31]/15">
+            <div className="flex items-center justify-between p-4 rounded-xl bg-white border border-[#082E26]/10">
               <div className="flex items-center gap-2.5">
-                <Ship className="w-5 h-5 text-[#093A31]" />
-                <span className="font-black text-xs uppercase text-[#093A31]">{t("exportVerifiedAgent")}</span>
+                <Ship className="w-5 h-5 text-[#B8862D]" />
+                <span className="font-bold text-xs uppercase tracking-[0.14em] text-[#082E26]">
+                  {t("exportVerifiedAgent")}
+                </span>
               </div>
-              <span className="text-xs font-bold text-slate-600">{t("exportInstantQuotes")}</span>
+              <span className="text-xs font-semibold text-[#4A5D58]">{t("exportInstantQuotes")}</span>
             </div>
           </div>
         </div>
       </section>
 
       {/* =========================================================================
-          SECTION 6: HOW WE WORK & B2B BENEFITS
+          SECTION 7: HOW WE WORK & B2B BENEFITS
       ========================================================================= */}
-      <section className="bg-[#FBF9F4] border-y border-[#093A31]/10 py-14">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="bg-[#F1EBE0]/65 border-y border-[#082E26]/10 py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <div className="bg-white p-7 sm:p-9 rounded-[2.2rem] border border-[#093A31]/10 shadow-xs">
-              <h3 className="text-2xl font-black text-[#093A31] uppercase tracking-tight mb-6 heading-font">
+            <div className="bg-white p-7 sm:p-9 rounded-2xl border border-[#082E26]/10 shadow-2xs">
+              <h3 className="text-3xl font-semibold text-[#082E26] mb-6 heading-font">
                 {t("exportHowWorkTitle")}
               </h3>
               <div className="space-y-3">
                 {howWeWork.map((item, i) => (
-                  <div key={i} className="flex items-center gap-4 p-3.5 rounded-2xl bg-[#FBF9F4]">
-                    <div className="w-10 h-10 bg-[#F3EDE2] text-[#B8862D] rounded-xl flex items-center justify-center shrink-0">
+                  <div key={i} className="flex items-center gap-4 p-3.5 rounded-xl bg-[#FAF8F3]">
+                    <div className="w-10 h-10 bg-[#F1EBE0] text-[#B8862D] rounded-lg flex items-center justify-center shrink-0">
                       <item.icon className="w-5 h-5" />
                     </div>
-                    <span className="text-sm font-black text-[#093A31] uppercase tracking-tight heading-font">
+                    <span className="text-sm font-bold text-[#082E26] uppercase tracking-[0.12em]">
                       {item.title}
                     </span>
                   </div>
@@ -366,17 +421,20 @@ export default function Export() {
               </div>
             </div>
 
-            <div className="bg-[#E9F2EF] p-7 sm:p-9 rounded-[2.2rem] border border-[#093A31]/15 shadow-xs">
-              <h3 className="text-2xl font-black text-[#093A31] uppercase tracking-tight mb-6 heading-font">
+            <div className="bg-[#082E26] text-white p-7 sm:p-9 rounded-2xl border border-[#C59B43]/30 shadow-md">
+              <h3 className="text-3xl font-semibold text-white mb-6 heading-font">
                 {t("exportB2BBenefitsTitle")}
               </h3>
               <div className="space-y-3">
                 {b2bBenefits.map((item, i) => (
-                  <div key={i} className="flex items-center gap-4 p-3.5 rounded-2xl bg-white">
-                    <div className="w-10 h-10 bg-[#093A31] text-[#D4A94E] rounded-xl flex items-center justify-center shrink-0">
+                  <div
+                    key={i}
+                    className="flex items-center gap-4 p-3.5 rounded-xl bg-white/[0.06] border border-white/10"
+                  >
+                    <div className="w-10 h-10 bg-[#D4A94E] text-[#051F1A] rounded-lg flex items-center justify-center shrink-0">
                       <item.icon className="w-5 h-5" />
                     </div>
-                    <span className="text-sm font-black text-[#093A31] uppercase tracking-tight heading-font">
+                    <span className="text-sm font-bold text-white uppercase tracking-[0.12em]">
                       {item.title}
                     </span>
                   </div>
@@ -388,39 +446,40 @@ export default function Export() {
       </section>
 
       {/* =========================================================================
-          SECTION 7: STEPPED CREAM "DUBAI JEBEL ALI HQ" PROMISE CTA
+          SECTION 8: DUBAI JEBEL ALI HQ CTA
       ========================================================================= */}
-      <section className="py-14 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-        <div className="rounded-[2.5rem] bg-[#FBF9F4] border border-[#B8862D]/25 p-6 sm:p-10 relative overflow-hidden">
+      <section className="py-16 px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto">
+        <div className="rounded-2xl bg-white border border-[#C59B43]/35 p-7 sm:p-10 shadow-sm">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-            <div className="md:col-span-4 flex justify-center">
-              <div className="relative w-48 h-48 sm:w-56 sm:h-56">
-                <Image
-                  src="/transparent/boy-tangy.png"
-                  alt="AAIZA Dubai Export Hub"
-                  fill
-                  className="object-contain object-bottom [mask-image:linear-gradient(to_bottom,black_82%,transparent_100%)]"
-                  sizes="240px"
-                />
-              </div>
+            <div className="md:col-span-4 relative aspect-[2/3] max-w-[270px] mx-auto w-full rounded-xl overflow-hidden bg-[#FAF8F3] border border-[#C59B43]/30">
+              <Image
+                src="/export/aaiza-lovelypop-container.jpg"
+                alt="AAIZA Dubai Export Hub"
+                fill
+                className="object-contain"
+                sizes="270px"
+              />
             </div>
 
             <div className="md:col-span-8 text-center md:text-left">
-              <span className="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-white text-[#093A31] border border-[#093A31]/15 font-black text-[10px] uppercase tracking-widest mb-3">
-                <span className="w-2 h-2 bg-[#2E6F2D] rounded-full animate-pulse" />
-                {t("exportStrategicHQ")} • Dubai, UAE
+              <span className="editorial-kicker text-[#B8862D] inline-flex items-center gap-2 mb-3">
+                <span className="w-2 h-2 bg-[#082E26] rounded-full animate-pulse" />
+                <span>{t("exportStrategicHQ")} · Dubai, UAE</span>
               </span>
 
-              <h2 className="text-2xl sm:text-4xl font-black text-[#093A31] uppercase tracking-tight mb-3 heading-font">
+              <h2 className="text-3xl sm:text-4xl font-semibold text-[#082E26] mb-3 heading-font">
                 {t("exportReadyToExpand")}
               </h2>
-              <p className="text-xs sm:text-sm text-slate-600 font-medium max-w-xl mb-5">
+              <p className="text-xs sm:text-sm text-[#4A5D58] font-medium max-w-xl mb-5 leading-relaxed">
                 {t("exportHubDesc")}
               </p>
 
               <div className="flex flex-wrap justify-center md:justify-start gap-2 mb-6">
-                {["Port Jebel Ali (Dubai HQ)", "Port Rashid, Dubai", "Port of Mundra", "Port of Mumbai"].map((port, i) => (
-                  <span key={i} className="px-3.5 py-1.5 rounded-full bg-white border border-[#093A31]/15 text-[#093A31] font-bold text-[11px] uppercase tracking-wider">
+                {["Port Jebel Ali (Dubai HQ)", "Port Rashid, Dubai", "Port of Mombasa", "Port of Lagos"].map((port, i) => (
+                  <span
+                    key={i}
+                    className="px-3.5 py-1.5 rounded bg-[#FAF8F3] border border-[#082E26]/12 text-[#082E26] font-bold text-[10px] uppercase tracking-[0.14em]"
+                  >
                     {port}
                   </span>
                 ))}
@@ -429,13 +488,13 @@ export default function Export() {
               <div className="flex flex-wrap items-center justify-center md:justify-start gap-3">
                 <Link
                   href="/contact"
-                  className="bg-[#093A31] text-white px-7 py-3.5 rounded-full font-bold text-xs uppercase tracking-wider hover:bg-[#062922] transition-all shadow-[0_4px_0_#062922]"
+                  className="bg-[#082E26] text-[#FAF8F3] px-7 py-3.5 rounded-md font-bold text-xs uppercase tracking-[0.18em] hover:bg-[#051F1A] transition-all"
                 >
                   {t("exportGetStarted")}
                 </Link>
                 <Link
                   href="/products"
-                  className="bg-white text-[#093A31] border-2 border-[#B8862D]/40 px-7 py-3.5 rounded-full font-bold text-xs uppercase tracking-wider hover:bg-[#F3EDE2] transition-all"
+                  className="bg-[#FAF8F3] text-[#082E26] border border-[#C59B43]/50 px-7 py-3.5 rounded-md font-bold text-xs uppercase tracking-[0.18em] hover:bg-[#F1EBE0] transition-all"
                 >
                   {t("heroViewProducts")}
                 </Link>
@@ -444,7 +503,6 @@ export default function Export() {
           </div>
         </div>
       </section>
-
     </div>
   );
 }

@@ -3,7 +3,7 @@ import React, { useState } from "react";
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
-import { Menu, X, Download, ChevronRight, Globe, ChevronDown } from "lucide-react";
+import { Menu, X, ChevronDown, Globe, ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { usePathname } from "next/navigation";
 import { useLanguage } from "@/context/LanguageContext";
@@ -11,9 +11,8 @@ import { useLanguage } from "@/context/LanguageContext";
 export default function Navbar() {
   const { language, setLanguage, t } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
-  const { scrollYProgress } = useScroll();
-  const [visible, setVisible] = useState(true);
-  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const { scrollY } = useScroll();
+  const [scrolled, setScrolled] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
   const pathname = usePathname();
 
@@ -25,19 +24,8 @@ export default function Navbar() {
     { code: "AR", name: "Arabic" },
   ];
 
-  useMotionValueEvent(scrollYProgress, "change", (current) => {
-    if (typeof current === "number") {
-      let direction = current! - scrollYProgress.getPrevious()!;
-      if (scrollYProgress.get() < 0.05) {
-        setVisible(true);
-      } else {
-        if (direction < 0) {
-          setVisible(true);
-        } else {
-          setVisible(false);
-        }
-      }
-    }
+  useMotionValueEvent(scrollY, "change", (latest) => {
+    setScrolled(latest > 24);
   });
 
   const navLinks = [
@@ -48,169 +36,265 @@ export default function Navbar() {
     { name: t("navInquiry"), href: "/contact" },
   ];
 
-  if (pathname?.startsWith("/admin")) {
-    return null;
-  }
+  const hasDarkHero =
+    pathname === "/" ||
+    pathname === "/products" ||
+    pathname === "/export" ||
+    pathname === "/about";
+
+  if (pathname?.startsWith("/admin")) return null;
+
+  const isLightHeader = scrolled || !hasDarkHero;
 
   return (
-    <>
-      <motion.header
-        initial={{ y: -60, opacity: 0 }}
-        animate={{ y: visible ? 0 : -60, opacity: visible ? 1 : 0 }}
-        transition={{ duration: 0.25, ease: "easeOut" }}
-        className="w-full fixed top-0 inset-x-0 z-[5000]"
-      >
-        {/* Top UAE Trade Utility Bar (Inspired by Tamara.ae) */}
-        <div className="hidden md:flex items-center justify-between bg-[#093A31] text-[#FBF9F4] px-6 lg:px-12 py-1.5 text-[10px] font-semibold tracking-[0.15em] uppercase border-b border-[#B8862D]/25">
-          <div className="flex items-center gap-5">
-            <span>🇦🇪 Dubai Digital Park, Dubai Silicon Oasis, UAE</span>
-            <span className="text-[#D4A94E]">•</span>
-            <span>100% Halal Certified Global Export</span>
+    <header className="sticky top-0 inset-x-0 z-[5000] w-full">
+      {/* Top Executive Trade Strip — in normal flow so it never overlaps navbar */}
+      <div className="hidden md:block bg-[#051F1A] text-[#D4A94E] border-b border-[#C59B43]/20">
+        <div className="max-w-7xl mx-auto px-6 lg:px-12 py-1.5 flex items-center justify-between gap-4 text-[10px] font-semibold tracking-[0.18em] uppercase whitespace-nowrap">
+          <div className="flex items-center gap-4 text-white/65 min-w-0 truncate">
+            <span className="truncate">Building A1, Dubai Digital Park · Dubai Silicon Oasis, UAE</span>
+            <span className="hidden lg:inline text-[#C59B43]">•</span>
+            <span className="hidden lg:inline text-[#D4A94E]">100% Halal Certified Global Export</span>
           </div>
-          <div className="flex items-center gap-5">
-            <a href="mailto:AAIZAFOODTRADING@GMAIL.COM" className="hover:text-[#D4A94E] transition-colors">
+          <div className="flex items-center gap-4 shrink-0">
+            <a
+              href="mailto:AAIZAFOODTRADING@GMAIL.COM"
+              className="text-white/70 hover:text-[#D4A94E] transition-colors"
+            >
               AAIZAFOODTRADING@GMAIL.COM
             </a>
-            <span className="text-[#D4A94E]">•</span>
-            <a href="https://wa.me/971545897386" target="_blank" rel="noopener noreferrer" className="text-[#D4A94E] hover:text-white transition-colors">
-              +971545897386
+            <span className="text-[#C59B43]/40">|</span>
+            <a
+              href="https://wa.me/971545897386"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#D4A94E] hover:text-white transition-colors"
+            >
+              +971 54 589 7386
             </a>
           </div>
         </div>
+      </div>
 
-        {/* Main Editorial Navigation Bar */}
-        <div className="bg-[#FBF9F4]/95 backdrop-blur-md border-b border-[#093A31]/10 px-4 sm:px-8 lg:px-12 py-2.5 flex items-center justify-between transition-all">
-        <Link href="/" className="flex items-center gap-3 group flex-shrink-0">
-          <Image src="/aaiza-logo.jpg" alt="AAIZA Food Trading FZCO" width={135} height={42} priority className="h-10 w-auto object-contain mix-blend-multiply" />
-        </Link>
-        
-        <div className="hidden lg:flex items-center gap-8 flex-grow justify-center px-4">
-          {navLinks.map((navItem, idx: number) => {
-            const isActive = pathname === navItem.href;
-            return (
-              <Link
-                key={`link=${idx}`}
-                href={navItem.href}
-                onMouseEnter={() => setHoveredIndex(idx)}
-                onMouseLeave={() => setHoveredIndex(null)}
-                className={cn(
-                  "relative items-center flex text-xs font-semibold py-1.5 transition-all duration-200 uppercase tracking-[0.14em]",
-                  isActive
-                    ? "text-[#093A31] border-b-2 border-[#B8862D]"
-                    : "text-slate-600 hover:text-[#093A31]"
-                )}
-              >
-                <span className="relative z-10 hidden sm:block">{navItem.name}</span>
-              </Link>
-            )
-          })}
-        </div>
-
-        <div className="flex items-center gap-3 flex-shrink-0">
-          {/* Language Selector */}
-          <div className="relative">
-            <button 
-              onClick={() => setLangOpen(!langOpen)}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-[#093A31]/15 hover:border-[#B8862D] transition-colors text-[#093A31] font-bold text-[11px] uppercase tracking-wider"
-            >
-              <Globe className="w-3.5 h-3.5 text-[#B8862D]" />
-              <span>{language}</span>
-              <ChevronDown className={cn("w-3 h-3 transition-transform", langOpen && "rotate-180")} />
-            </button>
-            
-            <AnimatePresence>
-              {langOpen && (
-                <motion.div
-                  initial={{ opacity: 0, y: 10, scale: 0.95 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: 10, scale: 0.95 }}
-                  className="absolute top-full mt-2 right-0 bg-white border border-[#093A31]/10 rounded-xl shadow-lg p-1.5 min-w-[155px] z-[6000]"
+      {/* Main Architectural Navbar */}
+      <div
+        className={cn(
+          "transition-all duration-300 w-full",
+          isLightHeader
+            ? "bg-[#FAF8F3]/95 backdrop-blur-xl shadow-[0_8px_30px_rgba(8,46,38,0.06)] border-b border-[#082E26]/10"
+            : "bg-[#082E26] border-b border-white/10"
+        )}
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+          <div className="flex items-center justify-between h-16 md:h-[70px]">
+            {/* Brand Lockup */}
+            <Link href="/" className="flex items-center gap-3 shrink-0 group">
+              <div className="rounded-lg bg-white px-2.5 py-1 shadow-xs border border-[#C59B43]/25 transition-transform duration-300 group-hover:scale-[1.02]">
+                <Image
+                  src="/aaiza-logo.jpg"
+                  alt="AAIZA Food Trading FZCO"
+                  width={120}
+                  height={48}
+                  className="h-9 w-auto object-contain mix-blend-multiply"
+                  priority
+                />
+              </div>
+              <div className="hidden xl:block">
+                <div
+                  className={cn(
+                    "heading-font text-lg font-semibold leading-none tracking-tight transition-colors",
+                    isLightHeader ? "text-[#082E26]" : "text-white"
+                  )}
                 >
-                  {languages.map((l) => (
-                    <button
-                      key={l.code}
-                      onClick={() => { setLanguage(l.code); setLangOpen(false); }}
-                      className={cn(
-                        "w-full text-left px-3.5 py-2 text-[11px] font-bold uppercase tracking-wider rounded-lg transition-all",
-                        language === l.code ? "bg-[#093A31] text-white" : "text-slate-600 hover:bg-[#FBF9F4]"
-                      )}
-                    >
-                      {l.name}
-                    </button>
-                  ))}
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-          
-          <Link href="/contact" className="hidden sm:flex items-center gap-2 bg-[#093A31] text-white text-[11px] font-bold px-5 py-2.5 rounded-lg hover:bg-[#062922] transition-all uppercase tracking-[0.14em] border border-[#B8862D]/40">
-            {t("navQuote")}
-          </Link>
-          
-          <button 
-            className="lg:hidden p-2.5 text-[#093A31] ml-1 rounded-lg bg-white border border-[#093A31]/15 hover:border-[#B8862D] transition-colors"
-            onClick={() => setIsOpen(!isOpen)}
-          >
-            {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
-        </div>
-        </div>
-      </motion.header>
+                  AAIZA
+                </div>
+                <div
+                  className={cn(
+                    "text-[9px] font-bold uppercase tracking-[0.26em] mt-0.5 transition-colors",
+                    isLightHeader ? "text-[#B8862D]" : "text-[#D4A94E]"
+                  )}
+                >
+                  Food Trading FZCO
+                </div>
+              </div>
+            </Link>
 
-
-      {/* Mobile Menu Overlay */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -20, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -20, scale: 0.95 }}
-            transition={{ duration: 0.2, ease: "easeOut" }}
-            className="fixed inset-x-4 top-24 z-[4999] bg-white/95 backdrop-blur-2xl border border-slate-200/60 rounded-3xl shadow-2xl overflow-hidden lg:hidden p-5"
-            key="mobile-menu"
-          >
-            <div className="flex flex-col space-y-1">
-              {navLinks.map((link, idx) => {
+            {/* Desktop Nav */}
+            <nav className="hidden md:flex items-center gap-1">
+              {navLinks.map((link) => {
                 const isActive = pathname === link.href;
                 return (
-                  <motion.div
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: idx * 0.05 }}
-                    key={`mobile-link-${idx}`}
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    className={cn(
+                      "relative px-3.5 lg:px-4 py-2 text-[11px] font-bold uppercase tracking-[0.16em] transition-all rounded-md whitespace-nowrap",
+                      isActive
+                        ? isLightHeader
+                          ? "text-[#082E26] bg-[#F1EBE0]"
+                          : "text-[#D4A94E] bg-white/10"
+                        : isLightHeader
+                        ? "text-[#4A5D58] hover:text-[#082E26] hover:bg-[#F1EBE0]/60"
+                        : "text-white/80 hover:text-white hover:bg-white/5"
+                    )}
                   >
-                    <Link
-                      href={link.href}
-                      onClick={() => setIsOpen(false)}
-                      className={cn(
-                        "px-5 py-4 text-sm font-black uppercase tracking-widest rounded-2xl flex items-center justify-between group transition-colors",
-                        isActive ? "bg-[#0B4F43] text-white" : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
-                      )}
-                    >
-                      {link.name}
-                      <ChevronRight className={cn(
-                        "w-4 h-4 transition-transform group-hover:translate-x-1",
-                        isActive ? "text-white opacity-100" : "text-slate-400 opacity-0 group-hover:opacity-100"
-                      )} />
-                    </Link>
-                  </motion.div>
-                )
+                    {link.name}
+                    {isActive && (
+                      <span className="absolute bottom-1 left-3.5 right-3.5 h-[1.5px] bg-[#C59B43]" />
+                    )}
+                  </Link>
+                );
               })}
-              <div className="h-px bg-slate-100 my-4" />
+            </nav>
+
+            {/* Right Utility Actions */}
+            <div className="hidden md:flex items-center gap-2.5 shrink-0">
+              {/* Language Selector */}
+              <div className="relative">
+                <button
+                  type="button"
+                  onClick={() => setLangOpen(!langOpen)}
+                  className={cn(
+                    "flex items-center gap-1.5 px-3 py-2 rounded-md text-[11px] font-bold uppercase tracking-[0.14em] transition-all cursor-pointer border",
+                    isLightHeader
+                      ? "text-[#082E26] border-[#082E26]/12 hover:bg-[#F1EBE0]"
+                      : "text-white/85 border-white/15 hover:bg-white/10 hover:text-white"
+                  )}
+                >
+                  <Globe className="w-3.5 h-3.5 text-[#C59B43]" />
+                  {language}
+                  <ChevronDown className={cn("w-3 h-3 transition-transform", langOpen && "rotate-180")} />
+                </button>
+                <AnimatePresence>
+                  {langOpen && (
+                    <motion.div
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: 6 }}
+                      className="absolute right-0 top-full mt-2 bg-white rounded-xl border border-[#082E26]/12 shadow-xl overflow-hidden z-50 min-w-[148px]"
+                    >
+                      {languages.map((lang) => (
+                        <button
+                          key={lang.code}
+                          type="button"
+                          onClick={() => {
+                            setLanguage(lang.code as any);
+                            setLangOpen(false);
+                          }}
+                          className={cn(
+                            "w-full px-4 py-2.5 text-left text-[11px] font-bold uppercase tracking-[0.14em] transition-colors cursor-pointer flex items-center justify-between",
+                            language === lang.code
+                              ? "bg-[#F1EBE0] text-[#082E26]"
+                              : "text-[#4A5D58] hover:bg-[#FAF8F3] hover:text-[#082E26]"
+                          )}
+                        >
+                          <span>{lang.name}</span>
+                          <span className="text-[10px] text-[#C59B43]">{lang.code}</span>
+                        </button>
+                      ))}
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+
               <Link
-                href="/Tree%20India%20Catalogue%20Compressed.pdf"
-                target="_blank"
-                onClick={() => setIsOpen(false)}
-                className="px-5 py-4 text-sm font-black uppercase tracking-widest text-[#0B4F43] flex items-center justify-center gap-3 bg-[#EAF4F1]/60 hover:bg-[#EAF4F1] rounded-2xl transition-colors border border-[#0B4F43]/15"
+                href="/contact"
+                className={cn(
+                  "h-10 px-4 lg:px-5 rounded-md font-bold text-[11px] uppercase tracking-[0.16em] inline-flex items-center gap-2 transition-all whitespace-nowrap",
+                  isLightHeader
+                    ? "bg-[#082E26] hover:bg-[#051F1A] text-[#FAF8F3] border border-[#082E26]"
+                    : "bg-[#D4A94E] hover:bg-[#C59B43] text-[#051F1A]"
+                )}
               >
-                <Download className="w-4 h-4" />
-                {t("navDownload")}
+                <span>Trade Quote</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
               </Link>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </>
+
+            {/* Mobile Menu Toggle */}
+            <button
+              type="button"
+              onClick={() => setIsOpen(!isOpen)}
+              className={cn(
+                "md:hidden w-10 h-10 rounded-lg flex items-center justify-center transition-all cursor-pointer border",
+                isLightHeader
+                  ? "text-[#082E26] border-[#082E26]/15 hover:bg-[#F1EBE0]"
+                  : "text-white border-white/20 hover:bg-white/10"
+              )}
+              aria-label="Toggle Menu"
+            >
+              {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
+          </div>
+        </div>
+
+        {/* Mobile Drawer */}
+        <AnimatePresence>
+          {isOpen && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              exit={{ opacity: 0, height: 0 }}
+              className="md:hidden bg-[#FAF8F3] border-t border-[#082E26]/10 overflow-hidden shadow-xl"
+            >
+              <div className="px-4 py-5 space-y-1.5">
+                {navLinks.map((link) => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => setIsOpen(false)}
+                    className={cn(
+                      "block px-4 py-3 rounded-lg text-xs font-bold uppercase tracking-[0.16em] transition-all",
+                      pathname === link.href
+                        ? "bg-[#082E26] text-[#D4A94E]"
+                        : "text-[#0F1F1B] hover:bg-[#F1EBE0]"
+                    )}
+                  >
+                    {link.name}
+                  </Link>
+                ))}
+                <div className="pt-4 mt-3 border-t border-[#082E26]/10 space-y-2.5">
+                  <div className="flex flex-wrap gap-1.5 px-2">
+                    {languages.map((lang) => (
+                      <button
+                        key={lang.code}
+                        type="button"
+                        onClick={() => {
+                          setLanguage(lang.code as any);
+                          setIsOpen(false);
+                        }}
+                        className={cn(
+                          "px-2.5 py-1 rounded text-[10px] font-bold uppercase tracking-wider border cursor-pointer",
+                          language === lang.code
+                            ? "bg-[#082E26] text-[#D4A94E] border-[#082E26]"
+                            : "bg-white text-[#4A5D58] border-[#082E26]/15"
+                        )}
+                      >
+                        {lang.code}
+                      </button>
+                    ))}
+                  </div>
+                  <div className="px-2 text-[11px] text-[#4A5D58] font-medium space-y-1">
+                    <a href="mailto:AAIZAFOODTRADING@GMAIL.COM" className="block hover:text-[#082E26]">
+                      AAIZAFOODTRADING@GMAIL.COM
+                    </a>
+                    <a href="tel:+971545897386" className="block hover:text-[#082E26]">
+                      +971 54 589 7386
+                    </a>
+                  </div>
+                  <Link
+                    href="/contact"
+                    onClick={() => setIsOpen(false)}
+                    className="block mx-2 py-3 rounded-md bg-[#082E26] text-[#FAF8F3] text-center font-bold text-xs uppercase tracking-[0.18em]"
+                  >
+                    Request Trade Quote
+                  </Link>
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+    </header>
   );
 }
-

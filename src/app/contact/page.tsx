@@ -1,8 +1,17 @@
 "use client";
 import { useState, Suspense } from "react";
 import {
-  Phone, Mail, Send, Building2, ArrowRight,
-  Plus, Minus, ShieldCheck, Clock, Ship
+  Phone,
+  Mail,
+  Send,
+  Building2,
+  ArrowRight,
+  Plus,
+  Minus,
+  ShieldCheck,
+  Clock,
+  Ship,
+  ArrowUpRight,
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -12,28 +21,6 @@ import { useSearchParams } from "next/navigation";
 import { useLanguage } from "@/context/LanguageContext";
 import { cn } from "@/lib/utils";
 import { staticProductsFallback } from "@/lib/products";
-
-function CheckeredRibbon() {
-  return (
-    <div className="w-full overflow-hidden select-none" aria-hidden="true">
-      <div
-        className="w-full h-5"
-        style={{
-          backgroundImage:
-            "repeating-conic-gradient(#093A31 0% 25%, #FBF9F4 0% 50%)",
-          backgroundSize: "20px 20px",
-        }}
-      />
-      <div
-        className="w-full h-2.5"
-        style={{
-          backgroundImage:
-            "repeating-linear-gradient(90deg, #B8862D 0 10px, #D4A94E 10px 20px)",
-        }}
-      />
-    </div>
-  );
-}
 
 function ContactForm() {
   const { t, isRTL } = useLanguage();
@@ -63,48 +50,53 @@ function ContactForm() {
   return (
     <div className="relative">
       {status === "success" ? (
-        <div className="bg-white p-8 rounded-2xl border border-[#B8862D] text-center">
-          <div className="w-14 h-14 bg-[#D4A94E] rounded-2xl flex items-center justify-center mx-auto mb-4">
-            <Send className="w-6 h-6 text-[#093A31]" strokeWidth={2.5} />
+        <div className="bg-white p-8 rounded-2xl border border-[#C59B43] text-center shadow-sm">
+          <div className="w-12 h-12 bg-[#082E26] rounded-xl flex items-center justify-center mx-auto mb-4">
+            <Send className="w-5 h-5 text-[#D4A94E]" strokeWidth={2} />
           </div>
-          <h3 className="text-2xl font-black text-[#093A31] mb-2 uppercase tracking-tight heading-font">
+          <h3 className="text-3xl font-semibold text-[#082E26] mb-2 heading-font">
             {t("contactSuccessTitle")}
           </h3>
-          <p className="text-slate-600 font-medium text-xs sm:text-sm mb-5 max-w-sm mx-auto leading-relaxed">
+          <p className="text-[#4A5D58] font-medium text-xs sm:text-sm mb-6 max-w-sm mx-auto leading-relaxed">
             {t("contactSuccessDesc")}
           </p>
           <button
+            type="button"
             onClick={() => setStatus("idle")}
-            className="px-6 py-2.5 bg-[#093A31] hover:bg-[#062922] text-white rounded-md font-bold uppercase tracking-wider text-xs transition-all cursor-pointer"
+            className="px-6 py-3 bg-[#082E26] hover:bg-[#051F1A] text-white rounded-md font-bold uppercase tracking-[0.16em] text-xs transition-all cursor-pointer"
           >
             {t("contactNewInquiry")}
           </button>
         </div>
       ) : (
-        <form onSubmit={handleSubmit} className={cn("space-y-3.5", isRTL && "text-right")}>
+        <form onSubmit={handleSubmit} className={cn("space-y-4", isRTL && "text-right")}>
           {status === "error" && (
-            <div className="p-3 bg-red-50 border border-red-200 rounded-xl text-red-700 text-xs font-bold text-center">
+            <div className="p-3 bg-red-50 border border-red-200 rounded-lg text-red-700 text-xs font-bold text-center">
               {t("contactErrorTitle") || "Submission failed"}: {errorMessage}
-              <button type="button" onClick={() => setStatus("idle")} className="ml-3 underline cursor-pointer">
+              <button
+                type="button"
+                onClick={() => setStatus("idle")}
+                className="ml-3 underline cursor-pointer"
+              >
                 Dismiss
               </button>
             </div>
           )}
 
           {productIds && (
-            <div className="p-3.5 bg-white border border-[#B8862D]/40 rounded-xl text-xs font-bold flex items-center justify-between gap-3">
+            <div className="p-4 bg-white border border-[#C59B43]/40 rounded-xl text-xs font-bold flex items-center justify-between gap-3">
               <div className="flex flex-col flex-1">
-                <span className="uppercase tracking-widest text-[10px] text-[#9A6E22] font-black">
+                <span className="uppercase tracking-[0.18em] text-[10px] text-[#B8862D] font-bold">
                   Attached Items ({productIds.split(",").filter(Boolean).length}):
                 </span>
-                <div className="flex flex-wrap gap-1.5 mt-1.5">
+                <div className="flex flex-wrap gap-1.5 mt-2">
                   {productIds.split(",").map((id) => {
                     if (!id) return null;
                     const product = staticProductsFallback.find((p) => String(p.id) === id);
                     return product ? (
                       <span
                         key={id}
-                        className="px-2 py-0.5 bg-[#F3EDE2] border border-[#B8862D]/30 rounded-full text-[10px] text-[#062922] font-bold uppercase"
+                        className="px-2.5 py-1 bg-[#F1EBE0] border border-[#C59B43]/30 rounded text-[10px] text-[#082E26] font-bold uppercase"
                       >
                         {product.name}
                       </span>
@@ -115,9 +107,12 @@ function ContactForm() {
             </div>
           )}
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div>
-              <label htmlFor="name" className="block text-[10px] font-black text-[#093A31] uppercase tracking-widest mb-1">
+              <label
+                htmlFor="name"
+                className="block text-[10px] font-bold text-[#082E26] uppercase tracking-[0.18em] mb-1.5"
+              >
                 {t("contactLabelName")}
               </label>
               <input
@@ -125,13 +120,16 @@ function ContactForm() {
                 id="name"
                 name="name"
                 required
-                className="w-full px-3.5 py-2.5 bg-white border border-[#093A31]/15 rounded-lg focus:ring-2 focus:ring-[#B8862D]/30 focus:border-[#093A31] outline-none transition-all text-[#093A31] text-xs font-semibold"
+                className="w-full px-4 py-3 bg-white border border-[#082E26]/15 rounded-lg focus:ring-2 focus:ring-[#C59B43]/30 focus:border-[#082E26] outline-none transition-all text-[#0F1F1B] text-xs sm:text-sm font-medium"
                 placeholder="Your name / Company"
               />
             </div>
 
             <div>
-              <label htmlFor="email" className="block text-[10px] font-black text-[#093A31] uppercase tracking-widest mb-1">
+              <label
+                htmlFor="email"
+                className="block text-[10px] font-bold text-[#082E26] uppercase tracking-[0.18em] mb-1.5"
+              >
                 {t("contactLabelEmail")}
               </label>
               <input
@@ -139,14 +137,17 @@ function ContactForm() {
                 id="email"
                 name="email"
                 required
-                className="w-full px-3.5 py-2.5 bg-white border border-[#093A31]/15 rounded-lg focus:ring-2 focus:ring-[#B8862D]/30 focus:border-[#093A31] outline-none transition-all text-[#093A31] text-xs font-semibold"
+                className="w-full px-4 py-3 bg-white border border-[#082E26]/15 rounded-lg focus:ring-2 focus:ring-[#C59B43]/30 focus:border-[#082E26] outline-none transition-all text-[#0F1F1B] text-xs sm:text-sm font-medium"
                 placeholder="you@company.com"
               />
             </div>
           </div>
 
           <div>
-            <label htmlFor="phone" className="block text-[10px] font-black text-[#093A31] uppercase tracking-widest mb-1">
+            <label
+              htmlFor="phone"
+              className="block text-[10px] font-bold text-[#082E26] uppercase tracking-[0.18em] mb-1.5"
+            >
               {t("contactLabelPhone")}
             </label>
             <input
@@ -154,32 +155,35 @@ function ContactForm() {
               id="phone"
               name="phone"
               required
-              className="w-full px-3.5 py-2.5 bg-white border border-[#093A31]/15 rounded-lg focus:ring-2 focus:ring-[#B8862D]/30 focus:border-[#093A31] outline-none transition-all text-[#093A31] text-xs font-semibold"
-              placeholder="+971 / +91 ..."
+              className="w-full px-4 py-3 bg-white border border-[#082E26]/15 rounded-lg focus:ring-2 focus:ring-[#C59B43]/30 focus:border-[#082E26] outline-none transition-all text-[#0F1F1B] text-xs sm:text-sm font-medium"
+              placeholder="+971 / International WhatsApp"
             />
           </div>
 
           <div>
-            <label htmlFor="message" className="block text-[10px] font-black text-[#093A31] uppercase tracking-widest mb-1">
+            <label
+              htmlFor="message"
+              className="block text-[10px] font-bold text-[#082E26] uppercase tracking-[0.18em] mb-1.5"
+            >
               {t("contactLabelMessage")}
             </label>
             <textarea
               id="message"
               name="message"
               required
-              rows={3}
-              className="w-full px-3.5 py-2.5 bg-white border border-[#093A31]/15 rounded-lg focus:ring-2 focus:ring-[#B8862D]/30 focus:border-[#093A31] outline-none transition-all text-[#093A31] text-xs font-semibold resize-none"
-              placeholder="Container size (20ft / 40ft / LCL), destination port & products..."
+              rows={4}
+              className="w-full px-4 py-3 bg-white border border-[#082E26]/15 rounded-lg focus:ring-2 focus:ring-[#C59B43]/30 focus:border-[#082E26] outline-none transition-all text-[#0F1F1B] text-xs sm:text-sm font-medium resize-none"
+              placeholder="Container size (20ft / 40ft / LCL), destination port & target SKUs..."
             />
           </div>
 
           <button
             type="submit"
             disabled={status === "submitting"}
-            className="w-full bg-[#093A31] hover:bg-[#062922] text-white py-3 rounded-lg font-bold uppercase tracking-widest text-xs transition-all shadow-sm flex justify-center items-center gap-2 disabled:opacity-75 cursor-pointer"
+            className="w-full bg-[#082E26] hover:bg-[#051F1A] text-[#FAF8F3] py-3.5 rounded-lg font-bold uppercase tracking-[0.18em] text-xs transition-all shadow-sm flex justify-center items-center gap-2.5 disabled:opacity-75 cursor-pointer"
           >
             <span>{status === "submitting" ? t("contactSubmitting") : t("contactLabelSubmit")}</span>
-            <ArrowRight className={cn("w-4 h-4", isRTL && "rotate-180")} />
+            <ArrowRight className={cn("w-4 h-4 text-[#D4A94E]", isRTL && "rotate-180")} />
           </button>
         </form>
       )}
@@ -192,148 +196,159 @@ export default function ContactUs() {
   const [openAccordion, setOpenAccordion] = useState<"specs" | "office" | null>("office");
 
   return (
-    <div className="min-h-screen bg-[#FBF9F4] text-[#093A31]" dir={isRTL ? "rtl" : "ltr"}>
+    <div className="min-h-screen bg-[#FAF8F3] text-[#0F1F1B]" dir={isRTL ? "rtl" : "ltr"}>
 
       {/* =========================================================================
-          SECTION 1: NECTAR-STYLE SPLIT PRODUCT / INQUIRY HERO
+          SECTION 1: EXECUTIVE SPLIT TRADE DESK HERO
       ========================================================================= */}
-      <section className="pt-24 sm:pt-28 pb-12 sm:pb-16 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+      <section className="pt-10 md:pt-14 pb-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
 
-          {/* Left: Tall Soft Pastel Showcase Box with Stamp Sticker */}
-          <div className="lg:col-span-5">
-            <div className="relative rounded-3xl bg-gradient-to-br from-[#E9F2EF] via-[#E9F2EF] to-[#DFECE7] border border-[#093A31]/10 p-6 sm:p-8 flex flex-col items-center justify-between min-h-[420px] sm:min-h-[500px] overflow-hidden">
-
-              {/* Cute Tilted Stamp Badge (Like Nectar's "sweet" stamp) */}
-              <div className="absolute top-5 right-5 z-20 rotate-12 bg-[#093A31] text-[#D4A94E] border-2 border-dashed border-[#D4A94E] px-3 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-widest shadow-sm">
-                Dubai HQ
-              </div>
-
-              {/* Subtle Dubai Museum Sketch Background */}
-              <div className="absolute inset-x-0 bottom-0 h-44 opacity-15 pointer-events-none">
-                <Image
-                  src="/dubai/dubai-museum-sketch.jpg"
-                  alt=""
-                  fill
-                  className="object-cover object-bottom mix-blend-multiply"
-                  sizes="450px"
-                />
-              </div>
-
-              {/* Center Mascot + Featured Product */}
-              <div className="relative w-full flex-1 flex items-center justify-center my-4 z-10">
-                <div className="relative w-64 h-64 sm:w-72 sm:h-72 filter drop-shadow-[0_20px_28px_rgba(11,79,67,0.18)]">
+          {/* Left: Real Container Export Visual Showcase */}
+          <div className="lg:col-span-5 space-y-4">
+            <div className="grid grid-cols-2 gap-3.5">
+              <div className="rounded-2xl overflow-hidden border border-[#C59B43]/35 shadow-lg bg-[#082E26]">
+                <div className="relative aspect-[2/3] w-full">
                   <Image
-                    src="/transparent/DJ CREMO COMBINE.png"
-                    alt="AAIZA Confectionery Export Mix"
+                    src="/export/aaiza-lovelypop-container.jpg"
+                    alt="AAIZA Food Trading FZCO BABA Lovely Pops Container Dispatch"
                     fill
                     className="object-contain"
-                    sizes="300px"
+                    sizes="(max-width: 1024px) 50vw, 240px"
                     priority
                   />
                 </div>
+                <div className="px-3 py-2 border-t border-[#C59B43]/25 text-[10px] font-bold uppercase tracking-[0.16em] text-[#D4A94E]">
+                  Lovely Pops FCL
+                </div>
               </div>
 
-              {/* Bottom Caption */}
-              <div className="relative z-10 w-full bg-white/85 backdrop-blur-sm rounded-2xl p-3.5 border border-[#093A31]/10 flex items-center justify-between">
-                <div>
-                  <span className="text-[10px] font-black uppercase tracking-widest text-[#B8862D] block">
-                    AAIZA Food Trading FZCO
-                  </span>
-                  <span className="text-xs font-black text-[#093A31]">
-                    Direct Jebel Ali Export Desk
-                  </span>
+              <div className="rounded-2xl overflow-hidden border border-[#C59B43]/35 shadow-lg bg-[#082E26]">
+                <div className="relative aspect-[2/3] w-full">
+                  <Image
+                    src="/export/aaiza-conico-container.jpg"
+                    alt="AAIZA Food Trading FZCO Conico Crispy Cone Container Dispatch"
+                    fill
+                    className="object-contain"
+                    sizes="(max-width: 1024px) 50vw, 240px"
+                    priority
+                  />
                 </div>
-                <span className="text-lg">🇦🇪</span>
+                <div className="px-3 py-2 border-t border-[#C59B43]/25 text-[10px] font-bold uppercase tracking-[0.16em] text-[#D4A94E]">
+                  Conico Cartons
+                </div>
               </div>
+            </div>
+
+            <div className="bg-white rounded-xl p-4 border border-[#082E26]/10 flex items-center justify-between gap-3 shadow-2xs">
+              <div>
+                <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#B8862D] block">
+                  AAIZA Food Trading FZCO · Dubai HQ
+                </span>
+                <span className="text-sm font-semibold text-[#082E26] heading-font">
+                  Direct Jebel Ali FCL / LCL Dispatch &amp; Private Label
+                </span>
+              </div>
+              <Ship className="w-5 h-5 text-[#082E26] shrink-0" />
             </div>
           </div>
 
-          {/* Right: Breadcrumb + Title + Form + 3 Icon Highlights + Accordions */}
+          {/* Right: Breadcrumb + Title + Form + Highlights + Accordions */}
           <div className="lg:col-span-7">
-            <div className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 mb-2">
-              <Link href="/" className="hover:text-[#093A31]">HOME</Link> &gt;{" "}
-              <Link href="/products" className="hover:text-[#093A31]">CATALOG</Link> &gt;{" "}
-              <span className="text-[#093A31]">BULK INQUIRY</span>
+            <div className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#4A5D58] mb-3">
+              <Link href="/" className="hover:text-[#082E26]">HOME</Link> &nbsp;/&nbsp;{" "}
+              <Link href="/products" className="hover:text-[#082E26]">CATALOG</Link> &nbsp;/&nbsp;{" "}
+              <span className="text-[#B8862D]">BULK INQUIRY</span>
             </div>
 
-            <h1 className="text-3xl sm:text-5xl font-black text-[#093A31] tracking-tight leading-none heading-font mb-2">
-              {t("contactTitle1")} <span className="text-[#B8862D]">{t("contactTitle2")}</span>
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold text-[#082E26] leading-[1.02] heading-font mb-3">
+              {t("contactTitle1")}{" "}
+              <span className="italic text-[#B8862D]">{t("contactTitle2")}</span>
             </h1>
 
-            <p className="text-xs sm:text-sm text-slate-600 font-medium leading-relaxed mb-5 max-w-xl">
-              {t("contactSubtitle")} Request FOB / CIF container pricing directly from our Dubai headquarters.
+            <p className="text-xs sm:text-sm text-[#4A5D58] font-medium leading-relaxed mb-6 max-w-xl">
+              {t("contactSubtitle")} Request FOB or CIF container quotations directly from our Dubai headquarters.
             </p>
 
             {/* Inquiry Form */}
-            <Suspense fallback={<div className="p-8 bg-white rounded-2xl animate-pulse h-[320px]" />}>
+            <Suspense fallback={<div className="p-8 bg-white rounded-xl animate-pulse h-[340px]" />}>
               <ContactForm />
             </Suspense>
 
-            {/* 3 Cute Icon Highlights Row (Like Nectar's 8oz / 6-12 months / Free Shipping) */}
-            <div className="grid grid-cols-3 gap-4 py-6 my-6 border-y border-[#093A31]/15 text-center">
+            {/* 3 Executive Highlights */}
+            <div className="grid grid-cols-3 gap-4 py-6 my-7 border-y border-[#082E26]/12 text-center">
               <div className="flex flex-col items-center">
-                <div className="w-9 h-9 rounded-full bg-[#E9F2EF] flex items-center justify-center mb-1.5 text-[#093A31]">
+                <div className="w-9 h-9 rounded-lg bg-[#F1EBE0] flex items-center justify-center mb-2 text-[#082E26]">
                   <ShieldCheck className="w-4 h-4" />
                 </div>
-                <span className="text-xs font-black text-[#093A31]">100% Halal</span>
-                <span className="text-[10px] text-slate-500 font-medium">Certified Export</span>
+                <span className="text-xs font-bold text-[#082E26]">100% Halal</span>
+                <span className="text-[10px] text-[#4A5D58] font-medium">Certified Export</span>
               </div>
 
               <div className="flex flex-col items-center">
-                <div className="w-9 h-9 rounded-full bg-[#F3EDE2] flex items-center justify-center mb-1.5 text-[#B8862D]">
+                <div className="w-9 h-9 rounded-lg bg-[#F1EBE0] flex items-center justify-center mb-2 text-[#B8862D]">
                   <Clock className="w-4 h-4" />
                 </div>
-                <span className="text-xs font-black text-[#093A31]">24h Response</span>
-                <span className="text-[10px] text-slate-500 font-medium">Dubai Trade Desk</span>
+                <span className="text-xs font-bold text-[#082E26]">24h Response</span>
+                <span className="text-[10px] text-[#4A5D58] font-medium">Dubai Trade Desk</span>
               </div>
 
               <div className="flex flex-col items-center">
-                <div className="w-9 h-9 rounded-full bg-[#E9F2EF] flex items-center justify-center mb-1.5 text-[#093A31]">
+                <div className="w-9 h-9 rounded-lg bg-[#F1EBE0] flex items-center justify-center mb-2 text-[#082E26]">
                   <Ship className="w-4 h-4" />
                 </div>
-                <span className="text-xs font-black text-[#093A31]">Global Cargo</span>
-                <span className="text-[10px] text-slate-500 font-medium">20ft / 40ft / LCL</span>
+                <span className="text-xs font-bold text-[#082E26]">Global Cargo</span>
+                <span className="text-[10px] text-[#4A5D58] font-medium">20ft / 40ft / LCL</span>
               </div>
             </div>
 
-            {/* Expandable Accordion Rows (Like Nectar's INGREDIENTS + / ALLERGENS +) */}
-            <div className="divide-y divide-[#093A31]/15 border-b border-[#093A31]/15">
+            {/* Expandable Accordion Rows */}
+            <div className="divide-y divide-[#082E26]/12 border-b border-[#082E26]/12">
               <div>
                 <button
                   type="button"
                   onClick={() => setOpenAccordion(openAccordion === "office" ? null : "office")}
-                  className="w-full py-3.5 flex items-center justify-between text-left cursor-pointer"
+                  className="w-full py-4 flex items-center justify-between text-left cursor-pointer"
                 >
-                  <span className="text-[11px] font-black uppercase tracking-[0.2em] text-[#093A31]">
+                  <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#082E26]">
                     DUBAI HEADQUARTERS &amp; DIRECT CHANNELS
                   </span>
                   {openAccordion === "office" ? (
                     <Minus className="w-4 h-4 text-[#B8862D]" />
                   ) : (
-                    <Plus className="w-4 h-4 text-[#093A31]" />
+                    <Plus className="w-4 h-4 text-[#082E26]" />
                   )}
                 </button>
                 {openAccordion === "office" && (
-                  <div className="pb-4 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                    <div className="flex items-center gap-2.5 text-slate-700 font-semibold">
-                      <Building2 className="w-4 h-4 text-[#B8862D] shrink-0" />
+                  <div className="pb-5 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                    <div className="flex items-start gap-2.5 text-[#4A5D58] font-medium">
+                      <Building2 className="w-4 h-4 text-[#B8862D] shrink-0 mt-0.5" />
                       <span>Building A1, Dubai Digital Park, Dubai Silicon Oasis, Dubai, UAE</span>
                     </div>
-                    <div className="flex items-center gap-2.5 text-slate-700 font-semibold">
+                    <div className="flex items-center gap-2.5 text-[#4A5D58] font-medium">
                       <Phone className="w-4 h-4 text-[#B8862D] shrink-0" />
-                      <span dir="ltr">+971545897386</span>
+                      <a href="tel:+971545897386" dir="ltr" className="hover:text-[#082E26]">
+                        +971 54 589 7386
+                      </a>
                     </div>
-                    <div className="flex items-center gap-2.5 text-slate-700 font-semibold">
+                    <div className="flex items-center gap-2.5 text-[#4A5D58] font-medium">
                       <Mail className="w-4 h-4 text-[#B8862D] shrink-0" />
-                      <a href="mailto:AAIZAFOODTRADING@GMAIL.COM" className="hover:text-[#093A31] underline">
+                      <a
+                        href="mailto:AAIZAFOODTRADING@GMAIL.COM"
+                        className="hover:text-[#082E26] underline underline-offset-4"
+                      >
                         AAIZAFOODTRADING@GMAIL.COM
                       </a>
                     </div>
-                    <div className="flex items-center gap-2.5 text-slate-700 font-semibold">
+                    <div className="flex items-center gap-2.5 text-[#4A5D58] font-medium">
                       <WhatsAppIcon className="w-4 h-4 text-[#25D366] shrink-0" />
-                      <a href="https://wa.me/971545897386" target="_blank" rel="noopener noreferrer" className="hover:text-[#25D366] underline">
-                        WhatsApp Commercial
+                      <a
+                        href="https://wa.me/971545897386"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="hover:text-[#082E26] underline underline-offset-4"
+                      >
+                        WhatsApp Commercial Desk
                       </a>
                     </div>
                   </div>
@@ -344,125 +359,134 @@ export default function ContactUs() {
                 <button
                   type="button"
                   onClick={() => setOpenAccordion(openAccordion === "specs" ? null : "specs")}
-                  className="w-full py-3.5 flex items-center justify-between text-left cursor-pointer"
+                  className="w-full py-4 flex items-center justify-between text-left cursor-pointer"
                 >
-                  <span className="text-[11px] font-black uppercase tracking-[0.2em] text-[#093A31]">
-                    EXPORT CONTAINER &amp; PACKING SPECS
+                  <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#082E26]">
+                    EXPORT CONTAINER &amp; PACKING SPECIFICATIONS
                   </span>
                   {openAccordion === "specs" ? (
                     <Minus className="w-4 h-4 text-[#B8862D]" />
                   ) : (
-                    <Plus className="w-4 h-4 text-[#093A31]" />
+                    <Plus className="w-4 h-4 text-[#082E26]" />
                   )}
                 </button>
                 {openAccordion === "specs" && (
-                  <p className="pb-4 text-xs text-slate-600 font-medium leading-relaxed">
-                    We support 20ft Standard (~1,250 cartons), 40ft High Cube (~2,600 cartons), and LCL mixed pallets with full Halal certification, GCC bilingual labeling, and Jebel Ali Port dispatch.
+                  <p className="pb-5 text-xs sm:text-sm text-[#4A5D58] font-medium leading-relaxed">
+                    We support 20ft Standard (~1,250 cartons), 40ft High Cube (~2,600 cartons), and LCL mixed pallets with full Halal certification, GCC bilingual labeling, and DP World Jebel Ali Port dispatch.
                   </p>
                 )}
               </div>
             </div>
           </div>
-
         </div>
       </section>
 
-      {/* Checkered Divider 1 */}
-      <CheckeredRibbon />
+      {/* Hairline Champagne Divider */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+        <div className="h-[1px] w-full bg-gradient-to-r from-transparent via-[#C59B43]/40 to-transparent" />
+      </div>
 
       {/* =========================================================================
-          SECTION 2: "MORE WAYS TO CONNECT!" (Nectar's 3-Card Showcase)
+          SECTION 2: DIRECT TRADE SUPPORT CHANNELS
       ========================================================================= */}
-      <section className="py-14 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <span className="text-[10px] font-black uppercase tracking-[0.25em] text-[#B8862D] block mb-1.5">
-          DIRECT TRADE SUPPORT
-        </span>
-        <h2 className="text-2xl sm:text-4xl font-black text-[#093A31] tracking-tight heading-font mb-10">
-          More ways to connect!
-        </h2>
+      <section className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+        <div className="text-center mb-12">
+          <span className="editorial-kicker text-[#B8862D] block mb-2">
+            Direct Trade Support
+          </span>
+          <h2 className="text-3xl sm:text-5xl font-semibold text-[#082E26] heading-font">
+            Connect With Our <span className="italic text-[#B8862D]">Export Desk</span>
+          </h2>
+        </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-          {/* Card 1 */}
-          <div className="group">
-            <div className="relative aspect-square rounded-2xl bg-[#E9F2EF] border border-[#093A31]/10 p-4 mb-3 flex items-center justify-center overflow-hidden">
-              <span className="absolute top-3 right-3 bg-[#093A31] text-[#D4A94E] text-[9px] font-black uppercase px-2.5 py-1 rounded-full rotate-6">
-                dubai hq
+          {/* Card 1: Dubai Office */}
+          <div className="bg-white rounded-2xl p-5 border border-[#082E26]/10 shadow-2xs flex flex-col justify-between">
+            <div className="relative aspect-[2/3] max-h-[320px] w-full rounded-xl overflow-hidden bg-[#FAF8F3] mb-4 border border-[#082E26]/5">
+              <Image
+                src="/dubai/dubai-burj-sketch.jpg"
+                alt="Dubai Main Office"
+                fill
+                className="object-cover mix-blend-multiply"
+                sizes="340px"
+              />
+              <span className="absolute top-3 left-3 bg-[#082E26] text-[#D4A94E] text-[9px] font-bold uppercase tracking-[0.16em] px-2.5 py-1 rounded">
+                Dubai HQ
               </span>
-              <div className="relative w-36 h-36 group-hover:scale-105 transition-transform">
-                <Image src="/transparent/girl-conico.png" alt="Dubai Main Office" fill className="object-contain object-bottom scale-x-[-1]" sizes="150px" />
-              </div>
             </div>
-            <h3 className="text-sm font-black text-[#093A31] heading-font">Dubai Main Office</h3>
-            <p className="text-[11px] text-slate-500 font-medium mt-0.5">Building A1, Dubai Digital Park, Dubai Silicon Oasis, Dubai, UAE</p>
+            <div>
+              <h3 className="text-2xl font-semibold text-[#082E26] heading-font mb-1">
+                Dubai Main Office
+              </h3>
+              <p className="text-xs text-[#4A5D58] font-medium">
+                Building A1, Dubai Digital Park, Dubai Silicon Oasis, Dubai, UAE
+              </p>
+            </div>
           </div>
 
-          {/* Card 2 */}
-          <a href="https://wa.me/971545897386" target="_blank" rel="noopener noreferrer" className="group block">
-            <div className="relative aspect-square rounded-2xl bg-[#F3EDE2] border border-[#B8862D]/25 p-4 mb-3 flex items-center justify-center overflow-hidden">
-              <span className="absolute top-3 right-3 bg-white text-[#093A31] text-[9px] font-black uppercase px-2.5 py-1 rounded-full -rotate-6 shadow-xs">
-                instant
+          {/* Card 2: WhatsApp Desk */}
+          <a
+            href="https://wa.me/971545897386"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group bg-white rounded-2xl p-5 border border-[#082E26]/10 hover:border-[#C59B43] shadow-2xs hover:shadow-md transition-all flex flex-col justify-between"
+          >
+            <div className="relative aspect-[2/3] max-h-[320px] w-full rounded-xl overflow-hidden bg-[#FAF8F3] mb-4">
+              <Image
+                src="/export/aaiza-lovelypop-container.jpg"
+                alt="WhatsApp Trade Desk"
+                fill
+                className="object-contain group-hover:scale-[1.03] transition-transform duration-500"
+                sizes="340px"
+              />
+              <span className="absolute top-3 left-3 bg-[#25D366] text-white text-[9px] font-bold uppercase tracking-[0.16em] px-2.5 py-1 rounded">
+                Instant Desk
               </span>
-              <div className="relative w-36 h-36 group-hover:scale-105 transition-transform">
-                <Image src="/transparent/boy-tangy.png" alt="WhatsApp Trade Desk" fill className="object-contain object-bottom" sizes="150px" />
-              </div>
             </div>
-            <h3 className="text-sm font-black text-[#093A31] heading-font group-hover:text-[#B8862D] transition-colors">
-              WhatsApp Trade Desk
-            </h3>
-            <p className="text-[11px] text-slate-500 font-medium mt-0.5">Direct B2B Sales Support</p>
+            <div className="flex items-end justify-between">
+              <div>
+                <h3 className="text-2xl font-semibold text-[#082E26] heading-font group-hover:text-[#B8862D] transition-colors mb-1">
+                  WhatsApp Trade Desk
+                </h3>
+                <p className="text-xs text-[#4A5D58] font-medium">
+                  +971 54 589 7386 · Direct B2B Sales
+                </p>
+              </div>
+              <ArrowUpRight className="w-4 h-4 text-[#B8862D]" />
+            </div>
           </a>
 
-          {/* Card 3 */}
-          <Link href="/products" className="group block">
-            <div className="relative aspect-square rounded-2xl bg-[#E9F2EF]/55 border border-[#093A31]/15 p-4 mb-3 flex items-center justify-center overflow-hidden">
-              <span className="absolute top-3 right-3 bg-[#B8862D] text-white text-[9px] font-black uppercase px-2.5 py-1 rounded-full rotate-3">
-                100+ skus
+          {/* Card 3: Export Catalog */}
+          <Link
+            href="/products"
+            className="group bg-white rounded-2xl p-5 border border-[#082E26]/10 hover:border-[#C59B43] shadow-2xs hover:shadow-md transition-all flex flex-col justify-between"
+          >
+            <div className="relative aspect-[2/3] max-h-[320px] w-full rounded-xl overflow-hidden bg-[#FAF8F3] mb-4">
+              <Image
+                src="/export/aaiza-conico-container.jpg"
+                alt="Full Export Catalog"
+                fill
+                className="object-contain group-hover:scale-[1.03] transition-transform duration-500"
+                sizes="340px"
+              />
+              <span className="absolute top-3 left-3 bg-[#D4A94E] text-[#051F1A] text-[9px] font-bold uppercase tracking-[0.16em] px-2.5 py-1 rounded">
+                100+ SKUs
               </span>
-              <div className="relative w-36 h-36 group-hover:scale-105 transition-transform">
-                <Image src="/transparent/DJ Choco Eclairs Jar Markup.png" alt="Full Catalog" fill className="object-contain" sizes="150px" />
-              </div>
             </div>
-            <h3 className="text-sm font-black text-[#093A31] heading-font group-hover:text-[#B8862D] transition-colors">
-              Export Product Menu
-            </h3>
-            <p className="text-[11px] text-slate-500 font-medium mt-0.5">Lollipops, Biscuits &amp; Candies</p>
+            <div className="flex items-end justify-between">
+              <div>
+                <h3 className="text-2xl font-semibold text-[#082E26] heading-font group-hover:text-[#B8862D] transition-colors mb-1">
+                  Export Product Catalog
+                </h3>
+                <p className="text-xs text-[#4A5D58] font-medium">
+                  Lollipops, Biscuits, Eclairs &amp; Cones
+                </p>
+              </div>
+              <ArrowUpRight className="w-4 h-4 text-[#B8862D]" />
+            </div>
           </Link>
         </div>
       </section>
-
-      {/* Checkered Divider 2 */}
-      <CheckeredRibbon />
-
-      {/* =========================================================================
-          SECTION 3: NECTAR-STYLE EMERALD BRAND BANNER WITH GIANT "aaiza" WORDMARK
-      ========================================================================= */}
-      <section className="bg-[#093A31] text-white pt-10 pb-4 px-4 sm:px-6 lg:px-8 overflow-hidden">
-        <div className="max-w-6xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs text-emerald-100/85 mb-6">
-            <div>
-              <span className="text-[#D4A94E] font-black uppercase tracking-widest block mb-1">AAIZA Food Trading FZCO</span>
-              <p className="leading-relaxed">Dubai&apos;s trusted export house for Halal confectionery, lollipops, biscuits, and chocolates.</p>
-            </div>
-            <div>
-              <span className="text-[#D4A94E] font-black uppercase tracking-widest block mb-1">Say Hello</span>
-              <p>Dubai, United Arab Emirates</p>
-              <p>AAIZAFOODTRADING@GMAIL.COM • +971545897386</p>
-            </div>
-            <div className="flex flex-wrap gap-4 md:justify-end items-start font-bold uppercase tracking-wider text-[11px]">
-              <Link href="/products" className="hover:text-[#D4A94E]">Products</Link>
-              <Link href="/export" className="hover:text-[#D4A94E]">Export Desk</Link>
-              <Link href="/about" className="hover:text-[#D4A94E]">About Us</Link>
-            </div>
-          </div>
-
-          <div className="text-center select-none pointer-events-none leading-none">
-            <span className="text-[5.5rem] sm:text-[9rem] md:text-[12rem] font-black tracking-tighter lowercase text-[#E9F2EF] heading-font block -mb-3">
-              aaiza
-            </span>
-          </div>
-        </div>
-      </section>
-
     </div>
   );
 }
