@@ -23,8 +23,8 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       <nav className="fixed top-0 inset-x-0 h-20 bg-white border-b border-slate-200 z-[6000] flex items-center justify-between px-8 md:px-12 shadow-xs">
         <div className="flex items-center gap-6">
            <Link href="/" className="flex items-center gap-3 group">
-              <div className="w-10 h-10 bg-[#0B4F43] rounded-xl flex items-center justify-center p-1.5 shadow-lg shadow-blue-900/10 group-hover:scale-105 transition-transform">
-                <img src="/aaiza-logo.jpg" alt="Logo" className="w-full h-full object-contain filter brightness-0 invert" />
+              <div className="h-11 px-2.5 py-1 bg-[#FAF8F3] border border-[#C59B43]/30 rounded-xl flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform">
+                <img src="/aaiza-logo.png" alt="AAIZA Food Trading FZCO" className="h-full w-auto object-contain" />
               </div>
               <span className="font-black text-[12px] uppercase tracking-[0.3em] text-slate-900 hidden md:block group-hover:text-[#0B4F43]">Admin Workspace</span>
            </Link>

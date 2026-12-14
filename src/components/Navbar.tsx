@@ -36,20 +36,12 @@ export default function Navbar() {
     { name: t("navInquiry"), href: "/contact" },
   ];
 
-  const hasDarkHero =
-    pathname === "/" ||
-    pathname === "/products" ||
-    pathname === "/export" ||
-    pathname === "/about";
-
   if (pathname?.startsWith("/admin")) return null;
-
-  const isLightHeader = scrolled || !hasDarkHero;
 
   return (
     <header className="sticky top-0 inset-x-0 z-[5000] w-full">
-      {/* Top Executive Trade Strip — in normal flow so it never overlaps navbar */}
-      <div className="hidden md:block bg-[#051F1A] text-[#D4A94E] border-b border-[#C59B43]/20">
+      {/* Top Executive Trade Strip */}
+      <div className="hidden md:block bg-[#020E0B] text-[#D4A94E] border-b border-[#C59B43]/20">
         <div className="max-w-7xl mx-auto px-6 lg:px-12 py-1.5 flex items-center justify-between gap-4 text-[10px] font-semibold tracking-[0.18em] uppercase whitespace-nowrap">
           <div className="flex items-center gap-4 text-white/65 min-w-0 truncate">
             <span className="truncate">Building A1, Dubai Digital Park · Dubai Silicon Oasis, UAE</span>
@@ -76,46 +68,28 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Main Architectural Navbar */}
+      {/* Main Dark Emerald Navbar */}
       <div
         className={cn(
-          "transition-all duration-300 w-full",
-          isLightHeader
-            ? "bg-[#FAF8F3]/95 backdrop-blur-xl shadow-[0_8px_30px_rgba(8,46,38,0.06)] border-b border-[#082E26]/10"
-            : "bg-[#082E26] border-b border-white/10"
+          "transition-all duration-300 w-full border-b",
+          scrolled
+            ? "bg-[#041814]/95 backdrop-blur-xl shadow-[0_10px_35px_rgba(0,0,0,0.45)] border-[#C59B43]/25"
+            : "bg-[#051F1A]/95 backdrop-blur-md border-white/10"
         )}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
-          <div className="flex items-center justify-between h-16 md:h-[70px]">
-            {/* Brand Lockup */}
-            <Link href="/" className="flex items-center gap-3 shrink-0 group">
-              <div className="rounded-lg bg-white px-2.5 py-1 shadow-xs border border-[#C59B43]/25 transition-transform duration-300 group-hover:scale-[1.02]">
+          <div className="flex items-center justify-between h-16 md:h-[72px]">
+            {/* Brand Lockup — Pure AAIZA Logo Image */}
+            <Link href="/" className="flex items-center shrink-0 group">
+              <div className="rounded-lg px-3 py-1 bg-[#FAF8F3] border border-[#C59B43]/45 shadow-sm transition-transform duration-300 group-hover:scale-[1.02] flex items-center justify-center">
                 <Image
-                  src="/aaiza-logo.jpg"
+                  src="/aaiza-logo.png"
                   alt="AAIZA Food Trading FZCO"
-                  width={120}
-                  height={48}
-                  className="h-9 w-auto object-contain mix-blend-multiply"
+                  width={180}
+                  height={120}
+                  className="h-10 md:h-11 w-auto object-contain"
                   priority
                 />
-              </div>
-              <div className="hidden xl:block">
-                <div
-                  className={cn(
-                    "heading-font text-lg font-semibold leading-none tracking-tight transition-colors",
-                    isLightHeader ? "text-[#082E26]" : "text-white"
-                  )}
-                >
-                  AAIZA
-                </div>
-                <div
-                  className={cn(
-                    "text-[9px] font-bold uppercase tracking-[0.26em] mt-0.5 transition-colors",
-                    isLightHeader ? "text-[#B8862D]" : "text-[#D4A94E]"
-                  )}
-                >
-                  Food Trading FZCO
-                </div>
               </div>
             </Link>
 
@@ -130,17 +104,13 @@ export default function Navbar() {
                     className={cn(
                       "relative px-3.5 lg:px-4 py-2 text-[11px] font-bold uppercase tracking-[0.16em] transition-all rounded-md whitespace-nowrap",
                       isActive
-                        ? isLightHeader
-                          ? "text-[#082E26] bg-[#F1EBE0]"
-                          : "text-[#D4A94E] bg-white/10"
-                        : isLightHeader
-                        ? "text-[#4A5D58] hover:text-[#082E26] hover:bg-[#F1EBE0]/60"
-                        : "text-white/80 hover:text-white hover:bg-white/5"
+                        ? "text-[#D4A94E] bg-white/[0.08]"
+                        : "text-white/75 hover:text-white hover:bg-white/[0.05]"
                     )}
                   >
                     {link.name}
                     {isActive && (
-                      <span className="absolute bottom-1 left-3.5 right-3.5 h-[1.5px] bg-[#C59B43]" />
+                      <span className="absolute bottom-1 left-3.5 right-3.5 h-[1.5px] bg-[#D4A94E]" />
                     )}
                   </Link>
                 );
@@ -154,14 +124,9 @@ export default function Navbar() {
                 <button
                   type="button"
                   onClick={() => setLangOpen(!langOpen)}
-                  className={cn(
-                    "flex items-center gap-1.5 px-3 py-2 rounded-md text-[11px] font-bold uppercase tracking-[0.14em] transition-all cursor-pointer border",
-                    isLightHeader
-                      ? "text-[#082E26] border-[#082E26]/12 hover:bg-[#F1EBE0]"
-                      : "text-white/85 border-white/15 hover:bg-white/10 hover:text-white"
-                  )}
+                  className="flex items-center gap-1.5 px-3 py-2 rounded-md text-[11px] font-bold uppercase tracking-[0.14em] transition-all cursor-pointer border text-white/85 border-white/15 hover:bg-white/10 hover:text-white"
                 >
-                  <Globe className="w-3.5 h-3.5 text-[#C59B43]" />
+                  <Globe className="w-3.5 h-3.5 text-[#D4A94E]" />
                   {language}
                   <ChevronDown className={cn("w-3 h-3 transition-transform", langOpen && "rotate-180")} />
                 </button>
@@ -171,7 +136,7 @@ export default function Navbar() {
                       initial={{ opacity: 0, y: 6 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: 6 }}
-                      className="absolute right-0 top-full mt-2 bg-white rounded-xl border border-[#082E26]/12 shadow-xl overflow-hidden z-50 min-w-[148px]"
+                      className="absolute right-0 top-full mt-2 bg-[#082E26] rounded-xl border border-[#C59B43]/35 shadow-2xl overflow-hidden z-50 min-w-[152px]"
                     >
                       {languages.map((lang) => (
                         <button
@@ -184,12 +149,19 @@ export default function Navbar() {
                           className={cn(
                             "w-full px-4 py-2.5 text-left text-[11px] font-bold uppercase tracking-[0.14em] transition-colors cursor-pointer flex items-center justify-between",
                             language === lang.code
-                              ? "bg-[#F1EBE0] text-[#082E26]"
-                              : "text-[#4A5D58] hover:bg-[#FAF8F3] hover:text-[#082E26]"
+                              ? "bg-[#D4A94E] text-[#041814]"
+                              : "text-white/80 hover:bg-white/10 hover:text-white"
                           )}
                         >
                           <span>{lang.name}</span>
-                          <span className="text-[10px] text-[#C59B43]">{lang.code}</span>
+                          <span
+                            className={cn(
+                              "text-[10px]",
+                              language === lang.code ? "text-[#041814]" : "text-[#D4A94E]"
+                            )}
+                          >
+                            {lang.code}
+                          </span>
                         </button>
                       ))}
                     </motion.div>
@@ -199,12 +171,7 @@ export default function Navbar() {
 
               <Link
                 href="/contact"
-                className={cn(
-                  "h-10 px-4 lg:px-5 rounded-md font-bold text-[11px] uppercase tracking-[0.16em] inline-flex items-center gap-2 transition-all whitespace-nowrap",
-                  isLightHeader
-                    ? "bg-[#082E26] hover:bg-[#051F1A] text-[#FAF8F3] border border-[#082E26]"
-                    : "bg-[#D4A94E] hover:bg-[#C59B43] text-[#051F1A]"
-                )}
+                className="h-10 px-5 rounded-full font-bold text-[11px] uppercase tracking-[0.14em] inline-flex items-center gap-2 transition-all whitespace-nowrap bg-[#FFD200] hover:bg-white text-[#04211B] shadow-[0_3px_0_#02120F]"
               >
                 <span>Trade Quote</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
@@ -215,12 +182,7 @@ export default function Navbar() {
             <button
               type="button"
               onClick={() => setIsOpen(!isOpen)}
-              className={cn(
-                "md:hidden w-10 h-10 rounded-lg flex items-center justify-center transition-all cursor-pointer border",
-                isLightHeader
-                  ? "text-[#082E26] border-[#082E26]/15 hover:bg-[#F1EBE0]"
-                  : "text-white border-white/20 hover:bg-white/10"
-              )}
+              className="md:hidden w-10 h-10 rounded-lg flex items-center justify-center transition-all cursor-pointer border text-white border-white/20 hover:bg-white/10"
               aria-label="Toggle Menu"
             >
               {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -235,7 +197,7 @@ export default function Navbar() {
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
-              className="md:hidden bg-[#FAF8F3] border-t border-[#082E26]/10 overflow-hidden shadow-xl"
+              className="md:hidden bg-[#041814] border-t border-[#C59B43]/25 overflow-hidden shadow-2xl"
             >
               <div className="px-4 py-5 space-y-1.5">
                 {navLinks.map((link) => (
@@ -246,14 +208,14 @@ export default function Navbar() {
                     className={cn(
                       "block px-4 py-3 rounded-lg text-xs font-bold uppercase tracking-[0.16em] transition-all",
                       pathname === link.href
-                        ? "bg-[#082E26] text-[#D4A94E]"
-                        : "text-[#0F1F1B] hover:bg-[#F1EBE0]"
+                        ? "bg-[#D4A94E] text-[#041814]"
+                        : "text-white/80 hover:bg-white/10 hover:text-white"
                     )}
                   >
                     {link.name}
                   </Link>
                 ))}
-                <div className="pt-4 mt-3 border-t border-[#082E26]/10 space-y-2.5">
+                <div className="pt-4 mt-3 border-t border-white/10 space-y-2.5">
                   <div className="flex flex-wrap gap-1.5 px-2">
                     {languages.map((lang) => (
                       <button
@@ -266,26 +228,26 @@ export default function Navbar() {
                         className={cn(
                           "px-2.5 py-1 rounded text-[10px] font-bold uppercase tracking-wider border cursor-pointer",
                           language === lang.code
-                            ? "bg-[#082E26] text-[#D4A94E] border-[#082E26]"
-                            : "bg-white text-[#4A5D58] border-[#082E26]/15"
+                            ? "bg-[#D4A94E] text-[#041814] border-[#D4A94E]"
+                            : "bg-white/5 text-white/75 border-white/15"
                         )}
                       >
                         {lang.code}
                       </button>
                     ))}
                   </div>
-                  <div className="px-2 text-[11px] text-[#4A5D58] font-medium space-y-1">
-                    <a href="mailto:AAIZAFOODTRADING@GMAIL.COM" className="block hover:text-[#082E26]">
+                  <div className="px-2 text-[11px] text-white/65 font-medium space-y-1">
+                    <a href="mailto:AAIZAFOODTRADING@GMAIL.COM" className="block hover:text-[#D4A94E]">
                       AAIZAFOODTRADING@GMAIL.COM
                     </a>
-                    <a href="tel:+971545897386" className="block hover:text-[#082E26]">
+                    <a href="tel:+971545897386" className="block hover:text-[#D4A94E]">
                       +971 54 589 7386
                     </a>
                   </div>
                   <Link
                     href="/contact"
                     onClick={() => setIsOpen(false)}
-                    className="block mx-2 py-3 rounded-md bg-[#082E26] text-[#FAF8F3] text-center font-bold text-xs uppercase tracking-[0.18em]"
+                    className="block mx-2 py-3 rounded-md bg-[#D4A94E] text-[#041814] text-center font-bold text-xs uppercase tracking-[0.18em]"
                   >
                     Request Trade Quote
                   </Link>

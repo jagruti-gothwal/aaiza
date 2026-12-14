@@ -14,9 +14,9 @@ export default function Footer() {
   }
 
   return (
-    <footer className="font-sans text-white relative overflow-hidden bg-[#051F1A] border-t border-[#C59B43]/25">
+    <footer className="font-sans text-white relative overflow-hidden bg-[#020E0B] border-t border-[#C59B43]/30">
       {/* Top Executive Assurances Strip */}
-      <div className="border-b border-white/10 py-7 px-4 sm:px-6 lg:px-12 bg-[#082E26]/70">
+      <div className="border-b border-white/10 py-7 px-4 sm:px-6 lg:px-12 bg-[#041814]">
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-4">
           <div className="flex items-center gap-4 p-4 rounded-xl bg-white/[0.04] border border-white/10">
             <div className="w-10 h-10 rounded-lg bg-[#C59B43]/15 border border-[#C59B43]/30 flex items-center justify-center shrink-0">
@@ -61,13 +61,13 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-8 text-center md:text-left mb-12">
           {/* Brand Column */}
           <div className="col-span-1 md:col-span-4 flex flex-col items-center md:items-start">
-            <div className="mb-5 bg-white rounded-lg px-4 py-2 inline-block border border-[#C59B43]/30">
+            <div className="mb-5 bg-[#FAF8F3] rounded-xl px-4 py-2.5 inline-block border border-[#C59B43]/35 shadow-sm">
               <Image
-                src="/aaiza-logo.jpg"
+                src="/aaiza-logo.png"
                 alt="AAIZA Food Trading FZCO"
-                width={160}
-                height={80}
-                className="h-12 w-auto object-contain mix-blend-multiply"
+                width={200}
+                height={133}
+                className="h-16 w-auto object-contain"
               />
             </div>
             <p className="text-xs text-white/65 font-medium leading-relaxed max-w-xs mb-6">
@@ -75,7 +75,7 @@ export default function Footer() {
             </p>
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-[#D4A94E] text-[#051F1A] font-bold text-[11px] uppercase tracking-[0.18em] hover:bg-[#C59B43] transition-all"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#FFD200] text-[#04211B] font-bold text-[11px] uppercase tracking-[0.16em] hover:bg-white transition-all shadow-[0_3px_0_#000]"
             >
               <span>Request Wholesale Quote</span>
               <ArrowUpRight className="w-3.5 h-3.5" />

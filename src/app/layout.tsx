@@ -1,24 +1,24 @@
 import type { Metadata } from "next";
-import { Manrope, Cormorant_Garamond } from "next/font/google";
+import { Fredoka, Lilita_One } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import SiteIntro from "@/components/SiteIntro";
 
 import { LanguageProvider } from "@/context/LanguageContext";
 
-const manrope = Manrope({
+const fredoka = Fredoka({
   subsets: ["latin"],
   variable: "--font-sans",
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
-const cormorant = Cormorant_Garamond({
+const lilita = Lilita_One({
   subsets: ["latin"],
   variable: "--font-display",
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
+  weight: "400",
   display: "swap",
 });
 
@@ -82,9 +82,10 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth">
       <body
-        className={`${manrope.variable} ${cormorant.variable} font-sans antialiased flex flex-col min-h-screen bg-[#FAF8F3] text-[#0F1F1B] selection:bg-[#C59B43]/25 selection:text-[#082E26]`}
+        className={`${fredoka.variable} ${lilita.variable} font-sans antialiased flex flex-col min-h-screen bg-[#04211B] text-white selection:bg-[#FFD200] selection:text-[#04211B]`}
       >
         <LanguageProvider>
+          <SiteIntro />
           <Navbar />
           <script
             type="application/ld+json"

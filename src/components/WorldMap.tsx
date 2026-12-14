@@ -73,7 +73,7 @@ export default function WorldMap() {
   const selectedPin = pinnedCountries.find((c) => c.name === activeCountry);
 
   return (
-    <section className="py-16 sm:py-24 bg-[#FAF8F3] border-t border-[#082E26]/10 relative overflow-hidden">
+    <section className="py-16 sm:py-24 bg-[#041814] border-t border-[#C59B43]/20 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 relative z-10">
         <div className="flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-14">
 
@@ -85,39 +85,39 @@ export default function WorldMap() {
               viewport={{ once: true }}
               className="space-y-5"
             >
-              <span className="editorial-kicker text-[#B8862D] inline-flex items-center gap-2">
-                <Globe className="w-3.5 h-3.5 text-[#B8862D]" />
+              <span className="editorial-kicker text-[#FFD200] inline-flex items-center gap-2">
+                <Globe className="w-3.5 h-3.5 text-[#FFD200]" />
                 {highlights[0].title}
               </span>
 
-              <h2 className="text-4xl sm:text-5xl font-semibold text-[#082E26] leading-[1.06] heading-font">
+              <h2 className="dp-title text-4xl sm:text-5xl text-white uppercase leading-[1.02]">
                 {t("mapTitle")} <br />
-                <span className="italic text-[#B8862D]">{t("mapSubtitle")}</span>
+                <span className="text-[#FFD200]">{t("mapSubtitle")}</span>
               </h2>
 
-              <p className="text-sm sm:text-base text-[#4A5D58] font-medium leading-relaxed">
+              <p className="text-sm sm:text-base text-[#B8C9C3] font-medium leading-relaxed">
                 {highlights[0].desc}
               </p>
 
               {/* Quick Export Stats */}
               <div className="grid grid-cols-3 gap-3 pt-1">
-                <div className="bg-white rounded-xl p-3.5 border border-[#082E26]/10 shadow-2xs">
-                  <div className="text-2xl font-semibold text-[#082E26] heading-font">25+</div>
-                  <div className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#4A5D58]">Countries</div>
+                <div className="bg-[#082E26] rounded-xl p-3.5 border border-[#C59B43]/25">
+                  <div className="text-2xl font-semibold text-[#FAF8F3] heading-font">25+</div>
+                  <div className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#B8C9C3]">Countries</div>
                 </div>
-                <div className="bg-white rounded-xl p-3.5 border border-[#C59B43]/30 shadow-2xs">
-                  <div className="text-2xl font-semibold text-[#B8862D] heading-font">15+</div>
-                  <div className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#4A5D58]">Africa Hubs</div>
+                <div className="bg-[#082E26] rounded-xl p-3.5 border border-[#C59B43]/35">
+                  <div className="text-2xl font-semibold text-[#D4A94E] heading-font">15+</div>
+                  <div className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#B8C9C3]">Africa Hubs</div>
                 </div>
-                <div className="bg-white rounded-xl p-3.5 border border-[#082E26]/10 shadow-2xs">
-                  <div className="text-2xl font-semibold text-[#082E26] heading-font">FCL/LCL</div>
-                  <div className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#4A5D58]">Sea Freight</div>
+                <div className="bg-[#082E26] rounded-xl p-3.5 border border-[#C59B43]/25">
+                  <div className="text-2xl font-semibold text-[#FAF8F3] heading-font">FCL/LCL</div>
+                  <div className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#B8C9C3]">Sea Freight</div>
                 </div>
               </div>
 
               {/* Interactive Country Chips */}
               <div className="pt-1">
-                <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#4A5D58] block mb-2.5">
+                <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#B8C9C3] block mb-2.5">
                   Select a trade hub to spotlight:
                 </span>
                 <div className="flex flex-wrap gap-2">
@@ -132,8 +132,8 @@ export default function WorldMap() {
                         className={cn(
                           "px-3.5 py-1.5 rounded-md text-[10px] font-bold uppercase tracking-[0.14em] transition-all cursor-pointer border",
                           isSelected
-                            ? "bg-[#082E26] text-[#D4A94E] border-[#082E26] shadow-xs"
-                            : "bg-white text-[#082E26] border-[#082E26]/15 hover:border-[#C59B43]"
+                            ? "bg-[#D4A94E] text-[#041814] border-[#D4A94E] shadow-xs"
+                            : "bg-[#082E26] text-[#FAF8F3] border-white/15 hover:border-[#C59B43]"
                         )}
                       >
                         {name}
@@ -146,7 +146,7 @@ export default function WorldMap() {
           </div>
 
           {/* Right: Rich Emerald & Gold Interactive Map */}
-          <div className="w-full lg:w-7/12 h-[380px] sm:h-[440px] relative cursor-grab active:cursor-grabbing bg-gradient-to-br from-[#082E26] via-[#093A31] to-[#051F1A] rounded-2xl border border-[#C59B43]/35 shadow-2xl p-3 overflow-hidden">
+          <div className="w-full lg:w-7/12 h-[380px] sm:h-[440px] relative cursor-grab active:cursor-grabbing bg-gradient-to-br from-[#082E26] via-[#072720] to-[#020E0B] rounded-2xl border border-[#C59B43]/35 shadow-2xl p-3 overflow-hidden">
 
             {/* Live Active Hub Pill at Top-Left */}
             {selectedPin && (

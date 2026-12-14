@@ -7,7 +7,6 @@ import dynamic from "next/dynamic";
 import {
   ArrowRight,
   ArrowUpRight,
-  Star,
   Send,
   ChevronDown,
   ShieldCheck,
@@ -17,8 +16,6 @@ import {
   Package,
   Award,
   TrendingUp,
-  Heart,
-  Layers,
 } from "lucide-react";
 import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
@@ -27,7 +24,7 @@ import Certificates from "@/components/Certificates";
 const WorldMap = dynamic(() => import("@/components/WorldMap"), {
   ssr: false,
   loading: () => (
-    <div className="py-20 bg-[#FAF8F3] h-[420px] flex items-center justify-center text-[#082E26]/40 font-semibold tracking-[0.2em] uppercase text-xs">
+    <div className="py-20 bg-[#04211B] h-[420px] flex items-center justify-center text-[#FFD200]/70 font-semibold tracking-[0.2em] uppercase text-xs">
       Loading Global Trade Network...
     </div>
   ),
@@ -38,45 +35,101 @@ const collections = [
     id: "lollipops",
     title: "Lollipops & Bubblegum",
     subtitle: "BABA Lovely Pops, Whistle Pops & Gum Pops",
-    count: "12+ Export SKUs",
+    count: "12+ SKUs",
     image: "/transparent/BABA LOVELY POP STRAWBERRY MARKUP.png",
-    bg: "bg-[#FAF8F3]",
+    gradient: "from-[#E11D48] via-[#BE123C] to-[#881337]",
   },
   {
     id: "biscuits",
     title: "Cream Biscuits & Wafers",
     subtitle: "DJ Cremo, American Biscuits & Butter Cookies",
-    count: "18+ Export SKUs",
+    count: "18+ SKUs",
     image: "/transparent/DJ CREMO COMBINE.png",
-    bg: "bg-[#F1EBE0]/80",
+    gradient: "from-[#22C55E] via-[#15803D] to-[#14532D]",
   },
   {
     id: "candies",
     title: "Candies & Toffees",
     subtitle: "Choco Eclairs, Milk Candy & Tang-y Tamarind",
-    count: "22+ Export SKUs",
+    count: "22+ SKUs",
     image: "/transparent/DJ Choco Eclairs Jar Markup.png",
-    bg: "bg-[#FAF8F3]",
+    gradient: "from-[#EC4899] via-[#BE185D] to-[#831843]",
   },
   {
     id: "chocolates",
     title: "Chocolates & Cones",
     subtitle: "DJ Conico Crispy Cones, Cocovibe & Maravila",
-    count: "15+ Export SKUs",
+    count: "15+ SKUs",
     image: "/transparent/DJ Conico Chocolate.png",
-    bg: "bg-[#F1EBE0]/80",
+    gradient: "from-[#2563EB] via-[#1D4ED8] to-[#1E3A8A]",
   },
 ];
 
 const bestsellers = [
-  { id: 101, name: "BABA Lovely Pop Strawberry", cat: "Lollipops", tab: "lollipops", image: "/transparent/BABA LOVELY POP STRAWBERRY MARKUP.png", fmt: "Counter Jar / Pouch" },
-  { id: 102, name: "DJ Cremo Chocolate & Vanilla", cat: "Cookies & Wafers", tab: "biscuits", image: "/transparent/DJ CREMO COMBINE.png", fmt: "Display Carton" },
-  { id: 103, name: "DJ Conico Chocolate Crunch", cat: "Chocolates", tab: "chocolates", image: "/transparent/DJ Conico Chocolate.png", fmt: "Jar & Retail Pack" },
-  { id: 104, name: "DJ Choco Eclairs Jar", cat: "Candies & Toffees", tab: "chocolates", image: "/transparent/DJ Choco Eclairs Jar Markup.png", fmt: "Bulk Wholesale Jar" },
-  { id: 105, name: "DJ American Biscuits", cat: "Cookies & Wafers", tab: "biscuits", image: "/transparent/DJ American Biscuits Markup Combine.png", fmt: "Export Master Case" },
-  { id: 106, name: "DJ Butter Cookies", cat: "Cookies & Wafers", tab: "biscuits", image: "/transparent/DJ BUTTER COOKIES.png", fmt: "Family Pack" },
-  { id: 107, name: "DJ Cocovibe Milk Chocolate", cat: "Chocolates", tab: "chocolates", image: "/transparent/DJ Cocovibe Markup.png", fmt: "Display Box" },
-  { id: 108, name: "BABA Lovely Pop Blueberry", cat: "Lollipops", tab: "lollipops", image: "/transparent/BABA LOVELY POP BLUEBERRY MARKUP.png", fmt: "Counter Jar / Pouch" },
+  {
+    id: 101,
+    name: "BABA Lovely Pop Strawberry",
+    cat: "Lollipops",
+    tab: "lollipops",
+    image: "/transparent/BABA LOVELY POP STRAWBERRY MARKUP.png",
+    gradient: "from-[#E11D48] via-[#B91C1C] to-[#7F1D1D]",
+  },
+  {
+    id: 102,
+    name: "DJ Cremo Biscuits",
+    cat: "Biscuits",
+    tab: "biscuits",
+    image: "/transparent/DJ CREMO COMBINE.png",
+    gradient: "from-[#22C55E] via-[#15803D] to-[#14532D]",
+  },
+  {
+    id: 104,
+    name: "DJ Choco Eclairs Jar",
+    cat: "Candies & Toffees",
+    tab: "chocolates",
+    image: "/transparent/DJ Choco Eclairs Jar Markup.png",
+    gradient: "from-[#EC4899] via-[#BE185D] to-[#831843]",
+  },
+  {
+    id: 103,
+    name: "DJ Conico Chocolate",
+    cat: "Chocolates",
+    tab: "chocolates",
+    image: "/transparent/DJ Conico Chocolate.png",
+    gradient: "from-[#3B82F6] via-[#1D4ED8] to-[#1E3A8A]",
+  },
+  {
+    id: 105,
+    name: "DJ American Biscuits",
+    cat: "Biscuits",
+    tab: "biscuits",
+    image: "/transparent/DJ American Biscuits Markup Combine.png",
+    gradient: "from-[#EF4444] via-[#B91C1C] to-[#7F1D1D]",
+  },
+  {
+    id: 106,
+    name: "DJ Butter Cookies",
+    cat: "Biscuits",
+    tab: "biscuits",
+    image: "/transparent/DJ BUTTER COOKIES.png",
+    gradient: "from-[#F59E0B] via-[#B45309] to-[#78350F]",
+  },
+  {
+    id: 107,
+    name: "DJ Cocovibe Chocolate",
+    cat: "Chocolates",
+    tab: "chocolates",
+    image: "/transparent/DJ Cocovibe Markup.png",
+    gradient: "from-[#EA580C] via-[#C2410C] to-[#7C2D12]",
+  },
+  {
+    id: 108,
+    name: "BABA Lovely Blueberry",
+    cat: "Lollipops",
+    tab: "lollipops",
+    image: "/transparent/BABA LOVELY POP BLUEBERRY MARKUP.png",
+    gradient: "from-[#6366F1] via-[#4338CA] to-[#312E81]",
+  },
 ];
 
 const stats = [
@@ -88,7 +141,6 @@ const stats = [
 
 export default function Home() {
   const [activeTab, setActiveTab] = useState<"all" | "lollipops" | "biscuits" | "chocolates">("all");
-  const [favorites, setFavorites] = useState<number[]>([]);
   const [containerType, setContainerType] = useState("40ft High Cube (FCL)");
   const [productMix, setProductMix] = useState("Assorted Mix (Lollipops + Biscuits + Toffees)");
   const [targetPort, setTargetPort] = useState("Port Jebel Ali, Dubai (UAE & GCC)");
@@ -96,7 +148,7 @@ export default function Home() {
 
   const heroRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
-  const heroY = useTransform(scrollYProgress, [0, 1], ["0%", "20%"]);
+  const heroY = useTransform(scrollYProgress, [0, 1], ["0%", "15%"]);
   const heroOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0]);
 
   const handleContainerChange = (type: string) => {
@@ -109,35 +161,23 @@ export default function Home() {
   const displayed = activeTab === "all" ? bestsellers : bestsellers.filter((p) => p.tab === activeTab);
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#FAF8F3] text-[#0F1F1B] overflow-x-hidden">
+    <div className="flex flex-col min-h-screen bg-[#04211B] text-white overflow-x-hidden">
 
       {/* ══════════════════════════════════════════════════════════
-          HERO — ARCHITECTURAL DUBAI TRADING HOUSE SHOWCASE
+          HERO — CUTE, VIBRANT & PROFESSIONAL CONFECTIONERY HUB
       ══════════════════════════════════════════════════════════ */}
-      <section ref={heroRef} className="relative min-h-[calc(100vh-100px)] flex items-center overflow-hidden bg-[#082E26]">
-        {/* Subtle Gold Ambient Glow */}
+      <section ref={heroRef} className="relative min-h-[calc(100vh-100px)] flex items-center overflow-hidden bg-gradient-to-b from-[#04211B] via-[#073229] to-[#04211B]">
         <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-1/4 right-1/5 w-[560px] h-[560px] rounded-full bg-[#C59B43]/12 blur-[130px]" />
-          <div className="absolute bottom-1/4 left-1/6 w-[420px] h-[420px] rounded-full bg-[#D4A94E]/8 blur-[110px]" />
+          <div className="absolute top-1/4 right-1/5 w-[520px] h-[520px] rounded-full bg-[#FFD200]/10 blur-[140px]" />
+          <div className="absolute bottom-1/4 left-1/6 w-[400px] h-[400px] rounded-full bg-[#10B981]/12 blur-[120px]" />
         </div>
 
-        {/* Fine Architectural Grid */}
-        <div
-          className="absolute inset-0 pointer-events-none opacity-[0.04]"
-          style={{
-            backgroundImage:
-              "linear-gradient(#D4A94E 1px, transparent 1px), linear-gradient(90deg, #D4A94E 1px, transparent 1px)",
-            backgroundSize: "72px 72px",
-          }}
-        />
-
-        {/* Subtle Dubai Skyline Architectural Sketch */}
-        <div className="absolute inset-0 pointer-events-none opacity-[0.06]">
+        <div className="absolute inset-0 pointer-events-none opacity-[0.07]">
           <Image
             src="/dubai/dubai-burj-sketch.jpg"
             alt=""
             fill
-            className="object-cover object-center mix-blend-luminosity"
+            className="object-cover object-center invert mix-blend-screen"
             sizes="100vw"
             priority
           />
@@ -147,83 +187,75 @@ export default function Home() {
           style={{ y: heroY, opacity: heroOpacity }}
           className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-12 sm:py-16 lg:py-20"
         >
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
 
-            {/* Left Column — Editorial Headline & Executive KPIs */}
+            {/* Left Column */}
             <div className="lg:col-span-6">
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.55 }}
-                className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-md bg-white/[0.06] border border-[#C59B43]/35 text-[#D4A94E] text-[10px] font-bold uppercase tracking-[0.22em] mb-7"
+                transition={{ duration: 0.5 }}
+                className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0A4035] border-2 border-[#FFD200]/50 text-[#FFD200] text-xs font-semibold uppercase tracking-[0.16em] mb-6 shadow-md"
               >
-                <span className="w-1.5 h-1.5 rounded-full bg-[#D4A94E] animate-pulse" />
+                <span className="w-2 h-2 rounded-full bg-[#FFD200] animate-pulse" />
                 <span>AAIZA FOOD TRADING FZCO · DUBAI, UAE</span>
               </motion.div>
 
               <motion.h1
-                initial={{ opacity: 0, y: 28 }}
+                initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.65, delay: 0.08 }}
-                className="heading-font text-5xl sm:text-6xl lg:text-[4.5rem] font-semibold text-white leading-[0.98] tracking-tight mb-6"
+                transition={{ duration: 0.6, delay: 0.08 }}
+                className="dp-title text-5xl sm:text-6xl lg:text-[4.6rem] text-white uppercase leading-[0.95] mb-6"
               >
-                Fine{" "}
-                <span className="italic text-[#D4A94E] font-medium">Confectionery</span>
+                SWEETNESS
                 <br />
-                Traded Globally
+                <span className="text-[#FFD200]">TRADED GLOBALLY</span>
                 <br />
-                from{" "}
-                <span className="relative inline-block italic text-[#D4A94E]">
-                  Dubai.
-                  <svg className="absolute -bottom-1.5 left-0 w-full" viewBox="0 0 200 10" fill="none">
-                    <path d="M2 7 Q 65 2, 198 6" stroke="#C59B43" strokeWidth="2.5" strokeLinecap="round" />
-                  </svg>
-                </span>
+                FROM DUBAI.
               </motion.h1>
 
               <motion.p
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.55, delay: 0.16 }}
-                className="text-white/75 text-sm sm:text-base leading-relaxed mb-8 max-w-lg font-medium"
+                className="text-white/80 text-base sm:text-lg leading-relaxed mb-8 max-w-lg font-medium"
               >
-                A premier UAE confectionery trading house exporting certified Halal lollipops, cream biscuits, eclairs, and crispy chocolate cones in 20ft &amp; 40ft container loads across GCC, Africa, and Asia.
+                Certified Halal lollipops, cream biscuits, eclairs &amp; crispy chocolate cones — packed in AAIZA master cartons and shipped in 20ft &amp; 40ft containers worldwide.
               </motion.p>
 
               <motion.div
-                initial={{ opacity: 0, y: 18 }}
+                initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.55, delay: 0.24 }}
-                className="flex flex-wrap gap-3.5 mb-11"
+                className="flex flex-wrap gap-3.5 mb-10"
               >
                 <Link
                   href="/products"
-                  className="h-12 px-7 rounded-md bg-[#D4A94E] hover:bg-[#C59B43] text-[#051F1A] font-bold text-xs uppercase tracking-[0.18em] inline-flex items-center gap-2.5 transition-all shadow-lg shadow-black/20"
+                  className="h-12 px-8 rounded-full bg-[#FFD200] hover:bg-[#F59E0B] text-[#04211B] font-bold text-xs sm:text-sm uppercase tracking-[0.14em] inline-flex items-center gap-2.5 transition-all shadow-[0_4px_0_#02120F] hover:-translate-y-0.5"
                 >
-                  <span>Explore Catalog</span>
+                  <span>Explore Products</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link
                   href="/contact"
-                  className="h-12 px-7 rounded-md bg-white/[0.08] hover:bg-white/[0.14] border border-white/20 text-white font-bold text-xs uppercase tracking-[0.18em] inline-flex items-center gap-2 transition-all"
+                  className="h-12 px-8 rounded-full bg-white/[0.08] hover:bg-white/[0.15] border-2 border-white/40 hover:border-[#FFD200] text-white font-bold text-xs sm:text-sm uppercase tracking-[0.14em] inline-flex items-center gap-2 transition-all"
                 >
-                  <span>Request Trade Quote</span>
+                  <span>Partner With Us</span>
                 </Link>
               </motion.div>
 
-              {/* Executive Stats Bar */}
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.7, delay: 0.35 }}
-                className="grid grid-cols-2 sm:grid-cols-4 gap-5 pt-7 border-t border-white/15"
+                className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-white/15"
               >
                 {stats.map((s, i) => (
-                  <div key={i}>
-                    <div className="text-2xl sm:text-3xl font-semibold text-white heading-font leading-none mb-1">
+                  <div key={i} className="bg-[#073229]/80 rounded-2xl p-3 border border-white/10">
+                    <div className="dp-title-sm text-2xl sm:text-3xl text-[#FFD200] leading-none mb-1">
                       {s.val}
                     </div>
-                    <div className="text-[10px] font-bold uppercase tracking-[0.16em] text-white/50">
+                    <div className="text-[11px] font-semibold uppercase tracking-wider text-white/75">
                       {s.label}
                     </div>
                   </div>
@@ -239,8 +271,7 @@ export default function Home() {
               className="lg:col-span-6 relative"
             >
               <div className="grid grid-cols-12 gap-4 items-start">
-                {/* Primary Container Image: Conico Crispy Cone + AAIZA Master Cartons */}
-                <div className="col-span-7 rounded-2xl overflow-hidden border border-[#C59B43]/40 shadow-2xl bg-[#051F1A] group">
+                <div className="col-span-7 rounded-3xl overflow-hidden border-2 border-[#FFD200]/50 shadow-2xl bg-[#02120F] group">
                   <div className="relative aspect-[2/3] w-full overflow-hidden">
                     <Image
                       src="/export/aaiza-conico-container.jpg"
@@ -251,21 +282,23 @@ export default function Home() {
                       priority
                     />
                   </div>
-                  <div className="px-4 py-3 bg-[#051F1A] border-t border-[#C59B43]/25 flex items-center justify-between gap-2">
+                  <div className="px-4 py-3 bg-[#073229] border-t border-[#FFD200]/25 flex items-center justify-between gap-2">
                     <div>
-                      <div className="text-[9px] font-bold uppercase tracking-[0.18em] text-[#D4A94E]">
+                      <div className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#FFD200]">
                         40FT FCL · Master Cartons
                       </div>
-                      <div className="text-xs sm:text-sm font-semibold text-white heading-font leading-tight">
+                      <div className="text-sm font-bold text-white leading-tight">
                         Conico Crispy Cones
                       </div>
                     </div>
+                    <span className="w-8 h-8 rounded-full bg-[#FFD200] text-[#04211B] flex items-center justify-center shrink-0">
+                      <ArrowUpRight className="w-4 h-4" />
+                    </span>
                   </div>
                 </div>
 
-                {/* Secondary Container Column: BABA Lovely Pops + Certification Box */}
                 <div className="col-span-5 flex flex-col gap-3.5">
-                  <div className="rounded-2xl overflow-hidden border border-[#C59B43]/35 shadow-2xl bg-[#051F1A] group">
+                  <div className="rounded-3xl overflow-hidden border-2 border-white/20 hover:border-[#FFD200]/60 transition-colors shadow-2xl bg-[#02120F] group">
                     <div className="relative aspect-[2/3] w-full overflow-hidden">
                       <Image
                         src="/export/aaiza-lovelypop-container.jpg"
@@ -276,27 +309,26 @@ export default function Home() {
                         priority
                       />
                     </div>
-                    <div className="px-3.5 py-2.5 bg-[#051F1A] border-t border-[#C59B43]/25">
-                      <div className="text-[9px] font-bold uppercase tracking-[0.18em] text-[#D4A94E]">
+                    <div className="px-3.5 py-2.5 bg-[#073229] border-t border-white/10">
+                      <div className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#FFD200]">
                         Wholesale Pouches
                       </div>
-                      <div className="text-xs font-semibold text-white heading-font">
+                      <div className="text-xs font-bold text-white">
                         BABA Lovely Pops
                       </div>
                     </div>
                   </div>
 
-                  {/* Export Assurance Card */}
-                  <div className="rounded-2xl bg-[#FAF8F3] p-4 border border-[#C59B43]/40 shadow-xl flex flex-col justify-between">
-                    <div className="flex items-center justify-between mb-1.5">
-                      <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-[#B8862D]">
-                        Export Standard
+                  <div className="rounded-2xl bg-gradient-to-br from-[#FFD200] to-[#F59E0B] p-4 border-2 border-[#02120F] shadow-xl flex items-center justify-between gap-2 text-[#04211B]">
+                    <div>
+                      <span className="text-[10px] font-bold uppercase tracking-wider block">
+                        Certified Quality
                       </span>
-                      <ShieldCheck className="w-4 h-4 text-[#082E26]" />
+                      <div className="heading-font text-lg leading-tight">
+                        100% Halal Dubai Export
+                      </div>
                     </div>
-                    <div className="heading-font text-base sm:text-lg font-semibold text-[#082E26] leading-tight">
-                      100% Halal &amp; Jebel Ali Ready
-                    </div>
+                    <ShieldCheck className="w-6 h-6 shrink-0" />
                   </div>
                 </div>
               </div>
@@ -304,19 +336,13 @@ export default function Home() {
 
           </div>
         </motion.div>
-
-        {/* Scroll Cue */}
-        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-1.5 opacity-45">
-          <span className="text-white text-[9px] font-bold uppercase tracking-[0.25em]">Scroll</span>
-          <ChevronDown className="w-4 h-4 text-[#D4A94E] animate-bounce" />
-        </div>
       </section>
 
       {/* ══════════════════════════════════════════════════════════
-          REFINED EXPORT TICKER STRIP
+          VIBRANT CONFECTIONERY MARQUEE
       ══════════════════════════════════════════════════════════ */}
-      <div className="bg-[#C59B43] overflow-hidden py-3 border-y border-[#082E26]/15">
-        <div className="flex gap-10 animate-[marquee_28s_linear_infinite] whitespace-nowrap">
+      <div className="bg-[#FFD200] overflow-hidden py-3 border-y-2 border-[#02120F]">
+        <div className="flex gap-10 animate-[marquee_26s_linear_infinite] whitespace-nowrap">
           {[...Array(4)]
             .flatMap(() => [
               "25+ Export Nations",
@@ -329,319 +355,46 @@ export default function Home() {
             .map((item, i) => (
               <span
                 key={i}
-                className="text-[#051F1A] font-bold text-[11px] uppercase tracking-[0.2em] shrink-0"
+                className="text-[#04211B] font-bold text-xs uppercase tracking-[0.16em] shrink-0"
               >
-                {item} &nbsp; ◆
+                {item} &nbsp; ★
               </span>
             ))}
         </div>
       </div>
 
       {/* ══════════════════════════════════════════════════════════
-          BRAND HERITAGE & DUBAI PRESENCE
+          FRESH FROM THE FACTORY — DANPAK-STYLE VIBRANT CARDS
       ══════════════════════════════════════════════════════════ */}
-      <section className="py-20 sm:py-24 bg-[#FAF8F3]">
+      <section className="py-20 sm:py-24 bg-[#062922] border-b border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          <div className="text-center mb-10">
+            <h2 className="dp-title text-4xl sm:text-6xl text-white uppercase leading-[0.95] mb-3">
+              FRESH FROM
+              <br />
+              <span className="text-[#FFD200]">THE FACTORY.</span>
+            </h2>
+            <p className="text-sm sm:text-base text-white/80 font-medium max-w-md mx-auto mb-7">
+              Fast-moving Halal additions crafted for our global AAIZA confectionery range.
+            </p>
 
-            {/* Left — Dubai Architectural Framing */}
-            <div className="lg:col-span-6 relative">
-              <div className="relative h-[430px] sm:h-[470px] rounded-2xl overflow-hidden border border-[#C59B43]/30 bg-[#F1EBE0] shadow-lg">
-                <Image
-                  src="/dubai/dubai-burj-sketch.jpg"
-                  alt="Dubai Architecture Sketch"
-                  fill
-                  className="object-cover object-center mix-blend-multiply opacity-85"
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#082E26]/85 via-[#082E26]/15 to-transparent" />
-                <div className="absolute bottom-5 left-5 right-5">
-                  <div className="bg-white/95 backdrop-blur-md rounded-xl p-4 border border-[#C59B43]/25 flex items-center gap-4 shadow-md">
-                    <div className="w-11 h-11 rounded-lg bg-[#082E26] flex items-center justify-center shrink-0">
-                      <Ship className="w-5 h-5 text-[#D4A94E]" />
-                    </div>
-                    <div>
-                      <div className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#B8862D]">
-                        Headquarters · UAE
-                      </div>
-                      <div className="text-xs font-semibold text-[#082E26] leading-snug">
-                        Building A1, Dubai Digital Park, Dubai Silicon Oasis, Dubai
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Floating Editorial Accent */}
-              <div className="hidden sm:flex absolute -top-5 -right-5 w-28 h-28 rounded-xl bg-white border border-[#C59B43]/35 shadow-xl items-center justify-center p-3">
-                <div className="relative w-full h-full">
-                  <Image
-                    src="/transparent/DJ CREMO COMBINE.png"
-                    alt="DJ Cremo"
-                    fill
-                    className="object-contain"
-                    sizes="100px"
-                  />
-                </div>
-              </div>
-            </div>
-
-            {/* Right — Editorial Story */}
-            <div className="lg:col-span-6">
-              <span className="editorial-kicker text-[#B8862D] block mb-3">
-                Our Heritage · Dubai Presence
-              </span>
-              <h2 className="heading-font text-4xl sm:text-5xl font-semibold text-[#082E26] leading-[1.06] mb-5">
-                Where Confectionery Craft Meets{" "}
-                <span className="italic text-[#B8862D]">International Trade</span>
-              </h2>
-              <p className="text-[#4A5D58] text-sm sm:text-base leading-relaxed mb-7 font-medium">
-                Headquartered at <strong className="text-[#082E26]">Building A1, Dubai Digital Park, Dubai Silicon Oasis</strong>, AAIZA FOOD TRADING FZCO bridges high-capacity manufacturing with maritime corridors across the GCC, East &amp; West Africa, and South Asia. Every jar, pouch, and master carton is engineered for shelf appeal and climate resilience.
-              </p>
-
-              <div className="space-y-3 mb-8">
-                {[
-                  {
-                    icon: ShieldCheck,
-                    title: "Halal & ISO Certified Quality",
-                    desc: "Full food safety compliance, Health & Origin certificates for smooth global customs.",
-                  },
-                  {
-                    icon: Layers,
-                    title: "Shelf-Ready & Multilingual Packs",
-                    desc: "Counter jars, retail pouches, and master display cartons tailored for regional retail.",
-                  },
-                  {
-                    icon: Globe,
-                    title: "Consolidated Mixed Containers",
-                    desc: "Combine lollipops, cream biscuits, eclairs, and chocolates within a single FCL shipment.",
-                  },
-                ].map((item, i) => {
-                  const Icon = item.icon;
-                  return (
-                    <div
-                      key={i}
-                      className="flex items-start gap-3.5 p-4 rounded-xl bg-white border border-[#082E26]/10"
-                    >
-                      <div className="w-9 h-9 rounded-lg bg-[#F1EBE0] flex items-center justify-center shrink-0 mt-0.5">
-                        <Icon className="w-4 h-4 text-[#082E26]" />
-                      </div>
-                      <div>
-                        <div className="text-xs font-bold uppercase tracking-[0.12em] text-[#082E26] mb-0.5">
-                          {item.title}
-                        </div>
-                        <p className="text-xs text-[#4A5D58] font-medium leading-relaxed">{item.desc}</p>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-
-              <Link
-                href="/about"
-                className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#082E26] hover:text-[#B8862D] transition-colors border-b border-[#C59B43] pb-1.5"
-              >
-                <span>Read Our Corporate Profile</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════════════════════════════
-          REAL CONTAINER LOADING & MASTER CARTON GALLERY
-      ══════════════════════════════════════════════════════════ */}
-      <section className="py-16 sm:py-20 bg-[#F1EBE0]/60 border-y border-[#082E26]/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-            <div>
-              <span className="editorial-kicker text-[#B8862D] block mb-2">
-                Export Packaging · Direct From Warehouse
-              </span>
-              <h2 className="heading-font text-3xl sm:text-5xl font-semibold text-[#082E26]">
-                AAIZA Branded{" "}
-                <span className="italic text-[#B8862D]">Container Loads</span>
-              </h2>
-            </div>
-            <Link
-              href="/export"
-              className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[#082E26] hover:text-[#B8862D] transition-colors"
-            >
-              <span>View Export Capabilities</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {/* Card 1: Conico Crispy Cone */}
-            <div className="group bg-white rounded-2xl p-4 sm:p-5 border border-[#082E26]/10 shadow-xs hover:shadow-lg transition-all grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
-              <div className="sm:col-span-6 relative aspect-[2/3] w-full rounded-xl overflow-hidden bg-[#FAF8F3]">
-                <Image
-                  src="/export/aaiza-conico-container.jpg"
-                  alt="AAIZA Conico Crispy Cone Container Load"
-                  fill
-                  className="object-contain group-hover:scale-[1.02] transition-transform duration-700"
-                  sizes="(max-width: 640px) 100vw, 280px"
-                />
-              </div>
-              <div className="sm:col-span-6 flex flex-col justify-between h-full py-2">
-                <div>
-                  <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#B8862D] block mb-2">
-                    Chocolate &amp; Crispy Cones
-                  </span>
-                  <h3 className="heading-font text-2xl sm:text-3xl font-semibold text-[#082E26] leading-tight mb-3">
-                    Conico Crispy Cone · Master Cartons
-                  </h3>
-                  <p className="text-xs text-[#4A5D58] font-medium leading-relaxed mb-4">
-                    Packed in AAIZA FOOD TRADING FZCO heavy-duty corrugated cartons for 20ft &amp; 40ft container shipping.
-                  </p>
-                  <div className="space-y-1.5 text-[11px] font-semibold text-[#082E26] mb-5">
-                    <div>• 40FT HC: ~2,600 Master Cartons</div>
-                    <div>• Packaging: Display Jar + Export Box</div>
-                  </div>
-                </div>
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center justify-center gap-2 h-10 px-4 rounded-lg bg-[#082E26] hover:bg-[#C59B43] text-white hover:text-[#051F1A] font-bold text-[11px] uppercase tracking-[0.16em] transition-colors"
-                >
-                  <span>Request FCL Quote</span>
-                  <ArrowUpRight className="w-4 h-4" />
-                </Link>
-              </div>
-            </div>
-
-            {/* Card 2: BABA Lovely Pops */}
-            <div className="group bg-white rounded-2xl p-4 sm:p-5 border border-[#082E26]/10 shadow-xs hover:shadow-lg transition-all grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
-              <div className="sm:col-span-6 relative aspect-[2/3] w-full rounded-xl overflow-hidden bg-[#FAF8F3]">
-                <Image
-                  src="/export/aaiza-lovelypop-container.jpg"
-                  alt="AAIZA BABA Lovely Pops Container Load"
-                  fill
-                  className="object-contain group-hover:scale-[1.02] transition-transform duration-700"
-                  sizes="(max-width: 640px) 100vw, 280px"
-                />
-              </div>
-              <div className="sm:col-span-6 flex flex-col justify-between h-full py-2">
-                <div>
-                  <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#B8862D] block mb-2">
-                    Lollipops &amp; Bubblegum
-                  </span>
-                  <h3 className="heading-font text-2xl sm:text-3xl font-semibold text-[#082E26] leading-tight mb-3">
-                    BABA Lovely Pops · Wholesale Cartons
-                  </h3>
-                  <p className="text-xs text-[#4A5D58] font-medium leading-relaxed mb-4">
-                    High-barrier wholesale pouches &amp; branded AAIZA export cartons tailored for GCC, African &amp; Asian retail.
-                  </p>
-                  <div className="space-y-1.5 text-[11px] font-semibold text-[#082E26] mb-5">
-                    <div>• 100% Halal Certified Line</div>
-                    <div>• Packaging: Retail Pouch + Export Box</div>
-                  </div>
-                </div>
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center justify-center gap-2 h-10 px-4 rounded-lg bg-[#082E26] hover:bg-[#C59B43] text-white hover:text-[#051F1A] font-bold text-[11px] uppercase tracking-[0.16em] transition-colors"
-                >
-                  <span>Request FCL Quote</span>
-                  <ArrowUpRight className="w-4 h-4" />
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════════════════════════════
-          FOUR SIGNATURE CONFECTIONERY LINES
-      ══════════════════════════════════════════════════════════ */}
-      <section className="py-20 sm:py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
-            <div>
-              <span className="editorial-kicker text-[#B8862D] block mb-2">
-                Curated Collections
-              </span>
-              <h2 className="heading-font text-4xl sm:text-5xl font-semibold text-[#082E26]">
-                Four Signature Lines
-              </h2>
-            </div>
-            <Link
-              href="/products"
-              className="text-xs font-bold uppercase tracking-[0.18em] text-[#082E26] hover:text-[#B8862D] inline-flex items-center gap-2 transition-colors"
-            >
-              <span>Explore All 100+ SKUs</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {collections.map((col, i) => (
-              <Link
-                key={i}
-                href="/products"
-                className={cn(
-                  "group rounded-2xl p-6 border border-[#082E26]/10 hover:border-[#C59B43] transition-all duration-300 hover:shadow-lg flex flex-col justify-between",
-                  col.bg
-                )}
-              >
-                <div className="relative h-44 w-full mb-5">
-                  <Image
-                    src={col.image}
-                    alt={col.title}
-                    fill
-                    className="object-contain group-hover:scale-105 transition-transform duration-500"
-                    sizes="240px"
-                  />
-                </div>
-                <div>
-                  <div className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#B8862D] mb-1">
-                    {col.count}
-                  </div>
-                  <h3 className="heading-font text-2xl font-semibold text-[#082E26] leading-tight group-hover:text-[#B8862D] transition-colors mb-1.5">
-                    {col.title}
-                  </h3>
-                  <p className="text-xs text-[#4A5D58] font-medium mb-4">{col.subtitle}</p>
-                  <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-[#082E26]">
-                    View Line <ArrowRight className="w-3 h-3 text-[#B8862D]" />
-                  </span>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════════════════════════════
-          EXPORT PORTFOLIO — DARK EMERALD INTERACTIVE GRID
-      ══════════════════════════════════════════════════════════ */}
-      <section className="py-20 sm:py-24 bg-[#082E26]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-            <div>
-              <span className="editorial-kicker text-[#D4A94E] block mb-2">
-                Export Portfolio
-              </span>
-              <h2 className="heading-font text-4xl sm:text-5xl font-semibold text-white">
-                Fast-Moving Wholesale SKUs
-              </h2>
-            </div>
-
-            <div className="flex flex-wrap gap-2">
+            {/* Cute Rounded Pill Tabs */}
+            <div className="flex flex-wrap justify-center gap-2.5">
               {[
-                { id: "all", label: "All Highlights" },
+                { id: "all", label: "All Treats" },
                 { id: "lollipops", label: "Lollipops" },
                 { id: "biscuits", label: "Biscuits" },
-                { id: "chocolates", label: "Chocolates" },
+                { id: "chocolates", label: "Chocolates & Eclairs" },
               ].map((tab) => (
                 <button
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveTab(tab.id as any)}
                   className={cn(
-                    "px-5 py-2 rounded-md text-[11px] font-bold uppercase tracking-[0.16em] transition-all cursor-pointer border",
+                    "px-5 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all cursor-pointer border-2",
                     activeTab === tab.id
-                      ? "bg-[#D4A94E] text-[#051F1A] border-[#D4A94E]"
-                      : "bg-white/[0.06] text-white/70 border-white/15 hover:bg-white/[0.12] hover:text-white"
+                      ? "bg-[#FFD200] text-[#04211B] border-[#02120F] shadow-[0_3px_0_#02120F]"
+                      : "bg-[#04211B] text-white/80 border-white/20 hover:border-[#FFD200] hover:text-white"
                   )}
                 >
                   {tab.label}
@@ -652,118 +405,307 @@ export default function Home() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             <AnimatePresence mode="popLayout">
-              {displayed.map((item) => {
-                const isFav = favorites.includes(item.id);
-                return (
-                  <motion.div
-                    key={item.id}
-                    layout
-                    initial={{ opacity: 0, scale: 0.96 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.96 }}
-                    whileHover={{ y: -4 }}
-                    className="bg-white/[0.05] rounded-2xl p-4 border border-white/10 hover:border-[#D4A94E]/45 transition-all group relative"
-                  >
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setFavorites((p) =>
-                          p.includes(item.id) ? p.filter((id) => id !== item.id) : [...p, item.id]
-                        )
-                      }
-                      className="absolute top-4 right-4 z-10 w-8 h-8 rounded-full bg-white/10 flex items-center justify-center cursor-pointer hover:bg-white/20 transition-colors"
-                      aria-label="Favorite item"
+              {displayed.map((item) => (
+                <motion.div
+                  key={item.id}
+                  layout
+                  initial={{ opacity: 0, scale: 0.94 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.94 }}
+                  whileHover={{ y: -6 }}
+                  className={cn(
+                    "group relative rounded-[1.75rem] p-5 bg-gradient-to-b shadow-xl overflow-hidden flex flex-col justify-between min-h-[340px] border border-white/15",
+                    item.gradient
+                  )}
+                >
+                  {/* Floating Product Artwork */}
+                  <div className="relative h-48 w-full my-auto flex items-center justify-center">
+                    <div className="relative w-full h-full transition-transform duration-300 group-hover:scale-108 drop-shadow-[0_18px_25px_rgba(0,0,0,0.45)]">
+                      <Image src={item.image} alt={item.name} fill className="object-contain p-2" sizes="230px" />
+                    </div>
+                  </div>
+
+                  {/* Card Footer — Clean Danpak Layout */}
+                  <div className="flex items-end justify-between gap-3 pt-3">
+                    <div className="min-w-0">
+                      <span className="text-xs font-medium text-white/85 block">
+                        {item.cat}
+                      </span>
+                      <h3 className="heading-font text-xl sm:text-2xl uppercase text-white leading-tight tracking-wide truncate">
+                        {item.name}
+                      </h3>
+                    </div>
+
+                    <Link
+                      href={`/contact?items=${item.id}`}
+                      className="w-11 h-11 rounded-full bg-[#FFD200] hover:bg-white text-[#04211B] flex items-center justify-center shrink-0 transition-all shadow-md group-hover:scale-110"
+                      aria-label={`Inquire about ${item.name}`}
                     >
-                      <Heart
-                        className={cn(
-                          "w-3.5 h-3.5 transition-colors",
-                          isFav ? "fill-[#D4A94E] text-[#D4A94E]" : "text-white/50"
-                        )}
-                      />
-                    </button>
-
-                    <div className="relative aspect-square w-full rounded-xl bg-white/[0.07] mb-4 flex items-center justify-center overflow-hidden p-4">
-                      <div className="relative w-full h-full transition-transform duration-300 group-hover:scale-105">
-                        <Image src={item.image} alt={item.name} fill className="object-contain p-1" sizes="210px" />
-                      </div>
-                    </div>
-
-                    <div className="flex items-end justify-between gap-2">
-                      <div className="min-w-0">
-                        <h4 className="text-base font-semibold text-white heading-font leading-tight truncate">
-                          {item.name}
-                        </h4>
-                        <p className="text-[10px] font-medium text-white/55 uppercase tracking-[0.14em] truncate mt-1">
-                          {item.cat} · {item.fmt}
-                        </p>
-                        <div className="flex gap-0.5 mt-1.5 text-[#D4A94E]">
-                          {[...Array(5)].map((_, si) => (
-                            <Star key={si} className="w-2.5 h-2.5 fill-current" />
-                          ))}
-                        </div>
-                      </div>
-                      <Link
-                        href={`/contact?items=${item.id}`}
-                        className="w-9 h-9 rounded-lg bg-[#D4A94E] hover:bg-[#C59B43] text-[#051F1A] flex items-center justify-center shrink-0 transition-all"
-                        aria-label={`Inquire about ${item.name}`}
-                      >
-                        <ArrowUpRight className="w-4 h-4" />
-                      </Link>
-                    </div>
-                  </motion.div>
-                );
-              })}
+                      <ArrowRight className="w-5 h-5" strokeWidth={2.5} />
+                    </Link>
+                  </div>
+                </motion.div>
+              ))}
             </AnimatePresence>
           </div>
 
-          <div className="text-center mt-12">
+          {/* Progress Line + Pill CTA */}
+          <div className="mt-10 flex flex-col items-center gap-6">
+            <div className="w-full max-w-3xl h-1 rounded-full bg-white/15 overflow-hidden">
+              <div className="w-1/2 h-full bg-[#FFD200] rounded-full" />
+            </div>
             <Link
               href="/products"
-              className="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-md bg-white/[0.08] hover:bg-white/[0.15] border border-white/20 text-white font-bold text-xs uppercase tracking-[0.18em] transition-all"
+              className="px-8 py-2.5 rounded-full border-2 border-white/60 hover:border-[#FFD200] hover:bg-[#FFD200] text-white hover:text-[#04211B] font-bold text-xs uppercase tracking-[0.18em] transition-all"
             >
-              <span>Browse Full Export Catalog</span>
-              <ArrowRight className="w-4 h-4 text-[#D4A94E]" />
+              All Products
             </Link>
           </div>
         </div>
       </section>
 
       {/* ══════════════════════════════════════════════════════════
-          PRIVATE LABEL & CONTAINER CALCULATOR
+          OUR TASTY TREATS — 4 VIBRANT COLLECTION CARDS
       ══════════════════════════════════════════════════════════ */}
-      <section className="py-20 sm:py-24 bg-[#FAF8F3]">
+      <section className="py-20 bg-[#04211B] border-b border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-
-            <div className="lg:col-span-5">
-              <span className="editorial-kicker text-[#B8862D] block mb-3">
-                Private Label &amp; Bulk Logistics
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+            <div>
+              <span className="editorial-kicker text-[#FFD200] block mb-2">
+                Curated Categories
               </span>
-              <h2 className="heading-font text-4xl sm:text-5xl font-semibold text-[#082E26] leading-[1.06] mb-5">
-                Bespoke Export &amp;{" "}
-                <span className="italic text-[#B8862D]">Container Spec</span>
+              <h2 className="dp-title text-4xl sm:text-5xl text-white uppercase">
+                OUR TASTY <span className="text-[#FFD200]">COLLECTIONS</span>
               </h2>
-              <p className="text-[#4A5D58] text-sm sm:text-base leading-relaxed mb-7 font-medium">
-                Whether you require private-label retail pouches or mixed 40ft High Cube shipments from Jebel Ali Port, configure your container specification for an immediate FOB / CIF quotation.
+            </div>
+            <Link
+              href="/products"
+              className="text-xs font-bold uppercase tracking-[0.16em] text-[#FFD200] hover:text-white inline-flex items-center gap-2 transition-colors"
+            >
+              <span>Explore 100+ SKUs</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {collections.map((col, i) => (
+              <Link
+                key={i}
+                href="/products"
+                className={cn(
+                  "group rounded-[1.75rem] p-6 bg-gradient-to-br border border-white/15 hover:border-[#FFD200] transition-all duration-300 shadow-xl flex flex-col justify-between min-h-[320px]",
+                  col.gradient
+                )}
+              >
+                <div className="relative h-44 w-full mb-4 drop-shadow-[0_16px_22px_rgba(0,0,0,0.45)]">
+                  <Image
+                    src={col.image}
+                    alt={col.title}
+                    fill
+                    className="object-contain group-hover:scale-108 transition-transform duration-300"
+                    sizes="240px"
+                  />
+                </div>
+                <div>
+                  <span className="inline-block px-2.5 py-0.5 rounded-full bg-black/25 text-[#FFD200] text-[10px] font-bold uppercase tracking-wider mb-2">
+                    {col.count}
+                  </span>
+                  <h3 className="heading-font text-2xl uppercase text-white leading-tight mb-1">
+                    {col.title}
+                  </h3>
+                  <p className="text-xs text-white/85 font-medium">{col.subtitle}</p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ══════════════════════════════════════════════════════════
+          REAL CONTAINER LOADING & MASTER CARTONS
+      ══════════════════════════════════════════════════════════ */}
+      <section className="py-16 sm:py-20 bg-[#062922] border-b border-white/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+            <div>
+              <span className="editorial-kicker text-[#FFD200] block mb-2">
+                Export Packaging · Direct From Warehouse
+              </span>
+              <h2 className="dp-title text-3xl sm:text-5xl text-white uppercase">
+                AAIZA BRANDED <span className="text-[#FFD200]">CONTAINER LOADS</span>
+              </h2>
+            </div>
+            <Link
+              href="/export"
+              className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-[#FFD200] hover:text-white transition-colors"
+            >
+              <span>View Export Capabilities</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div className="group bg-[#08382E] rounded-[1.75rem] p-5 border-2 border-[#FFD200]/30 shadow-xl hover:border-[#FFD200] transition-all grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
+              <div className="sm:col-span-6 relative aspect-[2/3] w-full rounded-2xl overflow-hidden bg-[#02120F]">
+                <Image
+                  src="/export/aaiza-conico-container.jpg"
+                  alt="AAIZA Conico Crispy Cone Container Load"
+                  fill
+                  className="object-contain group-hover:scale-[1.02] transition-transform duration-500"
+                  sizes="(max-width: 640px) 100vw, 280px"
+                />
+              </div>
+              <div className="sm:col-span-6 flex flex-col justify-between h-full py-2">
+                <div>
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#FFD200] block mb-1.5">
+                    Chocolate &amp; Crispy Cones
+                  </span>
+                  <h3 className="heading-font text-2xl sm:text-3xl uppercase text-white leading-tight mb-3">
+                    Conico Crispy Cone Cartons
+                  </h3>
+                  <p className="text-xs sm:text-sm text-white/80 font-medium leading-relaxed mb-4">
+                    Packed in AAIZA FOOD TRADING FZCO heavy-duty corrugated cartons for 20ft &amp; 40ft container shipping.
+                  </p>
+                  <div className="space-y-1.5 text-xs font-semibold text-white/90 mb-5">
+                    <div>• 40FT HC: ~2,600 Master Cartons</div>
+                    <div>• Display Jar + Export Box</div>
+                  </div>
+                </div>
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-full bg-[#FFD200] hover:bg-white text-[#04211B] font-bold text-xs uppercase tracking-wider transition-colors shadow-[0_3px_0_#02120F]"
+                >
+                  <span>Request FCL Quote</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </Link>
+              </div>
+            </div>
+
+            <div className="group bg-[#08382E] rounded-[1.75rem] p-5 border-2 border-[#FFD200]/30 shadow-xl hover:border-[#FFD200] transition-all grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
+              <div className="sm:col-span-6 relative aspect-[2/3] w-full rounded-2xl overflow-hidden bg-[#02120F]">
+                <Image
+                  src="/export/aaiza-lovelypop-container.jpg"
+                  alt="AAIZA BABA Lovely Pops Container Load"
+                  fill
+                  className="object-contain group-hover:scale-[1.02] transition-transform duration-500"
+                  sizes="(max-width: 640px) 100vw, 280px"
+                />
+              </div>
+              <div className="sm:col-span-6 flex flex-col justify-between h-full py-2">
+                <div>
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#FFD200] block mb-1.5">
+                    Lollipops &amp; Bubblegum
+                  </span>
+                  <h3 className="heading-font text-2xl sm:text-3xl uppercase text-white leading-tight mb-3">
+                    BABA Lovely Pops Cartons
+                  </h3>
+                  <p className="text-xs sm:text-sm text-white/80 font-medium leading-relaxed mb-4">
+                    High-barrier wholesale pouches &amp; branded AAIZA export cartons tailored for GCC, African &amp; Asian retail.
+                  </p>
+                  <div className="space-y-1.5 text-xs font-semibold text-white/90 mb-5">
+                    <div>• 100% Halal Certified Line</div>
+                    <div>• Retail Pouch + Export Box</div>
+                  </div>
+                </div>
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-full bg-[#FFD200] hover:bg-white text-[#04211B] font-bold text-xs uppercase tracking-wider transition-colors shadow-[0_3px_0_#02120F]"
+                >
+                  <span>Request FCL Quote</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ══════════════════════════════════════════════════════════
+          CUTE BRAND MOMENTS & DUBAI HERITAGE
+      ══════════════════════════════════════════════════════════ */}
+      <section className="py-20 bg-[#04211B] border-b border-white/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div className="lg:col-span-6">
+              <span className="editorial-kicker text-[#FFD200] block mb-2">
+                Crafted for Smiles · Dubai HQ
+              </span>
+              <h2 className="dp-title text-4xl sm:text-5xl text-white uppercase leading-[0.98] mb-5">
+                LOVED BY <span className="text-[#FFD200]">GENERATIONS</span>
+              </h2>
+              <p className="text-white/80 text-sm sm:text-base leading-relaxed mb-6 font-medium">
+                Headquartered at <strong className="text-[#FFD200]">Building A1, Dubai Digital Park, Dubai Silicon Oasis</strong>, AAIZA FOOD TRADING FZCO brings joyful candies, crunchy biscuits, and crispy chocolate cones from Jebel Ali Port to 25+ countries.
               </p>
 
-              <ul className="space-y-3 mb-8">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-7">
                 {[
-                  "Custom OEM branding & multi-lingual GCC / Africa packaging",
-                  "Complete Certificate of Origin, Halal & Health Certificates",
-                  "Direct maritime dispatch via DP World Jebel Ali Port",
+                  "100% Halal & ISO Verified Ingredients",
+                  "Shelf-Ready Jars & Multilingual Pouches",
+                  "Mixed Container Consolidation (FCL/LCL)",
+                  "24h Direct WhatsApp Commercial Desk",
                 ].map((txt, i) => (
-                  <li key={i} className="flex items-center gap-3 text-sm text-[#0F1F1B] font-medium">
-                    <CheckCircle2 className="w-4 h-4 text-[#B8862D] shrink-0" />
+                  <div key={i} className="flex items-center gap-2.5 p-3 rounded-xl bg-[#073229] border border-white/10 text-xs font-semibold text-white">
+                    <CheckCircle2 className="w-4 h-4 text-[#FFD200] shrink-0" />
                     <span>{txt}</span>
-                  </li>
+                  </div>
                 ))}
-              </ul>
+              </div>
 
-              <div className="relative h-32 w-full max-w-xs">
+              <Link
+                href="/about"
+                className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#FFD200] hover:bg-white text-[#04211B] font-bold text-xs uppercase tracking-wider transition-all shadow-[0_3px_0_#02120F]"
+              >
+                <span>Our Dubai Story</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+
+            <div className="lg:col-span-6 grid grid-cols-3 gap-4">
+              <div className="relative h-64 sm:h-72 rounded-[1.75rem] bg-gradient-to-b from-[#EC4899] to-[#831843] p-2 overflow-hidden border-2 border-white/20 shadow-xl group">
+                <span className="relative z-10 inline-block bg-[#02120F]/80 text-[#FFD200] text-[10px] font-bold px-2.5 py-1 rounded-full uppercase">
+                  Crispy Cones
+                </span>
+                <Image src="/transparent/girl-conico.png" alt="Conico Treats" fill className="object-contain object-bottom scale-x-[-1] group-hover:scale-x-[-1.05] group-hover:scale-y-105 transition-transform duration-300" sizes="200px" />
+              </div>
+
+              <div className="relative h-64 sm:h-72 rounded-[1.75rem] bg-gradient-to-b from-[#F59E0B] to-[#92400E] p-2 overflow-hidden border-2 border-white/20 shadow-xl group">
+                <span className="relative z-10 inline-block bg-[#02120F]/80 text-[#FFD200] text-[10px] font-bold px-2.5 py-1 rounded-full uppercase">
+                  Gum Pops
+                </span>
+                <Image src="/transparent/girl-gumpop.png" alt="Gum Pops" fill className="object-contain object-bottom group-hover:scale-105 transition-transform duration-300" sizes="200px" />
+              </div>
+
+              <div className="relative h-64 sm:h-72 rounded-[1.75rem] bg-gradient-to-b from-[#22C55E] to-[#14532D] p-2 overflow-hidden border-2 border-white/20 shadow-xl group">
+                <span className="relative z-10 inline-block bg-[#02120F]/80 text-[#FFD200] text-[10px] font-bold px-2.5 py-1 rounded-full uppercase">
+                  Tang-y Candy
+                </span>
+                <Image src="/transparent/boy-tangy.png" alt="Tang-y Candy" fill className="object-contain object-bottom group-hover:scale-105 transition-transform duration-300" sizes="200px" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ══════════════════════════════════════════════════════════
+          CONTAINER LOAD CONFIGURATOR
+      ══════════════════════════════════════════════════════════ */}
+      <section className="py-20 bg-[#062922]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div className="lg:col-span-5">
+              <span className="editorial-kicker text-[#FFD200] block mb-2">
+                Become Our Partner
+              </span>
+              <h2 className="dp-title text-4xl sm:text-5xl text-white uppercase leading-[0.98] mb-5">
+                CONTAINER <span className="text-[#FFD200]">CALCULATOR</span>
+              </h2>
+              <p className="text-white/80 text-sm sm:text-base leading-relaxed mb-6 font-medium">
+                Configure your 20ft, 40ft High Cube, or LCL shipment mix from Jebel Ali Port and get instant FOB / CIF pricing on WhatsApp.
+              </p>
+              <div className="relative h-36 w-full max-w-xs">
                 <Image
                   src="/transparent/DJ American Biscuits Markup Combine.png"
-                  alt="DJ American Biscuits Export Cartons"
+                  alt="DJ American Biscuits"
                   fill
                   className="object-contain object-left"
                   sizes="280px"
@@ -772,12 +714,12 @@ export default function Home() {
             </div>
 
             <div className="lg:col-span-7">
-              <div className="bg-[#082E26] rounded-2xl p-6 sm:p-9 shadow-2xl border border-[#C59B43]/30">
+              <div className="bg-[#04211B] rounded-[1.75rem] p-6 sm:p-8 shadow-2xl border-2 border-[#FFD200]/40">
                 <div className="flex items-center justify-between mb-6 pb-4 border-b border-white/10">
-                  <h3 className="text-2xl font-semibold text-white heading-font">
-                    Custom Export Specification
+                  <h3 className="heading-font text-2xl text-white uppercase tracking-wide">
+                    Custom Export Spec
                   </h3>
-                  <span className="text-[10px] font-bold uppercase tracking-[0.18em] bg-[#D4A94E]/15 text-[#D4A94E] px-3 py-1.5 rounded border border-[#D4A94E]/30">
+                  <span className="text-[10px] font-bold uppercase tracking-wider bg-[#FFD200] text-[#04211B] px-3 py-1 rounded-full">
                     Dubai Hub
                   </span>
                 </div>
@@ -787,11 +729,7 @@ export default function Home() {
                     {
                       label: "Container Size",
                       value: containerType,
-                      opts: [
-                        "40ft High Cube (FCL)",
-                        "20ft Standard (FCL)",
-                        "LCL Mixed Pallets",
-                      ],
+                      opts: ["40ft High Cube (FCL)", "20ft Standard (FCL)", "LCL Mixed Pallets"],
                       onChange: handleContainerChange,
                     },
                     {
@@ -819,32 +757,34 @@ export default function Home() {
                     },
                   ].map((field, i) => (
                     <div key={i}>
-                      <label className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#D4A94E] block mb-1.5">
-                        0{i + 1}. {field.label}
+                      <label className="text-[11px] font-bold uppercase tracking-wider text-[#FFD200] block mb-1.5">
+                        {i + 1}. {field.label}
                       </label>
                       <div className="relative">
                         <select
                           value={field.value}
                           onChange={(e) => field.onChange(e.target.value)}
-                          className="w-full h-11 px-4 rounded-lg bg-white text-[#0F1F1B] font-semibold text-xs sm:text-sm appearance-none outline-none focus:ring-2 focus:ring-[#D4A94E]/50 cursor-pointer"
+                          className="w-full h-11 px-4 rounded-xl bg-[#073229] border border-white/20 text-white font-semibold text-xs sm:text-sm appearance-none outline-none focus:ring-2 focus:ring-[#FFD200] cursor-pointer"
                         >
                           {field.opts.map((o) => (
-                            <option key={o}>{o}</option>
+                            <option key={o} className="bg-[#04211B] text-white">
+                              {o}
+                            </option>
                           ))}
                         </select>
-                        <ChevronDown className="w-4 h-4 text-[#4A5D58] absolute right-3.5 top-3.5 pointer-events-none" />
+                        <ChevronDown className="w-4 h-4 text-[#FFD200] absolute right-3.5 top-3.5 pointer-events-none" />
                       </div>
                     </div>
                   ))}
 
-                  <div className="p-4 rounded-lg bg-white/[0.07] border border-white/15 flex items-center justify-between">
+                  <div className="p-4 rounded-xl bg-[#073229] border border-[#FFD200]/30 flex items-center justify-between">
                     <div>
-                      <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#D4A94E] block">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#FFD200] block">
                         Est. Packing Volume
                       </span>
-                      <span className="text-base font-semibold text-white">{estimatedBoxes}</span>
+                      <span className="text-base font-bold text-white">{estimatedBoxes}</span>
                     </div>
-                    <span className="text-[10px] font-bold uppercase tracking-[0.16em] bg-[#D4A94E] text-[#051F1A] px-3 py-1.5 rounded">
+                    <span className="text-[10px] font-bold uppercase tracking-wider bg-[#FFD200] text-[#04211B] px-3 py-1 rounded-full">
                       Halal Verified
                     </span>
                   </div>
@@ -855,7 +795,7 @@ export default function Home() {
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full h-12 bg-[#D4A94E] hover:bg-[#C59B43] text-[#051F1A] font-bold uppercase tracking-[0.18em] text-xs rounded-lg flex items-center justify-center gap-2 transition-all shadow-lg"
+                    className="w-full h-12 bg-[#FFD200] hover:bg-white text-[#04211B] font-bold uppercase tracking-wider text-xs sm:text-sm rounded-full flex items-center justify-center gap-2 transition-all shadow-[0_4px_0_#02120F]"
                   >
                     <span>Request Instant Dubai Quotation</span>
                     <Send className="w-4 h-4" />
@@ -863,15 +803,11 @@ export default function Home() {
                 </div>
               </div>
             </div>
-
           </div>
         </div>
       </section>
 
-      {/* World Map */}
       <WorldMap />
-
-      {/* Certificates */}
       <Certificates />
     </div>
   );

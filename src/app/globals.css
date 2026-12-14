@@ -1,15 +1,14 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-sans), "Manrope", system-ui, sans-serif;
-  --font-heading: var(--font-display), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-sans), "Fredoka", system-ui, sans-serif;
+  --font-heading: var(--font-display), "Lilita One", system-ui, sans-serif;
 
-  --color-brand-emerald: #082E26;
-  --color-brand-forest: #093A31;
-  --color-brand-gold: #C59B43;
-  --color-brand-champagne: #D4A94E;
-  --color-alabaster: #FAF8F3;
-  --color-travertine: #F1EBE0;
+  --color-brand-obsidian: #04211B;
+  --color-brand-emerald: #073229;
+  --color-brand-forest: #0A4035;
+  --color-brand-gold: #FFD200;
+  --color-brand-amber: #F59E0B;
 
   @keyframes spotlight {
     0% {
@@ -30,58 +29,227 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    background-color: #04211B;
   }
 
   body {
-    background-color: #FAF8F3;
-    color: #0F1F1B;
-    font-family: var(--font-sans), "Manrope", system-ui, sans-serif;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    background-color: #04211B;
+    color: #FFFFFF;
+    font-family: var(--font-sans), "Fredoka", system-ui, sans-serif;
   }
 }
 
 .heading-font {
-  font-family: var(--font-display), "Cormorant Garamond", Georgia, serif;
-  letter-spacing: -0.02em;
+  font-family: var(--font-display), "Lilita One", system-ui, sans-serif;
+  letter-spacing: 0.015em;
+}
+
+/* Crisp Danpak-inspired outline + 3D confectionery shadow */
+.dp-title {
+  font-family: var(--font-display), "Lilita One", system-ui, sans-serif;
+  letter-spacing: 0.02em;
+  text-shadow:
+    -2px -2px 0 #02120F,
+     2px -2px 0 #02120F,
+    -2px  2px 0 #02120F,
+     2px  2px 0 #02120F,
+     0px  4px 0 #02120F,
+     3px  5px 0 rgba(0, 0, 0, 0.55);
+}
+
+.dp-title-sm {
+  font-family: var(--font-display), "Lilita One", system-ui, sans-serif;
+  letter-spacing: 0.02em;
+  text-shadow:
+    -1.5px -1.5px 0 #02120F,
+     1.5px -1.5px 0 #02120F,
+    -1.5px  1.5px 0 #02120F,
+     1.5px  1.5px 0 #02120F,
+     0px    3px   0 #02120F;
 }
 
 .editorial-kicker {
-  font-family: var(--font-sans), "Manrope", sans-serif;
-  font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.24em;
+  font-family: var(--font-sans), "Fredoka", sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
 }
 
-.luxury-hairline {
-  border-color: rgba(197, 155, 67, 0.25);
+/* =========================================================
+   DANPAK-STYLE OPENING SPLASH REVEAL FOR AAIZA
+========================================================= */
+@property --hx {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0px;
 }
 
-.candy-shimmer {
-  background: linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 0) 0%,
-    rgba(212, 169, 78, 0.28) 50%,
-    rgba(255, 255, 255, 0) 100%
+@property --hy {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+.aaiza-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 2147482500;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 45%, #0B4A3C 0%, #04211B 65%, #02110E 100%);
+  -webkit-mask-image: radial-gradient(
+    ellipse max(var(--hx), 1px) max(var(--hy), 1px) at 50% 50%,
+    transparent 98%,
+    #000 100%
   );
-  background-size: 200% 100%;
-  animation: shimmer 3s infinite linear;
+  mask-image: radial-gradient(
+    ellipse max(var(--hx), 1px) max(var(--hy), 1px) at 50% 50%,
+    transparent 98%,
+    #000 100%
+  );
+  animation:
+    0.72s cubic-bezier(0.55, 0, 0.75, 0.2) 1.38s forwards aaiza-intro-open,
+    0.1s linear 2.1s forwards aaiza-intro-done;
+  pointer-events: none;
 }
 
-@keyframes shimmer {
+.aaiza-intro__glow {
+  position: absolute;
+  width: 540px;
+  height: 540px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(255, 210, 0, 0.2) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.aaiza-intro__inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.aaiza-word {
+  display: flex;
+  gap: 0.03em;
+  white-space: nowrap;
+  font-size: clamp(4.4rem, 2.2rem + 9.5vw, 9.5rem);
+  line-height: 0.95;
+}
+
+.aaiza-word__l {
+  display: inline-block;
+  font-family: var(--font-display), "Lilita One", system-ui, sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: #FFD200;
+  -webkit-text-fill-color: #FFD200;
+  text-shadow:
+     0.05em 0 #000,
+     0.0433em 0.025em #000,
+     0.025em 0.0433em #000,
+     0 0.05em #000,
+    -0.025em 0.0433em #000,
+    -0.0433em 0.025em #000,
+    -0.05em 0 #000,
+    -0.0433em -0.025em #000,
+    -0.025em -0.0433em #000,
+     0 -0.05em #000,
+     0.025em -0.0433em #000,
+     0.0433em -0.025em #000,
+     0.075em 0.075em 0 #000,
+     0.1em 0.1em 0 rgba(0, 0, 0, 0.65);
+  animation:
+    aaiza-intro-drop 0.6s linear calc(0.08s + var(--n) * 72ms) both,
+    aaiza-intro-away 0.4s cubic-bezier(0.6, -0.4, 0.7, 0.4) calc(1.16s + var(--n) * 45ms) forwards;
+}
+
+.aaiza-intro__line {
+  margin-top: 18px;
+  text-align: center;
+  font-family: var(--font-display), "Lilita One", system-ui, sans-serif;
+  font-size: clamp(1rem, 0.85rem + 0.9vw, 1.5rem);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  text-shadow: 0 3px 0 #000;
+  animation:
+    0.5s cubic-bezier(0.2, 0.7, 0.2, 1) 0.4s both aaiza-intro-line,
+    0.25s ease-in 1.06s forwards aaiza-intro-fade;
+}
+
+@keyframes aaiza-intro-drop {
   0% {
-    background-position: -150% 0%;
+    opacity: 0;
+    transform: translateY(-90px) scale(0.6) rotate(calc(var(--tilt) * -4));
+    animation-timing-function: cubic-bezier(0.5, 0, 1, 0.5);
   }
-  100% {
-    background-position: 150% 0%;
+  45% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(var(--tilt));
+    animation-timing-function: cubic-bezier(0, 0.5, 0.5, 1);
+  }
+  65% {
+    transform: translateY(-18px) rotate(var(--tilt));
+    animation-timing-function: cubic-bezier(0.5, 0, 1, 0.5);
+  }
+  80% {
+    transform: translateY(0) rotate(var(--tilt));
+    animation-timing-function: cubic-bezier(0, 0.5, 0.5, 1);
+  }
+  90% {
+    transform: translateY(-5px) rotate(var(--tilt));
+    animation-timing-function: cubic-bezier(0.5, 0, 1, 0.5);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(var(--tilt));
   }
 }
 
-.text-gradient {
-  background: linear-gradient(135deg, #082E26 0%, #C59B43 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+@keyframes aaiza-intro-away {
+  to {
+    opacity: 0;
+    transform: translateY(-50px) scale(1.4) rotate(calc(var(--tilt) * 6));
+  }
+}
+
+@keyframes aaiza-intro-line {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes aaiza-intro-fade {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes aaiza-intro-open {
+  0% {
+    --hx: 0px;
+    --hy: 0px;
+  }
+  to {
+    --hx: 220vmax;
+    --hy: 85vmax;
+  }
+}
+
+@keyframes aaiza-intro-done {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
 }
 
 @keyframes marquee {
@@ -106,23 +274,21 @@
 
 /* Custom Scrollbar */
 .custom-scrollbar::-webkit-scrollbar {
-  width: 5px;
+  width: 6px;
+  height: 6px;
 }
 
 .custom-scrollbar::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.custom-scrollbar::-webkit-scrollbar-thumb {
-  background: #C59B43;
+  background: rgba(255, 255, 255, 0.08);
   border-radius: 10px;
 }
 
-.custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: #A87927;
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #FFD200;
+  border-radius: 10px;
 }
 
 .custom-scrollbar {
   scrollbar-width: thin;
-  scrollbar-color: #C59B43 transparent;
+  scrollbar-color: #FFD200 rgba(255, 255, 255, 0.08);
 }
