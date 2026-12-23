@@ -28,13 +28,13 @@ export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
   title: "AAIZA FOOD TRADING FZCO | Global Confectionery Export House · Dubai, UAE",
   description:
-    "Premier Dubai confectionery trading house delivering Halal-certified lollipops, cream biscuits, eclairs, and chocolates in 20ft & 40ft container loads worldwide.",
+    "Premier Dubai confectionery trading house delivering quality-sourced lollipops, cream biscuits, cookies, eclairs, and chocolates in 20ft & 40ft container loads worldwide.",
   alternates: {
     canonical: baseUrl,
   },
   keywords: [
     "confectionery export dubai",
-    "halal candy exporter uae",
+    "confectionery exporter uae",
     "bulk biscuit wholesale dubai",
     "lollipop export",
     "private label confectionery",
@@ -46,12 +46,12 @@ export const metadata: Metadata = {
   openGraph: {
     title: "AAIZA FOOD TRADING FZCO | Global Confectionery Export House · Dubai, UAE",
     description:
-      "Delivering certified Halal confectionery, cream biscuits, and chocolates globally from Dubai Digital Park, UAE.",
+      "Delivering quality-sourced confectionery, cream biscuits, and chocolates globally from Dubai, UAE.",
     url: baseUrl,
     siteName: "AAIZA FOOD TRADING FZCO",
     images: [
       {
-        url: `${baseUrl}/aaiza-logo.jpg`,
+        url: `${baseUrl}/aaiza-logo-v2.png`,
         width: 800,
         height: 600,
         alt: "AAIZA Food Trading FZCO Logo",
@@ -64,13 +64,13 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "AAIZA FOOD TRADING FZCO | Global Confectionery Export House · Dubai, UAE",
     description:
-      "Certified Halal confectionery and bulk FMCG trading house headquartered in Dubai, UAE.",
-    images: ["/aaiza-logo.jpg"],
+      "Global confectionery and bulk FMCG trading house headquartered in Dubai, UAE.",
+    images: ["/aaiza-logo-v2.png"],
   },
   icons: {
-    icon: "/aaiza-logo.jpg",
-    shortcut: "/aaiza-logo.jpg",
-    apple: "/aaiza-logo.jpg",
+    icon: "/aaiza-logo-v2.png",
+    shortcut: "/aaiza-logo-v2.png",
+    apple: "/aaiza-logo-v2.png",
   },
 };
 
@@ -95,7 +95,7 @@ export default function RootLayout({
                 "@type": "Organization",
                 name: "AAIZA FOOD TRADING FZCO",
                 url: "https://www.aaizafoodtrading.com",
-                logo: "https://www.aaizafoodtrading.com/aaiza-logo.jpg",
+                logo: "https://www.aaizafoodtrading.com/aaiza-logo-v2.png",
                 contactPoint: {
                   "@type": "ContactPoint",
                   telephone: "+971545897386",
@@ -119,7 +119,7 @@ export default function RootLayout({
                 "@context": "https://schema.org",
                 "@type": "LocalBusiness",
                 name: "AAIZA FOOD TRADING FZCO",
-                image: "https://www.aaizafoodtrading.com/aaiza-logo.jpg",
+                image: "https://www.aaizafoodtrading.com/aaiza-logo-v2.png",
                 "@id": "https://www.aaizafoodtrading.com",
                 url: "https://www.aaizafoodtrading.com",
                 telephone: "+971545897386",

@@ -44,9 +44,7 @@ export default function Navbar() {
       <div className="hidden md:block bg-[#020E0B] text-[#D4A94E] border-b border-[#C59B43]/20">
         <div className="max-w-7xl mx-auto px-6 lg:px-12 py-1.5 flex items-center justify-between gap-4 text-[10px] font-semibold tracking-[0.18em] uppercase whitespace-nowrap">
           <div className="flex items-center gap-4 text-white/65 min-w-0 truncate">
-            <span className="truncate">Building A1, Dubai Digital Park · Dubai Silicon Oasis, UAE</span>
-            <span className="hidden lg:inline text-[#C59B43]">•</span>
-            <span className="hidden lg:inline text-[#D4A94E]">100% Halal Certified Global Export</span>
+            <span className="truncate">Dubai, UAE</span>
           </div>
           <div className="flex items-center gap-4 shrink-0">
             <a
@@ -79,17 +77,20 @@ export default function Navbar() {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
           <div className="flex items-center justify-between h-16 md:h-[72px]">
-            {/* Brand Lockup — Pure AAIZA Logo Image */}
+            {/* Brand Lockup — Highlighted AAIZA Logo Image */}
             <Link href="/" className="flex items-center shrink-0 group">
-              <div className="rounded-lg px-3 py-1 bg-[#FAF8F3] border border-[#C59B43]/45 shadow-sm transition-transform duration-300 group-hover:scale-[1.02] flex items-center justify-center">
+              <div className="rounded-xl px-3.5 py-1.5 bg-[#FAF8F3] border-2 border-[#FFD200]/70 shadow-md transition-transform duration-300 group-hover:scale-[1.03] flex items-center justify-center gap-2.5">
                 <Image
-                  src="/aaiza-logo.png"
+                  src="/aaiza-logo-v2.png"
                   alt="AAIZA Food Trading FZCO"
-                  width={180}
-                  height={120}
-                  className="h-10 md:h-11 w-auto object-contain"
+                  width={220}
+                  height={146}
+                  className="h-11 md:h-13 w-auto object-contain"
                   priority
                 />
+                <span className="hidden sm:inline-block heading-font font-extrabold text-xl md:text-2xl tracking-wider text-[#04211B] uppercase leading-none">
+                  AAIZA
+                </span>
               </div>
             </Link>
 

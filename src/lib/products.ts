@@ -10,7 +10,7 @@ const transparentExactMap: Record<string, string> = {
  * transparent cutout asset under /transparent/ so cards never show white boxes.
  */
 export function resolveTransparentProductImage(imagePath?: string): string {
-  if (!imagePath) return "/aaiza-logo.png";
+  if (!imagePath) return "/aaiza-logo-v2.png";
   if (imagePath.startsWith("/transparent/")) return imagePath;
 
   if (imagePath.startsWith("http://") || imagePath.startsWith("https://")) {
@@ -18,7 +18,7 @@ export function resolveTransparentProductImage(imagePath?: string): string {
   }
 
   const fileName = imagePath.split("/").pop() || "";
-  if (!fileName) return "/aaiza-logo.png";
+  if (!fileName) return "/aaiza-logo-v2.png";
 
   const exact = transparentExactMap[fileName.toLowerCase()];
   if (exact) return `/transparent/${exact}`;

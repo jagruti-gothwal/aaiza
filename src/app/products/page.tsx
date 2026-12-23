@@ -147,6 +147,7 @@ export default function Products() {
     { id: "Lollipops", label: t("categoryLollipops"), image: "/transparent/DJ Whistle Lollipops Markup.png" },
     { id: "Candies & Toffees", label: t("categoryCandies"), image: "/transparent/DJ Choco Eclairs Jar Markup.png" },
     { id: "Cookies & Biscuits", label: t("categoryBiscuits"), image: "/transparent/DJ American Biscuits Markup Combine.png" },
+    { id: "Cookies", label: t("categoryCookies") || "Cookies", image: "/transparent/DJ BUTTER COOKIES.png" },
     { id: "Chocolates", label: t("categoryChocolates"), image: "/transparent/DJ Cocovibe Markup.png" },
   ];
 
@@ -158,7 +159,8 @@ export default function Products() {
           const active = activeCategory.toLowerCase();
 
           if (active === "lollipops") return cat.includes("lollipop") || cat.includes("gum");
-          if (active === "cookies & biscuits") return cat.includes("biscuit") || cat.includes("cookie") || cat.includes("wafer");
+          if (active === "cookies") return cat === "cookies" || p.name?.toLowerCase().includes("cookie");
+          if (active === "cookies & biscuits") return (cat.includes("biscuit") || cat.includes("wafer")) && !p.name?.toLowerCase().includes("cookie");
           if (active === "candies & toffees") return cat.includes("candy") || cat.includes("toffee");
           if (active === "chocolates") return cat.includes("chocolate");
 
@@ -226,7 +228,7 @@ export default function Products() {
             <div className="lg:col-span-7">
               <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-md bg-white/[0.06] border border-[#C59B43]/35 text-[#D4A94E] text-[10px] font-bold uppercase tracking-[0.22em] mb-5">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#D4A94E]" />
-                <span>AAIZA Dubai Export Catalog · 100% Halal</span>
+                <span>AAIZA Dubai Export Catalog · Global Trade</span>
               </div>
 
               <h1 className="dp-title text-5xl sm:text-6xl lg:text-[4.5rem] text-white uppercase leading-[0.95] mb-5">
@@ -322,7 +324,8 @@ export default function Products() {
                     const pCat = p.category?.toLowerCase() || "";
                     const cTerm = cat.id.toLowerCase();
                     if (cTerm === "lollipops") return pCat.includes("lollipop") || pCat.includes("gum");
-                    if (cTerm === "cookies & biscuits") return pCat.includes("biscuit") || pCat.includes("cookie") || pCat.includes("wafer");
+                    if (cTerm === "cookies") return pCat === "cookies" || p.name?.toLowerCase().includes("cookie");
+                    if (cTerm === "cookies & biscuits") return (pCat.includes("biscuit") || pCat.includes("wafer")) && !p.name?.toLowerCase().includes("cookie");
                     if (cTerm === "candies & toffees") return pCat.includes("candy") || pCat.includes("toffee");
                     if (cTerm === "chocolates") return pCat.includes("chocolate");
                     return pCat === cTerm;
@@ -437,7 +440,7 @@ export default function Products() {
                     <div className="relative h-48 w-full my-auto flex items-center justify-center">
                       <div className="relative w-full h-full transition-transform duration-300 group-hover:scale-108 drop-shadow-[0_18px_24px_rgba(0,0,0,0.45)]">
                         <Image
-                          src={product.image || "/aaiza-logo.png"}
+                          src={product.image || "/aaiza-logo-v2.png"}
                           alt={product.name}
                           fill
                           className="object-contain p-1"
@@ -510,11 +513,11 @@ export default function Products() {
               <ul className="space-y-2.5 text-xs sm:text-sm text-[#B8C9C3] font-medium mb-7">
                 <li className="flex items-center gap-2.5">
                   <ShieldCheck className="w-4 h-4 text-[#D4A94E] shrink-0" />
-                  100% Halal certified confectionery crafted for global retail &amp; wholesale markets.
+                  Quality-sourced confectionery crafted for global retail &amp; wholesale markets.
                 </li>
                 <li className="flex items-center gap-2.5">
                   <ShieldCheck className="w-4 h-4 text-[#D4A94E] shrink-0" />
-                  Direct FCL &amp; LCL container dispatch from Jebel Ali Port, Dubai to 25+ countries.
+                  Direct FCL &amp; LCL container dispatch from Jebel Ali Port, Dubai to 15+ export nations.
                 </li>
                 <li className="flex items-center gap-2.5">
                   <ShieldCheck className="w-4 h-4 text-[#D4A94E] shrink-0" />
@@ -577,7 +580,7 @@ export default function Products() {
                       className="w-full h-56 md:h-80 relative"
                     >
                       <Image
-                        src={activeImage || "/aaiza-logo.png"}
+                        src={activeImage || "/aaiza-logo-v2.png"}
                         alt={detailProduct.name}
                         fill
                         priority
@@ -674,7 +677,7 @@ export default function Products() {
                             )}
                             title={v.name}
                           >
-                            <Image src={v.image || "/aaiza-logo.png"} fill className="object-contain p-1.5" alt={v.name} sizes="100px" />
+                            <Image src={v.image || "/aaiza-logo-v2.png"} fill className="object-contain p-1.5" alt={v.name} sizes="100px" />
                           </button>
                         );
                       })}

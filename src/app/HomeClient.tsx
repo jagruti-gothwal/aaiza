@@ -133,10 +133,10 @@ const bestsellers = [
 ];
 
 const stats = [
-  { val: "25+", label: "Export Nations", icon: Globe },
-  { val: "100+", label: "Halal SKUs", icon: Package },
-  { val: "10+", label: "Years Trading", icon: Award },
-  { val: "99%", label: "On-Time Freight", icon: TrendingUp },
+  { val: "15+", label: "Export Nations", icon: Globe },
+  { val: "100+", label: "SKUs", icon: Package },
+  { val: "40FT", label: "FCL Shipments", icon: Ship },
+  { val: "99%", label: "On-Time Delivery", icon: TrendingUp },
 ];
 
 export default function Home() {
@@ -220,7 +220,7 @@ export default function Home() {
                 transition={{ duration: 0.55, delay: 0.16 }}
                 className="text-white/80 text-base sm:text-lg leading-relaxed mb-8 max-w-lg font-medium"
               >
-                Certified Halal lollipops, cream biscuits, eclairs &amp; crispy chocolate cones — packed in AAIZA master cartons and shipped in 20ft &amp; 40ft containers worldwide.
+                Based in Dubai, AAIZA Food Trading FZCO connects global buyers through reliable sourcing and international trade solutions.
               </motion.p>
 
               <motion.div
@@ -325,7 +325,7 @@ export default function Home() {
                         Certified Quality
                       </span>
                       <div className="heading-font text-lg leading-tight">
-                        100% Halal Dubai Export
+                        Global Export Quality
                       </div>
                     </div>
                     <ShieldCheck className="w-6 h-6 shrink-0" />
@@ -345,12 +345,10 @@ export default function Home() {
         <div className="flex gap-10 animate-[marquee_26s_linear_infinite] whitespace-nowrap">
           {[...Array(4)]
             .flatMap(() => [
-              "25+ Export Nations",
-              "100% Halal Certified",
-              "DP World Jebel Ali Dispatch",
-              "20FT & 40FT FCL Containers",
-              "24h Commercial Quotations",
-              "B2B Wholesale & Private Label",
+              "AFRICA-MARKET FOCUSED PRODUCTS",
+              "B2B WHOLESALE & PRIVATE LABEL",
+              "40FT FCL MIXED SHIPMENTS",
+              "GLOBAL EXPORT PARTNERSHIPS",
             ])
             .map((item, i) => (
               <span
@@ -375,7 +373,7 @@ export default function Home() {
               <span className="text-[#FFD200]">THE FACTORY.</span>
             </h2>
             <p className="text-sm sm:text-base text-white/80 font-medium max-w-md mx-auto mb-7">
-              Fast-moving Halal additions crafted for our global AAIZA confectionery range.
+              Fast-moving additions crafted for our global AAIZA confectionery range.
             </p>
 
             {/* Cute Rounded Pill Tabs */}
@@ -603,7 +601,7 @@ export default function Home() {
                     High-barrier wholesale pouches &amp; branded AAIZA export cartons tailored for GCC, African &amp; Asian retail.
                   </p>
                   <div className="space-y-1.5 text-xs font-semibold text-white/90 mb-5">
-                    <div>• 100% Halal Certified Line</div>
+                    <div>• International Export Grade</div>
                     <div>• Retail Pouch + Export Box</div>
                   </div>
                 </div>
@@ -634,12 +632,12 @@ export default function Home() {
                 LOVED BY <span className="text-[#FFD200]">GENERATIONS</span>
               </h2>
               <p className="text-white/80 text-sm sm:text-base leading-relaxed mb-6 font-medium">
-                Headquartered at <strong className="text-[#FFD200]">Building A1, Dubai Digital Park, Dubai Silicon Oasis</strong>, AAIZA FOOD TRADING FZCO brings joyful candies, crunchy biscuits, and crispy chocolate cones from Jebel Ali Port to 25+ countries.
+                Headquartered in <strong className="text-[#FFD200]">Dubai, UAE</strong>, AAIZA Food Trading FZCO brings joyful candies, crunchy biscuits, and crispy chocolate cones from Jebel Ali Port to 15+ export nations.
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-7">
                 {[
-                  "100% Halal & ISO Verified Ingredients",
+                  "ISO Verified Quality Ingredients",
                   "Shelf-Ready Jars & Multilingual Pouches",
                   "Mixed Container Consolidation (FCL/LCL)",
                   "24h Direct WhatsApp Commercial Desk",
@@ -785,7 +783,7 @@ export default function Home() {
                       <span className="text-base font-bold text-white">{estimatedBoxes}</span>
                     </div>
                     <span className="text-[10px] font-bold uppercase tracking-wider bg-[#FFD200] text-[#04211B] px-3 py-1 rounded-full">
-                      Halal Verified
+                      Export Ready
                     </span>
                   </div>
 

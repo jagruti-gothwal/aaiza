@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import Image from "next/image";
 
 const LETTERS = ["A", "A", "I", "Z", "A"];
 
@@ -31,7 +32,17 @@ export default function SiteIntro() {
       aria-hidden="true"
     >
       <div className="aaiza-intro__glow" />
-      <div className="aaiza-intro__inner">
+      <div className="aaiza-intro__inner flex flex-col items-center">
+        <div className="mb-4 bg-[#FAF8F3] rounded-2xl px-4 py-2 border border-[#FFD200]/50 shadow-xl">
+          <Image
+            src="/aaiza-logo-v2.png"
+            alt="AAIZA Food Trading FZCO"
+            width={160}
+            height={106}
+            className="h-16 sm:h-20 w-auto object-contain"
+            priority
+          />
+        </div>
         <div className="aaiza-word" aria-label="AAIZA">
           {LETTERS.map((letter, idx) => (
             <span
@@ -49,7 +60,7 @@ export default function SiteIntro() {
           ))}
         </div>
         <p className="aaiza-intro__line">
-          SWEETNESS TRADED GLOBALLY · DUBAI
+          FOOD TRADING FZCO
         </p>
       </div>
     </div>

@@ -281,7 +281,7 @@ export default function ContactUs() {
                 <div className="w-9 h-9 rounded-lg bg-[#082E26] border border-[#C59B43]/30 flex items-center justify-center mb-2 text-[#D4A94E]">
                   <ShieldCheck className="w-4 h-4" />
                 </div>
-                <span className="text-xs font-bold text-white">100% Halal</span>
+                <span className="text-xs font-bold text-white">Export Ready</span>
                 <span className="text-[10px] text-[#B8C9C3] font-medium">Certified Export</span>
               </div>
 
@@ -372,7 +372,7 @@ export default function ContactUs() {
                 </button>
                 {openAccordion === "specs" && (
                   <p className="pb-5 text-xs sm:text-sm text-[#B8C9C3] font-medium leading-relaxed">
-                    We support 20ft Standard (~1,250 cartons), 40ft High Cube (~2,600 cartons), and LCL mixed pallets with full Halal certification, GCC bilingual labeling, and DP World Jebel Ali Port dispatch.
+                    We support 20ft Standard (~1,250 cartons), 40ft High Cube (~2,600 cartons), and LCL mixed pallets with complete export documentation, GCC bilingual labeling, and DP World Jebel Ali Port dispatch.
                   </p>
                 )}
               </div>

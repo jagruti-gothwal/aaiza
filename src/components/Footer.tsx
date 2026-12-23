@@ -63,7 +63,7 @@ export default function Footer() {
           <div className="col-span-1 md:col-span-4 flex flex-col items-center md:items-start">
             <div className="mb-5 bg-[#FAF8F3] rounded-xl px-4 py-2.5 inline-block border border-[#C59B43]/35 shadow-sm">
               <Image
-                src="/aaiza-logo.png"
+                src="/aaiza-logo-v2.png"
                 alt="AAIZA Food Trading FZCO"
                 width={200}
                 height={133}
@@ -149,7 +149,7 @@ export default function Footer() {
               <li className="flex flex-col md:flex-row items-center md:items-start gap-3">
                 <MapPin className="w-4 h-4 text-[#D4A94E] shrink-0 mt-0.5" />
                 <span className="text-xs font-medium text-white/70 leading-relaxed">
-                  AAIZA Food Trading FZCO · Building A1, Dubai Digital Park, Dubai Silicon Oasis, Dubai, UAE
+                  AAIZA Food Trading FZCO · Dubai, UAE
                 </span>
               </li>
               <li className="flex flex-col md:flex-row items-center gap-3">

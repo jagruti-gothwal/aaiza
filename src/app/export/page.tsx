@@ -146,10 +146,10 @@ export default function Export() {
       <section className="relative z-20 -mt-10 px-4 mb-16">
         <div className="max-w-5xl mx-auto bg-[#082E26] rounded-2xl shadow-2xl border border-[#C59B43]/35 p-6 sm:p-8 grid grid-cols-2 lg:grid-cols-4 gap-6 divide-x divide-white/10">
           {[
-            { label: t("exportStatsGlobal"), val: "25+", sub: t("exportStatsCountries") },
-            { label: t("exportStatsProducts"), val: "100+", sub: t("exportStatsSKUs") },
-            { label: t("exportStatsExp"), val: "10+", sub: t("exportStatsYears") },
-            { label: t("exportStatsSuccess"), val: "99%", sub: t("exportStatsDelivery") },
+            { label: "Export Nations", val: "15+", sub: "Global Reach" },
+            { label: "Products", val: "100+", sub: "SKUs" },
+            { label: "Container Loads", val: "40FT", sub: "FCL Shipments" },
+            { label: "Success Rate", val: "99%", sub: "On-Time Delivery" },
           ].map((stat, i) => (
             <div key={i} className="text-center px-3">
               <div className="text-3xl sm:text-4xl font-semibold text-white mb-1 heading-font">

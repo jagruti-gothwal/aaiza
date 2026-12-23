@@ -5,7 +5,6 @@ import { ShieldCheck } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 
 const certificates = [
-  { name: "HALAL", label: "100% Certified Export" },
   { name: "ISO 22000", label: "Food Safety Management" },
   { name: "HACCP", label: "Hazard Control Verified" },
   { name: "FIEO", label: "Export Council Member" },
@@ -29,11 +28,11 @@ export default function Certificates() {
             </h3>
           </div>
           <p className="text-sm text-[#B8C9C3] max-w-md font-medium leading-relaxed">
-            Every container dispatched from Dubai carries complete Origin, Health, and Halal documentation for smooth customs clearance.
+            Every container dispatched from Dubai carries complete Origin, Health, and export compliance documentation for smooth customs clearance.
           </p>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
           {certificates.map((cert, idx) => (
             <motion.div
               key={cert.name}

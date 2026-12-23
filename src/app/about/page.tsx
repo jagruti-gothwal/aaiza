@@ -67,7 +67,7 @@ export default function AboutUs() {
             </h1>
 
             <p className="text-sm sm:text-base text-[#B8C9C3] font-medium leading-relaxed max-w-2xl">
-              {t("aboutHeaderDesc")} Operating from Building A1, Dubai Digital Park, Dubai Silicon Oasis, we connect certified confectionery manufacturing with rapid maritime dispatch across 25+ global markets.
+              With over 10 years of industry experience, AAIZA Food Trading FZCO connects global markets through quality sourcing, reliable logistics support and timely deliveries. Based in Dubai, a leading global trading hub, we bring buyers and suppliers closer through dependable trade solutions.
             </p>
           </div>
         </div>
@@ -81,7 +81,7 @@ export default function AboutUs() {
           <div className="flex flex-col sm:flex-row items-center gap-6 text-center sm:text-left">
             <div className="bg-[#FAF8F3] px-5 py-3 rounded-xl border border-[#C59B43]/40 shrink-0 shadow-md">
               <Image
-                src="/aaiza-logo.png"
+                src="/aaiza-logo-v2.png"
                 alt="AAIZA Food Trading FZCO"
                 width={200}
                 height={133}
@@ -90,13 +90,13 @@ export default function AboutUs() {
             </div>
             <div>
               <span className="editorial-kicker text-[#D4A94E] block mb-1.5">
-                Dubai Regional Trade Desk · Direct Jebel Ali Transit
+                DUBAI HEADQUARTERS · GLOBAL TRADING HOUSE
               </span>
               <h2 className="heading-font text-2xl sm:text-3xl font-semibold text-white mb-2">
                 AAIZA Food Trading FZCO
               </h2>
               <p className="text-[#B8C9C3] text-xs sm:text-sm font-medium max-w-lg leading-relaxed">
-                Empowering bulk importers, regional distributors, and supermarket chains worldwide with consistent supply, transparent FOB/CIF pricing, and 100% Halal confectionery lines.
+                From Dubai, we coordinate reliable logistics and timely deliveries while building lasting relationships with buyers and suppliers worldwide.
               </p>
             </div>
           </div>
@@ -150,27 +150,27 @@ export default function AboutUs() {
             <div className="lg:col-span-6 space-y-5">
               <span className="editorial-kicker text-[#D4A94E] inline-flex items-center gap-2">
                 <Globe className="w-3.5 h-3.5" />
-                <span>25+ Export Destinations</span>
+                <span>15+ Export Nations</span>
               </span>
               <h2 className="text-3xl sm:text-5xl font-semibold text-white leading-[1.06] heading-font">
-                Built for Scale,{" "}
-                <span className="italic text-[#D4A94E]">Trusted Worldwide</span>
+                GLOBAL SOURCING ·{" "}
+                <span className="italic text-[#D4A94E]">RELIABLE EXPORT SUPPORT</span>
               </h2>
               <p className="text-sm sm:text-base text-[#B8C9C3] font-medium leading-relaxed">
-                From crisp chocolate cones and cream biscuits to moisture-sealed lollipops and eclairs, every SKU is packed into reinforced AAIZA FOOD TRADING FZCO master cartons built for long-distance sea transit across the Middle East, Africa, and Asia.
+                We work with suppliers and logistics partners to source quality products and coordinate shipments for international buyers. Our focus is on dependable supply, clear communication and timely delivery across the markets we serve.
               </p>
 
               <div className="grid grid-cols-2 gap-4 pt-2">
                 <div className="p-4 rounded-xl bg-[#041814] border border-[#C59B43]/25">
                   <span className="text-3xl font-semibold text-white heading-font block">100%</span>
                   <span className="text-xs font-bold text-[#B8C9C3] uppercase tracking-wider">
-                    Halal Certified Ingredients
+                    Quality Sourcing
                   </span>
                 </div>
                 <div className="p-4 rounded-xl bg-[#041814] border border-[#D4A94E]/35">
-                  <span className="text-3xl font-semibold text-[#D4A94E] heading-font block">25+</span>
+                  <span className="text-3xl font-semibold text-[#D4A94E] heading-font block">15+</span>
                   <span className="text-xs font-bold text-[#B8C9C3] uppercase tracking-wider">
-                    Export Nations Served
+                    Export nations served
                   </span>
                 </div>
               </div>
