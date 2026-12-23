@@ -4,12 +4,12 @@ import { motion } from "framer-motion";
 import { ShieldCheck } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 
-const certificates = [
-  { name: "ISO 22000", label: "Food Safety Management" },
-  { name: "HACCP", label: "Hazard Control Verified" },
-  { name: "FIEO", label: "Export Council Member" },
-  { name: "APEDA", label: "Agri & Processed Food" },
-  { name: "GCC", label: "Gulf Customs Compliant" },
+const commitments = [
+  { name: "GLOBAL SOURCING", label: "Products from trusted suppliers" },
+  { name: "QUALITY ASSURANCE", label: "Focus on product standards" },
+  { name: "EXPORT DOCUMENTATION", label: "Shipment-related documentation" },
+  { name: "PRODUCT TRACEABILITY", label: "Origin and product information" },
+  { name: "LOGISTICS SUPPORT", label: "Coordinated export shipments" },
 ];
 
 export default function Certificates() {
@@ -20,20 +20,20 @@ export default function Certificates() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div>
             <span className="editorial-kicker text-[#FFD200] block mb-2">
-              {t("certTrust")}
+              QUALITY &amp; EXPORT COMMITMENT
             </span>
             <h3 className="dp-title text-3xl sm:text-5xl text-white uppercase leading-tight">
-              {t("certRecognized")}{" "}
-              <span className="text-[#FFD200]">{t("certCertified")}</span>
+              QUALITY SOURCED.{" "}
+              <span className="text-[#FFD200]">RELIABLY DELIVERED.</span>
             </h3>
           </div>
           <p className="text-sm text-[#B8C9C3] max-w-md font-medium leading-relaxed">
-            Every container dispatched from Dubai carries complete Origin, Health, and export compliance documentation for smooth customs clearance.
+            We prioritise product quality, supplier coordination and proper export documentation to support smooth international trade.
           </p>
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
-          {certificates.map((cert, idx) => (
+          {commitments.map((cert, idx) => (
             <motion.div
               key={cert.name}
               initial={{ opacity: 0, y: 14 }}

@@ -210,7 +210,7 @@ export default function ContactUs() {
               <div className="rounded-2xl overflow-hidden border border-[#C59B43]/35 shadow-xl bg-[#03130F]">
                 <div className="relative aspect-[2/3] w-full">
                   <Image
-                    src="/export/aaiza-lovelypop-container.jpg"
+                    src="/export/aaiza-lovelypop-v2.jpg"
                     alt="AAIZA Food Trading FZCO BABA Lovely Pops Container Dispatch"
                     fill
                     className="object-contain"
@@ -226,7 +226,7 @@ export default function ContactUs() {
               <div className="rounded-2xl overflow-hidden border border-[#C59B43]/35 shadow-xl bg-[#03130F]">
                 <div className="relative aspect-[2/3] w-full">
                   <Image
-                    src="/export/aaiza-conico-container.jpg"
+                    src="/export/aaiza-conico-v2.jpg"
                     alt="AAIZA Food Trading FZCO Conico Crispy Cone Container Dispatch"
                     fill
                     className="object-contain"

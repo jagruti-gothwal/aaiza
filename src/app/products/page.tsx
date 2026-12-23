@@ -267,7 +267,7 @@ export default function Products() {
                 <div className="rounded-2xl overflow-hidden border border-[#C59B43]/35 shadow-xl bg-[#03130F]">
                   <div className="relative aspect-[2/3] w-full">
                     <Image
-                      src="/export/aaiza-conico-container.jpg"
+                      src="/export/aaiza-conico-v2.jpg"
                       alt="AAIZA Conico Container Export"
                       fill
                       className="object-contain"
@@ -282,7 +282,7 @@ export default function Products() {
                 <div className="rounded-2xl overflow-hidden border border-[#C59B43]/35 shadow-xl bg-[#03130F]">
                   <div className="relative aspect-[2/3] w-full">
                     <Image
-                      src="/export/aaiza-lovelypop-container.jpg"
+                      src="/export/aaiza-lovelypop-v2.jpg"
                       alt="AAIZA Lovely Pops Container Export"
                       fill
                       className="object-contain"
@@ -495,7 +495,7 @@ export default function Products() {
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
             <div className="md:col-span-4 relative aspect-[2/3] max-w-[260px] mx-auto w-full rounded-xl overflow-hidden border border-[#C59B43]/35 bg-[#03130F]">
               <Image
-                src="/export/aaiza-conico-container.jpg"
+                src="/export/aaiza-conico-v2.jpg"
                 alt="AAIZA Quality Standard Container Export"
                 fill
                 className="object-contain"

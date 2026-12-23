@@ -190,7 +190,7 @@ export default function AboutUs() {
               <div className="rounded-xl overflow-hidden border border-[#C59B43]/35 shadow-xl bg-[#03130F]">
                 <div className="relative aspect-[2/3] w-full">
                   <Image
-                    src="/export/aaiza-conico-container.jpg"
+                    src="/export/aaiza-conico-v2.jpg"
                     alt="AAIZA Conico Crispy Cone Export Cartons"
                     fill
                     className="object-contain"
@@ -208,7 +208,7 @@ export default function AboutUs() {
               <div className="rounded-xl overflow-hidden border border-[#C59B43]/35 shadow-xl bg-[#03130F]">
                 <div className="relative aspect-[2/3] w-full">
                   <Image
-                    src="/export/aaiza-lovelypop-container.jpg"
+                    src="/export/aaiza-lovelypop-v2.jpg"
                     alt="AAIZA BABA Lovely Pops Export Cartons"
                     fill
                     className="object-contain"

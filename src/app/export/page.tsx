@@ -189,7 +189,7 @@ export default function Export() {
           <div className="bg-[#082E26] rounded-2xl p-5 border border-[#C59B43]/30 shadow-xl grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
             <div className="sm:col-span-6 relative aspect-[2/3] w-full rounded-xl overflow-hidden bg-[#03130F] border border-[#C59B43]/20">
               <Image
-                src="/export/aaiza-conico-container.jpg"
+                src="/export/aaiza-conico-v2.jpg"
                 alt="AAIZA Food Trading FZCO Conico Crispy Cone Container Load"
                 fill
                 className="object-contain"
@@ -219,7 +219,7 @@ export default function Export() {
           <div className="bg-[#082E26] rounded-2xl p-5 border border-[#C59B43]/30 shadow-xl grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
             <div className="sm:col-span-6 relative aspect-[2/3] w-full rounded-xl overflow-hidden bg-[#03130F] border border-[#C59B43]/20">
               <Image
-                src="/export/aaiza-lovelypop-container.jpg"
+                src="/export/aaiza-lovelypop-v2.jpg"
                 alt="AAIZA Food Trading FZCO BABA Lovely Pops Container Load"
                 fill
                 className="object-contain"
@@ -453,7 +453,7 @@ export default function Export() {
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
             <div className="md:col-span-4 relative aspect-[2/3] max-w-[270px] mx-auto w-full rounded-xl overflow-hidden bg-[#03130F] border border-[#C59B43]/35">
               <Image
-                src="/export/aaiza-lovelypop-container.jpg"
+                src="/export/aaiza-lovelypop-v2.jpg"
                 alt="AAIZA Dubai Export Hub"
                 fill
                 className="object-contain"

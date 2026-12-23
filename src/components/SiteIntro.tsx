@@ -33,13 +33,13 @@ export default function SiteIntro() {
     >
       <div className="aaiza-intro__glow" />
       <div className="aaiza-intro__inner flex flex-col items-center">
-        <div className="mb-4 bg-[#FAF8F3] rounded-2xl px-4 py-2 border border-[#FFD200]/50 shadow-xl">
+        <div className="mb-4 flex items-center justify-center">
           <Image
-            src="/aaiza-logo-v2.png"
-            alt="AAIZA Food Trading FZCO"
+            src="/aaiza-globe.png"
+            alt="AAIZA Globe"
             width={160}
-            height={106}
-            className="h-16 sm:h-20 w-auto object-contain"
+            height={120}
+            className="h-20 sm:h-24 w-auto object-contain drop-shadow-[0_10px_25px_rgba(255,210,0,0.25)]"
             priority
           />
         </div>

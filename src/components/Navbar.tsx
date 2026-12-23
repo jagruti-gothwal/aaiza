@@ -79,18 +79,15 @@ export default function Navbar() {
           <div className="flex items-center justify-between h-16 md:h-[72px]">
             {/* Brand Lockup — Highlighted AAIZA Logo Image */}
             <Link href="/" className="flex items-center shrink-0 group">
-              <div className="rounded-xl px-3.5 py-1.5 bg-[#FAF8F3] border-2 border-[#FFD200]/70 shadow-md transition-transform duration-300 group-hover:scale-[1.03] flex items-center justify-center gap-2.5">
+              <div className="rounded-xl px-4 py-1.5 bg-[#FAF8F3] border-2 border-[#FFD200]/70 shadow-md transition-transform duration-300 group-hover:scale-[1.03] flex items-center justify-center">
                 <Image
                   src="/aaiza-logo-v2.png"
                   alt="AAIZA Food Trading FZCO"
-                  width={220}
-                  height={146}
-                  className="h-11 md:h-13 w-auto object-contain"
+                  width={260}
+                  height={172}
+                  className="h-12 md:h-14 w-auto object-contain"
                   priority
                 />
-                <span className="hidden sm:inline-block heading-font font-extrabold text-xl md:text-2xl tracking-wider text-[#04211B] uppercase leading-none">
-                  AAIZA
-                </span>
               </div>
             </Link>
 

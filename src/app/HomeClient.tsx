@@ -274,8 +274,8 @@ export default function Home() {
                 <div className="col-span-7 rounded-3xl overflow-hidden border-2 border-[#FFD200]/50 shadow-2xl bg-[#02120F] group">
                   <div className="relative aspect-[2/3] w-full overflow-hidden">
                     <Image
-                      src="/export/aaiza-conico-container.jpg"
-                      alt="AAIZA Food Trading FZCO Conico Crispy Cone Container Export"
+                      src="/export/aaiza-starvibe-v2.jpg"
+                      alt="AAIZA Food Trading FZCO Star Vibe, Frenzy & CocoVibe Container Export"
                       fill
                       className="object-contain group-hover:scale-[1.02] transition-transform duration-700"
                       sizes="(max-width: 768px) 60vw, 360px"
@@ -288,7 +288,7 @@ export default function Home() {
                         40FT FCL · Master Cartons
                       </div>
                       <div className="text-sm font-bold text-white leading-tight">
-                        Conico Crispy Cones
+                        Star Vibe, Frenzy &amp; CocoVibe
                       </div>
                     </div>
                     <span className="w-8 h-8 rounded-full bg-[#FFD200] text-[#04211B] flex items-center justify-center shrink-0">
@@ -301,7 +301,7 @@ export default function Home() {
                   <div className="rounded-3xl overflow-hidden border-2 border-white/20 hover:border-[#FFD200]/60 transition-colors shadow-2xl bg-[#02120F] group">
                     <div className="relative aspect-[2/3] w-full overflow-hidden">
                       <Image
-                        src="/export/aaiza-lovelypop-container.jpg"
+                        src="/export/aaiza-lovelypop-v2.jpg"
                         alt="AAIZA Food Trading FZCO BABA Lovely Pops Bubble Gum Export"
                         fill
                         className="object-contain group-hover:scale-[1.02] transition-transform duration-700"
@@ -542,78 +542,66 @@ export default function Home() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <div className="group bg-[#08382E] rounded-[1.75rem] p-5 border-2 border-[#FFD200]/30 shadow-xl hover:border-[#FFD200] transition-all grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
-              <div className="sm:col-span-6 relative aspect-[2/3] w-full rounded-2xl overflow-hidden bg-[#02120F]">
-                <Image
-                  src="/export/aaiza-conico-container.jpg"
-                  alt="AAIZA Conico Crispy Cone Container Load"
-                  fill
-                  className="object-contain group-hover:scale-[1.02] transition-transform duration-500"
-                  sizes="(max-width: 640px) 100vw, 280px"
-                />
-              </div>
-              <div className="sm:col-span-6 flex flex-col justify-between h-full py-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {[
+              {
+                img: "/export/aaiza-starvibe-v2.jpg",
+                kicker: "Chocolate Bars",
+                title: "Star Vibe, Frenzy & CocoVibe",
+                desc: "Choco-coated caramel, milky cream & coconut bars packed in AAIZA master cartons.",
+              },
+              {
+                img: "/export/aaiza-conico-v2.jpg",
+                kicker: "Chocolate Cones",
+                title: "Conico Crispy Cones",
+                desc: "Display jars packed in heavy-duty AAIZA cartons for 20ft & 40ft container shipping.",
+              },
+              {
+                img: "/export/aaiza-lovelypop-v2.jpg",
+                kicker: "Lollipops & Bubblegum",
+                title: "BABA Lovely Pops",
+                desc: "Wholesale pouches & branded AAIZA export cartons tailored for global retail.",
+              },
+              {
+                img: "/export/aaiza-frubon-v2.jpg",
+                kicker: "Cream-Filled Bon Bons",
+                title: "DJ FruBon Juicy",
+                desc: "Assorted fruit-flavoured cream-filled bon bons ready for bulk FCL export.",
+              },
+            ].map((card, i) => (
+              <div
+                key={i}
+                className="group bg-[#08382E] rounded-[1.75rem] p-4 border-2 border-[#FFD200]/30 shadow-xl hover:border-[#FFD200] transition-all flex flex-col justify-between"
+              >
+                <div className="relative aspect-[2/3] w-full rounded-2xl overflow-hidden bg-[#02120F] mb-4">
+                  <Image
+                    src={card.img}
+                    alt={card.title}
+                    fill
+                    className="object-contain group-hover:scale-[1.02] transition-transform duration-500"
+                    sizes="(max-width: 640px) 100vw, 280px"
+                  />
+                </div>
                 <div>
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#FFD200] block mb-1.5">
-                    Chocolate &amp; Crispy Cones
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#FFD200] block mb-1">
+                    {card.kicker}
                   </span>
-                  <h3 className="heading-font text-2xl sm:text-3xl uppercase text-white leading-tight mb-3">
-                    Conico Crispy Cone Cartons
+                  <h3 className="heading-font text-xl uppercase text-white leading-tight mb-2">
+                    {card.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-white/80 font-medium leading-relaxed mb-4">
-                    Packed in AAIZA FOOD TRADING FZCO heavy-duty corrugated cartons for 20ft &amp; 40ft container shipping.
+                  <p className="text-xs text-white/80 font-medium leading-relaxed mb-4">
+                    {card.desc}
                   </p>
-                  <div className="space-y-1.5 text-xs font-semibold text-white/90 mb-5">
-                    <div>• 40FT HC: ~2,600 Master Cartons</div>
-                    <div>• Display Jar + Export Box</div>
-                  </div>
                 </div>
                 <Link
                   href="/contact"
-                  className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-full bg-[#FFD200] hover:bg-white text-[#04211B] font-bold text-xs uppercase tracking-wider transition-colors shadow-[0_3px_0_#02120F]"
+                  className="inline-flex items-center justify-center gap-2 h-10 px-4 rounded-full bg-[#FFD200] hover:bg-white text-[#04211B] font-bold text-[11px] uppercase tracking-wider transition-colors shadow-[0_3px_0_#02120F]"
                 >
                   <span>Request FCL Quote</span>
-                  <ArrowUpRight className="w-4 h-4" />
+                  <ArrowUpRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
-            </div>
-
-            <div className="group bg-[#08382E] rounded-[1.75rem] p-5 border-2 border-[#FFD200]/30 shadow-xl hover:border-[#FFD200] transition-all grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
-              <div className="sm:col-span-6 relative aspect-[2/3] w-full rounded-2xl overflow-hidden bg-[#02120F]">
-                <Image
-                  src="/export/aaiza-lovelypop-container.jpg"
-                  alt="AAIZA BABA Lovely Pops Container Load"
-                  fill
-                  className="object-contain group-hover:scale-[1.02] transition-transform duration-500"
-                  sizes="(max-width: 640px) 100vw, 280px"
-                />
-              </div>
-              <div className="sm:col-span-6 flex flex-col justify-between h-full py-2">
-                <div>
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#FFD200] block mb-1.5">
-                    Lollipops &amp; Bubblegum
-                  </span>
-                  <h3 className="heading-font text-2xl sm:text-3xl uppercase text-white leading-tight mb-3">
-                    BABA Lovely Pops Cartons
-                  </h3>
-                  <p className="text-xs sm:text-sm text-white/80 font-medium leading-relaxed mb-4">
-                    High-barrier wholesale pouches &amp; branded AAIZA export cartons tailored for GCC, African &amp; Asian retail.
-                  </p>
-                  <div className="space-y-1.5 text-xs font-semibold text-white/90 mb-5">
-                    <div>• International Export Grade</div>
-                    <div>• Retail Pouch + Export Box</div>
-                  </div>
-                </div>
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-full bg-[#FFD200] hover:bg-white text-[#04211B] font-bold text-xs uppercase tracking-wider transition-colors shadow-[0_3px_0_#02120F]"
-                >
-                  <span>Request FCL Quote</span>
-                  <ArrowUpRight className="w-4 h-4" />
-                </Link>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </section>
@@ -626,34 +614,36 @@ export default function Home() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-6">
               <span className="editorial-kicker text-[#FFD200] block mb-2">
-                Crafted for Smiles · Dubai HQ
+                YOUR PARTNER IN GLOBAL TRADE
               </span>
               <h2 className="dp-title text-4xl sm:text-5xl text-white uppercase leading-[0.98] mb-5">
-                LOVED BY <span className="text-[#FFD200]">GENERATIONS</span>
+                CONNECTING MARKETS. <span className="text-[#FFD200]">BUILDING PARTNERSHIPS.</span>
               </h2>
               <p className="text-white/80 text-sm sm:text-base leading-relaxed mb-6 font-medium">
-                Headquartered in <strong className="text-[#FFD200]">Dubai, UAE</strong>, AAIZA Food Trading FZCO brings joyful candies, crunchy biscuits, and crispy chocolate cones from Jebel Ali Port to 15+ export nations.
+                We source quality products globally and connect international buyers with dependable supply and export solutions from Dubai.
               </p>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-7">
+              <div className="grid grid-cols-1 gap-3 mb-7">
                 {[
-                  "ISO Verified Quality Ingredients",
-                  "Shelf-Ready Jars & Multilingual Pouches",
-                  "Mixed Container Consolidation (FCL/LCL)",
-                  "24h Direct WhatsApp Commercial Desk",
-                ].map((txt, i) => (
-                  <div key={i} className="flex items-center gap-2.5 p-3 rounded-xl bg-[#073229] border border-white/10 text-xs font-semibold text-white">
-                    <CheckCircle2 className="w-4 h-4 text-[#FFD200] shrink-0" />
-                    <span>{txt}</span>
+                  { title: "GLOBAL SOURCING", desc: "Quality products from trusted suppliers." },
+                  { title: "EXPORT COORDINATION", desc: "Reliable logistics and shipment planning." },
+                  { title: "GLOBAL PARTNERSHIPS", desc: "Building lasting relationships with importers and distributors." },
+                ].map((item, i) => (
+                  <div key={i} className="flex items-start gap-3 p-3.5 rounded-xl bg-[#073229] border border-white/10">
+                    <CheckCircle2 className="w-4 h-4 text-[#FFD200] shrink-0 mt-0.5" />
+                    <div>
+                      <div className="text-xs font-bold uppercase tracking-wider text-[#FFD200]">{item.title}</div>
+                      <div className="text-xs font-medium text-white/85">{item.desc}</div>
+                    </div>
                   </div>
                 ))}
               </div>
 
               <Link
-                href="/about"
+                href="/contact"
                 className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#FFD200] hover:bg-white text-[#04211B] font-bold text-xs uppercase tracking-wider transition-all shadow-[0_3px_0_#02120F]"
               >
-                <span>Our Dubai Story</span>
+                <span>PARTNER WITH US</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
