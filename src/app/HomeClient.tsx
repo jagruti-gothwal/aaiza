@@ -20,6 +20,7 @@ import {
 import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 import Certificates from "@/components/Certificates";
+import { useLanguage } from "@/context/LanguageContext";
 
 const WorldMap = dynamic(() => import("@/components/WorldMap"), {
   ssr: false,
@@ -140,6 +141,7 @@ const stats = [
 ];
 
 export default function Home() {
+  const { t, isRTL } = useLanguage();
   const [activeTab, setActiveTab] = useState<"all" | "lollipops" | "biscuits" | "chocolates">("all");
   const [containerType, setContainerType] = useState("40ft High Cube (FCL)");
   const [productMix, setProductMix] = useState("Assorted Mix (Lollipops + Biscuits + Toffees)");
@@ -161,7 +163,7 @@ export default function Home() {
   const displayed = activeTab === "all" ? bestsellers : bestsellers.filter((p) => p.tab === activeTab);
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#04211B] text-white overflow-x-hidden">
+    <div className="flex flex-col min-h-screen bg-[#04211B] text-white overflow-x-hidden" dir={isRTL ? "rtl" : "ltr"}>
 
       {/* ══════════════════════════════════════════════════════════
           HERO — CUTE, VIBRANT & PROFESSIONAL CONFECTIONERY HUB
@@ -207,11 +209,11 @@ export default function Home() {
                 transition={{ duration: 0.6, delay: 0.08 }}
                 className="dp-title text-5xl sm:text-6xl lg:text-[4.6rem] text-white uppercase leading-[0.95] mb-6"
               >
-                SWEETNESS
+                {t("heroLine1")}
                 <br />
-                <span className="text-[#FFD200]">TRADED GLOBALLY</span>
+                <span className="text-[#FFD200]">{t("heroLine2")}</span>
                 <br />
-                FROM DUBAI.
+                {t("heroLine3")}
               </motion.h1>
 
               <motion.p
@@ -220,7 +222,7 @@ export default function Home() {
                 transition={{ duration: 0.55, delay: 0.16 }}
                 className="text-white/80 text-base sm:text-lg leading-relaxed mb-8 max-w-lg font-medium"
               >
-                Based in Dubai, AAIZA Food Trading FZCO connects global buyers through reliable sourcing and international trade solutions.
+                {t("heroNewDesc")}
               </motion.p>
 
               <motion.div
@@ -233,14 +235,14 @@ export default function Home() {
                   href="/products"
                   className="h-12 px-8 rounded-full bg-[#FFD200] hover:bg-[#F59E0B] text-[#04211B] font-bold text-xs sm:text-sm uppercase tracking-[0.14em] inline-flex items-center gap-2.5 transition-all shadow-[0_4px_0_#02120F] hover:-translate-y-0.5"
                 >
-                  <span>Explore Products</span>
+                  <span>{t("heroExploreBtn")}</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link
                   href="/contact"
                   className="h-12 px-8 rounded-full bg-white/[0.08] hover:bg-white/[0.15] border-2 border-white/40 hover:border-[#FFD200] text-white font-bold text-xs sm:text-sm uppercase tracking-[0.14em] inline-flex items-center gap-2 transition-all"
                 >
-                  <span>Partner With Us</span>
+                  <span>{t("heroPartnerBtn")}</span>
                 </Link>
               </motion.div>
 
@@ -614,20 +616,20 @@ export default function Home() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-6">
               <span className="editorial-kicker text-[#FFD200] block mb-2">
-                YOUR PARTNER IN GLOBAL TRADE
+                {t("partnerKicker")}
               </span>
               <h2 className="dp-title text-4xl sm:text-5xl text-white uppercase leading-[0.98] mb-5">
-                CONNECTING MARKETS. <span className="text-[#FFD200]">BUILDING PARTNERSHIPS.</span>
+                {t("partnerTitle1")} <span className="text-[#FFD200]">{t("partnerTitle2")}</span>
               </h2>
               <p className="text-white/80 text-sm sm:text-base leading-relaxed mb-6 font-medium">
-                We source quality products globally and connect international buyers with dependable supply and export solutions from Dubai.
+                {t("partnerDesc")}
               </p>
 
               <div className="grid grid-cols-1 gap-3 mb-7">
                 {[
-                  { title: "GLOBAL SOURCING", desc: "Quality products from trusted suppliers." },
-                  { title: "EXPORT COORDINATION", desc: "Reliable logistics and shipment planning." },
-                  { title: "GLOBAL PARTNERSHIPS", desc: "Building lasting relationships with importers and distributors." },
+                  { title: t("partnerPillar1Title"), desc: t("partnerPillar1Desc") },
+                  { title: t("partnerPillar2Title"), desc: t("partnerPillar2Desc") },
+                  { title: t("partnerPillar3Title"), desc: t("partnerPillar3Desc") },
                 ].map((item, i) => (
                   <div key={i} className="flex items-start gap-3 p-3.5 rounded-xl bg-[#073229] border border-white/10">
                     <CheckCircle2 className="w-4 h-4 text-[#FFD200] shrink-0 mt-0.5" />
@@ -643,7 +645,7 @@ export default function Home() {
                 href="/contact"
                 className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#FFD200] hover:bg-white text-[#04211B] font-bold text-xs uppercase tracking-wider transition-all shadow-[0_3px_0_#02120F]"
               >
-                <span>PARTNER WITH US</span>
+                <span>{t("heroPartnerBtn")}</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
@@ -668,127 +670,6 @@ export default function Home() {
                   Tang-y Candy
                 </span>
                 <Image src="/transparent/boy-tangy.png" alt="Tang-y Candy" fill className="object-contain object-bottom group-hover:scale-105 transition-transform duration-300" sizes="200px" />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════════════════════════════
-          CONTAINER LOAD CONFIGURATOR
-      ══════════════════════════════════════════════════════════ */}
-      <section className="py-20 bg-[#062922]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div className="lg:col-span-5">
-              <span className="editorial-kicker text-[#FFD200] block mb-2">
-                Become Our Partner
-              </span>
-              <h2 className="dp-title text-4xl sm:text-5xl text-white uppercase leading-[0.98] mb-5">
-                CONTAINER <span className="text-[#FFD200]">CALCULATOR</span>
-              </h2>
-              <p className="text-white/80 text-sm sm:text-base leading-relaxed mb-6 font-medium">
-                Configure your 20ft, 40ft High Cube, or LCL shipment mix from Jebel Ali Port and get instant FOB / CIF pricing on WhatsApp.
-              </p>
-              <div className="relative h-36 w-full max-w-xs">
-                <Image
-                  src="/transparent/DJ American Biscuits Markup Combine.png"
-                  alt="DJ American Biscuits"
-                  fill
-                  className="object-contain object-left"
-                  sizes="280px"
-                />
-              </div>
-            </div>
-
-            <div className="lg:col-span-7">
-              <div className="bg-[#04211B] rounded-[1.75rem] p-6 sm:p-8 shadow-2xl border-2 border-[#FFD200]/40">
-                <div className="flex items-center justify-between mb-6 pb-4 border-b border-white/10">
-                  <h3 className="heading-font text-2xl text-white uppercase tracking-wide">
-                    Custom Export Spec
-                  </h3>
-                  <span className="text-[10px] font-bold uppercase tracking-wider bg-[#FFD200] text-[#04211B] px-3 py-1 rounded-full">
-                    Dubai Hub
-                  </span>
-                </div>
-
-                <div className="space-y-4">
-                  {[
-                    {
-                      label: "Container Size",
-                      value: containerType,
-                      opts: ["40ft High Cube (FCL)", "20ft Standard (FCL)", "LCL Mixed Pallets"],
-                      onChange: handleContainerChange,
-                    },
-                    {
-                      label: "Confectionery Assortment",
-                      value: productMix,
-                      opts: [
-                        "Assorted Mix (Lollipops + Biscuits + Toffees)",
-                        "Lollipops & Bubblegum Special Container",
-                        "Cookies & Crispy Cream Wafers Collection",
-                        "Candies & Eclairs Wholesale Pouch Load",
-                      ],
-                      onChange: setProductMix,
-                    },
-                    {
-                      label: "Destination Port",
-                      value: targetPort,
-                      opts: [
-                        "Port Jebel Ali, Dubai (UAE & GCC)",
-                        "Port of Mombasa (Kenya / East Africa)",
-                        "Port of Lagos / Apapa (Nigeria / West Africa)",
-                        "Port of Tema (Ghana / West Africa)",
-                        "Port of Jeddah (Saudi Arabia)",
-                      ],
-                      onChange: setTargetPort,
-                    },
-                  ].map((field, i) => (
-                    <div key={i}>
-                      <label className="text-[11px] font-bold uppercase tracking-wider text-[#FFD200] block mb-1.5">
-                        {i + 1}. {field.label}
-                      </label>
-                      <div className="relative">
-                        <select
-                          value={field.value}
-                          onChange={(e) => field.onChange(e.target.value)}
-                          className="w-full h-11 px-4 rounded-xl bg-[#073229] border border-white/20 text-white font-semibold text-xs sm:text-sm appearance-none outline-none focus:ring-2 focus:ring-[#FFD200] cursor-pointer"
-                        >
-                          {field.opts.map((o) => (
-                            <option key={o} className="bg-[#04211B] text-white">
-                              {o}
-                            </option>
-                          ))}
-                        </select>
-                        <ChevronDown className="w-4 h-4 text-[#FFD200] absolute right-3.5 top-3.5 pointer-events-none" />
-                      </div>
-                    </div>
-                  ))}
-
-                  <div className="p-4 rounded-xl bg-[#073229] border border-[#FFD200]/30 flex items-center justify-between">
-                    <div>
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#FFD200] block">
-                        Est. Packing Volume
-                      </span>
-                      <span className="text-base font-bold text-white">{estimatedBoxes}</span>
-                    </div>
-                    <span className="text-[10px] font-bold uppercase tracking-wider bg-[#FFD200] text-[#04211B] px-3 py-1 rounded-full">
-                      Export Ready
-                    </span>
-                  </div>
-
-                  <a
-                    href={`https://wa.me/971545897386?text=${encodeURIComponent(
-                      `Hello AAIZA FOOD TRADING FZCO Dubai Trade Desk,\n• Container: ${containerType}\n• Assortment: ${productMix}\n• Destination: ${targetPort}\n• Est. Cartons: ${estimatedBoxes}\nPlease share FOB / CIF pricing.`
-                    )}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full h-12 bg-[#FFD200] hover:bg-white text-[#04211B] font-bold uppercase tracking-wider text-xs sm:text-sm rounded-full flex items-center justify-center gap-2 transition-all shadow-[0_4px_0_#02120F]"
-                  >
-                    <span>Request Instant Dubai Quotation</span>
-                    <Send className="w-4 h-4" />
-                  </a>
-                </div>
               </div>
             </div>
           </div>

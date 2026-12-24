@@ -14,21 +14,28 @@ const commitments = [
 
 export default function Certificates() {
   const { t } = useLanguage();
+  const commitments = [
+    { name: t("commit1Title"), label: t("commit1Desc") },
+    { name: t("commit2Title"), label: t("commit2Desc") },
+    { name: t("commit3Title"), label: t("commit3Desc") },
+    { name: t("commit4Title"), label: t("commit4Desc") },
+    { name: t("commit5Title"), label: t("commit5Desc") },
+  ];
   return (
     <section className="py-16 sm:py-20 bg-[#072720] border-t border-[#C59B43]/20 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 relative z-10">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div>
             <span className="editorial-kicker text-[#FFD200] block mb-2">
-              QUALITY &amp; EXPORT COMMITMENT
+              {t("commitKicker")}
             </span>
             <h3 className="dp-title text-3xl sm:text-5xl text-white uppercase leading-tight">
-              QUALITY SOURCED.{" "}
-              <span className="text-[#FFD200]">RELIABLY DELIVERED.</span>
+              {t("commitTitle1")}{" "}
+              <span className="text-[#FFD200]">{t("commitTitle2")}</span>
             </h3>
           </div>
           <p className="text-sm text-[#B8C9C3] max-w-md font-medium leading-relaxed">
-            We prioritise product quality, supplier coordination and proper export documentation to support smooth international trade.
+            {t("commitDesc")}
           </p>
         </div>
 

@@ -171,7 +171,7 @@ export default function Navbar() {
                 href="/contact"
                 className="h-10 px-5 rounded-full font-bold text-[11px] uppercase tracking-[0.14em] inline-flex items-center gap-2 transition-all whitespace-nowrap bg-[#FFD200] hover:bg-white text-[#04211B] shadow-[0_3px_0_#02120F]"
               >
-                <span>Trade Quote</span>
+                <span>{t("navQuote")}</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </Link>
             </div>
