@@ -609,7 +609,7 @@ export default function Products() {
 
                     <div className="flex flex-col gap-3">
                       <Link
-                        href={`https://wa.me/971545897386?text=${encodeURIComponent(
+                        href={`https://wa.me/919913392198?text=${encodeURIComponent(
                           `Hello AAIZA FOOD TRADING FZCO, I am interested in ${detailProduct.name} (${detailProduct.variants.find((v) => v.id === detailProduct.id)?.name || "Original"}). Please share FOB/CIF pricing.`
                         )}`}
                         target="_blank"

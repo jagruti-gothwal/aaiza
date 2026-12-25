@@ -10,7 +10,7 @@ export default function WhatsAppButton() {
   }
 
   const message = encodeURIComponent("Hello AAIZA FOOD TRADING FZCO. I'm interested in your products.");
-  const phone = "971545897386"; // Official AAIZA FOOD TRADING FZCO Commercial Number
+  const phone = "919913392198"; // Official AAIZA FOOD TRADING FZCO WhatsApp Number
 
   return (
     <div className="fixed bottom-6 right-6 z-50">

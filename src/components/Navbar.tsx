@@ -55,12 +55,19 @@ export default function Navbar() {
             </a>
             <span className="text-[#C59B43]/40">|</span>
             <a
-              href="https://wa.me/971545897386"
+              href="tel:+971545897386"
+              className="text-white/80 hover:text-[#D4A94E] transition-colors"
+            >
+              +971 54 589 7386
+            </a>
+            <span className="text-[#C59B43]/40">|</span>
+            <a
+              href="https://wa.me/919913392198"
               target="_blank"
               rel="noopener noreferrer"
               className="text-[#D4A94E] hover:text-white transition-colors"
             >
-              +971 54 589 7386
+              WhatsApp: +91 99133 92198
             </a>
           </div>
         </div>
@@ -239,7 +246,15 @@ export default function Navbar() {
                       AAIZAFOODTRADING@GMAIL.COM
                     </a>
                     <a href="tel:+971545897386" className="block hover:text-[#D4A94E]">
-                      +971 54 589 7386
+                      Tel: +971 54 589 7386
+                    </a>
+                    <a
+                      href="https://wa.me/919913392198"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block hover:text-[#D4A94E]"
+                    >
+                      WhatsApp: +91 99133 92198
                     </a>
                   </div>
                   <Link

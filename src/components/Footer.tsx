@@ -154,12 +154,22 @@ export default function Footer() {
               </li>
               <li className="flex flex-col md:flex-row items-center gap-3">
                 <Phone className="w-4 h-4 text-[#D4A94E] shrink-0" />
-                <a
-                  href="tel:+971545897386"
-                  className="text-xs font-medium text-white/70 hover:text-white transition-colors"
-                >
-                  +971 54 589 7386
-                </a>
+                <div className="flex flex-col gap-1">
+                  <a
+                    href="tel:+971545897386"
+                    className="text-xs font-medium text-white/70 hover:text-white transition-colors"
+                  >
+                    Tel: +971 54 589 7386
+                  </a>
+                  <a
+                    href="https://wa.me/919913392198"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-xs font-medium text-[#D4A94E] hover:text-white transition-colors"
+                  >
+                    WhatsApp: +91 99133 92198
+                  </a>
+                </div>
               </li>
               <li className="flex flex-col md:flex-row items-center gap-3">
                 <Mail className="w-4 h-4 text-[#D4A94E] shrink-0" />

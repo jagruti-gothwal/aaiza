@@ -343,7 +343,7 @@ export default function ContactUs() {
                     <div className="flex items-center gap-2.5 text-[#B8C9C3] font-medium">
                       <WhatsAppIcon className="w-4 h-4 text-[#25D366] shrink-0" />
                       <a
-                        href="https://wa.me/971545897386"
+                        href="https://wa.me/919913392198"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="hover:text-white underline underline-offset-4"
@@ -426,7 +426,7 @@ export default function ContactUs() {
 
           {/* Card 2: WhatsApp Desk */}
           <a
-            href="https://wa.me/971545897386"
+            href="https://wa.me/919913392198"
             target="_blank"
             rel="noopener noreferrer"
             className="group bg-[#082E26] rounded-2xl p-5 border border-[#C59B43]/30 hover:border-[#D4A94E] shadow-xl transition-all flex flex-col justify-between"
@@ -449,7 +449,7 @@ export default function ContactUs() {
                   WhatsApp Trade Desk
                 </h3>
                 <p className="text-xs text-[#B8C9C3] font-medium">
-                  +971 54 589 7386 · Direct B2B Sales
+                  +91 99133 92198 · Direct B2B WhatsApp
                 </p>
               </div>
               <ArrowUpRight className="w-4 h-4 text-[#D4A94E]" />
