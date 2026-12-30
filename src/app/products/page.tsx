@@ -605,7 +605,12 @@ export default function Products() {
                     <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold text-white leading-[1.02] heading-font mb-4">
                       {detailProduct.name}
                     </h2>
-                    <div className="h-[2px] w-16 bg-[#D4A94E] mb-7" />
+                    <div className="h-[2px] w-16 bg-[#D4A94E] mb-5" />
+                    {detailProduct.specs && (
+                      <div className="mb-6 p-3.5 rounded-xl bg-[#041814]/80 border border-[#C59B43]/30 text-xs text-[#FAF8F3]/90 font-medium leading-relaxed">
+                        {detailProduct.specs}
+                      </div>
+                    )}
 
                     <div className="flex flex-col gap-3">
                       <Link

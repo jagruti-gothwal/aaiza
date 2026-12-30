@@ -11,7 +11,7 @@ const transparentExactMap: Record<string, string> = {
  */
 export function resolveTransparentProductImage(imagePath?: string): string {
   if (!imagePath) return "/aaiza-logo-v2.png";
-  if (imagePath.startsWith("/transparent/")) return imagePath;
+  if (imagePath.startsWith("/transparent/") || imagePath.startsWith("/products/")) return imagePath;
 
   if (imagePath.startsWith("http://") || imagePath.startsWith("https://")) {
     return imagePath;
@@ -135,4 +135,15 @@ export const staticProductsFallback = [
   { id: 448, name: "Maravila Strawberry", category: "Cookies & Biscuits", image: "/transparent/Maravila StrawberryMarkup.png" },
   { id: 449, name: "Maravilha Vanilla", category: "Cookies & Biscuits", image: "/transparent/Maravilha Vanilla Markup.png" },
   { id: 450, name: "Maravilha Combine", category: "Cookies & Biscuits", image: "/transparent/Maravilha combine markup.png" },
+
+  // Newly Added Export Products
+  { id: 451, name: "DJ Milk & Honey Glucose Biscuits", category: "Cookies & Biscuits", image: "/products/dj-milk-honey-glucose.png", specs: "Packing: 30gms x 100 pkts in a carton | Qty in Container: 7000 cartons" },
+  { id: 227, name: "DJ Super Cool Fresh Candy", category: "Candies & Toffees", image: "/products/dj-super-cool-fresh.png", specs: "Packing: 3.8gms x 100 pcs x 24 pkts in a carton | Qty in Container: 3580 cartons" },
+  { id: 228, name: "DJ Tamarind Soft", category: "Candies & Toffees", image: "/products/dj-tamarind-soft.png", specs: "Packing: 3.2gms x 200 pcs x 15 Jars | Qty in Container: 1900 ctns" },
+  { id: 229, name: "DJ Coco Soft", category: "Candies & Toffees", image: "/products/dj-coco-soft.png", specs: "Packing: 3.2gms x 200 pcs x 15 Jars | Qty in Container: 1900 ctns" },
+  { id: 452, name: "DJ Fantasy Sandwich Biscuits", category: "Cookies & Biscuits", image: "/products/dj-fantasy-biscuits.png", specs: "Flavors: Chocolate, Strawberry, Pineapple, Mango, Orange | Packing: 130gms x 24 pkts in a carton | Qty in Container: 6050 cartons" },
+  { id: 453, name: "DJ Desi Bytes", category: "Cookies & Biscuits", image: "/products/dj-desi-bytes.png", specs: "Packing: 30gms x 144 pkts in a carton | Qty in Container: 2115 cartons" },
+  { id: 454, name: "DJ Butter Munch Cookies", category: "Cookies", image: "/products/dj-butter-munch.png", specs: "Packing: 36gms x 144 pkts in a carton | Qty in Container: 2750 cartons" },
+  { id: 455, name: "DJ Fruit Bite", category: "Cookies & Biscuits", image: "/products/dj-fruit-bite.png", specs: "Packing: 36gms x 144 pkts in a carton | Qty in Container: 2750 cartons" },
+  { id: 456, name: "DJ Creamio", category: "Cookies & Biscuits", image: "/products/dj-creamio.png", specs: "Flavors: Chocolate, Vanilla, Orange, Mango Cream | Packing: 65g x 24 pkt x 6 cartons in a shrink wrap | Qty in Container: 2850 shrink wrap" },
 ];
